@@ -1257,7 +1257,7 @@
       "format": "esm"
     },
     "node_modules/@angular/cdk/fesm2022/scrolling.mjs": {
-      "bytes": 47803,
+      "bytes": 47997,
       "imports": [
         {
           "path": "node_modules/@angular/core/fesm2022/core.mjs",
@@ -1455,7 +1455,7 @@
       "format": "esm"
     },
     "node_modules/@angular/common/fesm2022/_common_module-chunk.mjs": {
-      "bytes": 99353,
+      "bytes": 99633,
       "imports": [
         {
           "path": "node_modules/@angular/core/fesm2022/core.mjs",
@@ -1507,7 +1507,7 @@
       "format": "esm"
     },
     "node_modules/@angular/common/fesm2022/_module-chunk.mjs": {
-      "bytes": 73116,
+      "bytes": 73095,
       "imports": [
         {
           "path": "node_modules/@angular/core/fesm2022/core.mjs",
@@ -1520,11 +1520,6 @@
           "original": "@angular/core"
         },
         {
-          "path": "node_modules/rxjs/dist/esm/operators/index.js",
-          "kind": "import-statement",
-          "original": "rxjs/operators"
-        },
-        {
           "path": "node_modules/@angular/common/fesm2022/_xhr-chunk.mjs",
           "kind": "import-statement",
           "original": "./_xhr-chunk.mjs"
@@ -1533,6 +1528,11 @@
           "path": "node_modules/@angular/common/fesm2022/_platform_location-chunk.mjs",
           "kind": "import-statement",
           "original": "./_platform_location-chunk.mjs"
+        },
+        {
+          "path": "node_modules/rxjs/dist/esm/operators/index.js",
+          "kind": "import-statement",
+          "original": "rxjs/operators"
         },
         {
           "path": "node_modules/rxjs/dist/esm/index.js",
@@ -1662,7 +1662,7 @@
       "format": "esm"
     },
     "node_modules/@angular/common/fesm2022/http.mjs": {
-      "bytes": 22680,
+      "bytes": 22733,
       "imports": [
         {
           "path": "node_modules/@angular/common/fesm2022/_module-chunk.mjs",
@@ -1713,7 +1713,7 @@
       "format": "esm"
     },
     "node_modules/@angular/core/fesm2022/_debug_node-chunk.mjs": {
-      "bytes": 767940,
+      "bytes": 769898,
       "imports": [
         {
           "path": "node_modules/@angular/core/fesm2022/_pending_tasks-chunk.mjs",
@@ -1754,7 +1754,7 @@
       "format": "esm"
     },
     "node_modules/@angular/core/fesm2022/_effect-chunk.mjs": {
-      "bytes": 12485,
+      "bytes": 12512,
       "imports": [
         {
           "path": "<runtime>",
@@ -1770,7 +1770,7 @@
       "format": "esm"
     },
     "node_modules/@angular/core/fesm2022/_pending_tasks-chunk.mjs": {
-      "bytes": 109481,
+      "bytes": 109423,
       "imports": [
         {
           "path": "node_modules/@angular/core/fesm2022/_effect-chunk.mjs",
@@ -1806,7 +1806,7 @@
       "format": "esm"
     },
     "node_modules/@angular/core/fesm2022/_resource-chunk.mjs": {
-      "bytes": 18311,
+      "bytes": 18825,
       "imports": [
         {
           "path": "node_modules/@angular/core/fesm2022/_pending_tasks-chunk.mjs",
@@ -1832,7 +1832,7 @@
       "format": "esm"
     },
     "node_modules/@angular/core/fesm2022/_untracked-chunk.mjs": {
-      "bytes": 3239,
+      "bytes": 3287,
       "imports": [
         {
           "path": "node_modules/@angular/core/fesm2022/_effect-chunk.mjs",
@@ -1853,7 +1853,7 @@
       "format": "esm"
     },
     "node_modules/@angular/core/fesm2022/core.mjs": {
-      "bytes": 135748,
+      "bytes": 136195,
       "imports": [
         {
           "path": "node_modules/@angular/core/fesm2022/_pending_tasks-chunk.mjs",
@@ -1901,6 +1901,11 @@
           "original": "./primitives-event-dispatch.mjs"
         },
         {
+          "path": "node_modules/@angular/core/fesm2022/_attribute-chunk.mjs",
+          "kind": "import-statement",
+          "original": "./_attribute-chunk.mjs"
+        },
+        {
           "path": "node_modules/@angular/core/fesm2022/_weak_ref-chunk.mjs",
           "kind": "import-statement",
           "original": "./_weak_ref-chunk.mjs"
@@ -1924,11 +1929,6 @@
           "path": "node_modules/rxjs/dist/esm/operators/index.js",
           "kind": "import-statement",
           "original": "rxjs/operators"
-        },
-        {
-          "path": "node_modules/@angular/core/fesm2022/_attribute-chunk.mjs",
-          "kind": "import-statement",
-          "original": "./_attribute-chunk.mjs"
         },
         {
           "path": "node_modules/@angular/core/fesm2022/_untracked-chunk.mjs",
@@ -1955,7 +1955,7 @@
       "format": "esm"
     },
     "node_modules/@angular/core/fesm2022/primitives-event-dispatch.mjs": {
-      "bytes": 25930,
+      "bytes": 25986,
       "imports": [
         {
           "path": "node_modules/@angular/core/fesm2022/_attribute-chunk.mjs",
@@ -2053,7 +2053,7 @@
       "format": "esm"
     },
     "node_modules/@angular/forms/fesm2022/_validation_errors-chunk.mjs": {
-      "bytes": 57582,
+      "bytes": 57713,
       "imports": [
         {
           "path": "node_modules/@angular/core/fesm2022/core.mjs",
@@ -2079,7 +2079,7 @@
       "format": "esm"
     },
     "node_modules/@angular/forms/fesm2022/forms.mjs": {
-      "bytes": 164966,
+      "bytes": 168498,
       "imports": [
         {
           "path": "node_modules/@angular/core/fesm2022/core.mjs",
@@ -2115,7 +2115,7 @@
       "format": "esm"
     },
     "node_modules/@angular/forms/fesm2022/signals.mjs": {
-      "bytes": 49712,
+      "bytes": 49831,
       "imports": [
         {
           "path": "node_modules/@angular/core/fesm2022/core.mjs",
@@ -3693,7 +3693,7 @@
       "format": "esm"
     },
     "node_modules/@angular/platform-browser/fesm2022/_dom_renderer-chunk.mjs": {
-      "bytes": 25935,
+      "bytes": 25936,
       "imports": [
         {
           "path": "node_modules/@angular/common/fesm2022/common.mjs",
@@ -3719,7 +3719,7 @@
       "format": "esm"
     },
     "node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs": {
-      "bytes": 17263,
+      "bytes": 17248,
       "imports": [
         {
           "path": "node_modules/@angular/platform-browser/fesm2022/_browser-chunk.mjs",
@@ -3765,7 +3765,7 @@
       "format": "esm"
     },
     "node_modules/@angular/router/fesm2022/_router-chunk.mjs": {
-      "bytes": 171849,
+      "bytes": 174907,
       "imports": [
         {
           "path": "node_modules/@angular/common/fesm2022/common.mjs",
@@ -3806,7 +3806,7 @@
       "format": "esm"
     },
     "node_modules/@angular/router/fesm2022/_router_module-chunk.mjs": {
-      "bytes": 60911,
+      "bytes": 65654,
       "imports": [
         {
           "path": "node_modules/@angular/common/fesm2022/common.mjs",
@@ -3852,7 +3852,7 @@
       "format": "esm"
     },
     "node_modules/@angular/router/fesm2022/router.mjs": {
-      "bytes": 2749,
+      "bytes": 2770,
       "imports": [
         {
           "path": "node_modules/@angular/router/fesm2022/_router-chunk.mjs",
@@ -13268,7 +13268,7 @@
       "format": "esm"
     },
     "src/app/services/load-data/search-index.service.ts": {
-      "bytes": 1937,
+      "bytes": 2607,
       "imports": [
         {
           "path": "node_modules/@angular/core/fesm2022/core.mjs",
@@ -13276,9 +13276,19 @@
           "original": "@angular/core"
         },
         {
+          "path": "node_modules/rxjs/dist/esm/operators/index.js",
+          "kind": "import-statement",
+          "original": "rxjs/operators"
+        },
+        {
           "path": "src/app/services/load-data/generic-single-loader.ts",
           "kind": "import-statement",
           "original": "./generic-single-loader"
+        },
+        {
+          "path": "src/app/shared/model/search-index-job-status.model.ts",
+          "kind": "import-statement",
+          "original": "../../shared/model/search-index-job-status.model"
         },
         {
           "path": "node_modules/@angular/core/fesm2022/core.mjs",
@@ -13423,7 +13433,7 @@
       "format": "esm"
     },
     "src/app/services/rest-api-url.service.ts": {
-      "bytes": 6573,
+      "bytes": 6566,
       "imports": [
         {
           "path": "src/app/resource-address.ts",
@@ -13818,7 +13828,103 @@
       "bytes": 0,
       "ng-component": true
     },
-    "chunk-E2HZPWDG.js": {
+    "chunk-JHHMEYHJ.js": {
+      "imports": [
+        {
+          "path": "chunk-L2J3K7OX.js",
+          "kind": "import-statement"
+        }
+      ],
+      "exports": [
+        "ResourcesModule"
+      ],
+      "entryPoint": "src/app/modules/resources/resources.module.ts",
+      "inputs": {
+        "src/app/modules/resources/pages/deploy-matrix/deploy-matrix.component.ts": {
+          "bytesInOutput": 15285
+        },
+        "src/app/modules/resources/pages/environment-matrix/environment-matrix.component.ts": {
+          "bytesInOutput": 26234
+        },
+        "src/app/modules/resources/pages/health-checks/health-checks.component.ts": {
+          "bytesInOutput": 3351
+        },
+        "src/app/modules/resources/pages/host-disk/host-disk.component.ts": {
+          "bytesInOutput": 10410
+        },
+        "src/app/modules/resources/pages/jvm-insight/jvm-insight.component.ts": {
+          "bytesInOutput": 11443
+        },
+        "src/app/modules/resources/pages/log-explorer/log-explorer.component.ts": {
+          "bytesInOutput": 43261
+        },
+        "src/app/modules/resources/pages/log-usage/log-usage.component.ts": {
+          "bytesInOutput": 16666
+        },
+        "src/app/modules/resources/pages/mysql-counts/mysql-counts.component.ts": {
+          "bytesInOutput": 8539
+        },
+        "src/app/modules/resources/pages/profile/profile.component.ts": {
+          "bytesInOutput": 2828
+        },
+        "src/app/modules/resources/pages/queue-counts/queue-counts.component.ts": {
+          "bytesInOutput": 6370
+        },
+        "src/app/modules/resources/pages/resource-counts-opensearch/resource-counts-opensearch.component.ts": {
+          "bytesInOutput": 4431
+        },
+        "src/app/modules/resources/pages/resource-counts/resource-counts.component.ts": {
+          "bytesInOutput": 15320
+        },
+        "src/app/modules/resources/pages/resource-info/resource-info.component.ts": {
+          "bytesInOutput": 17785
+        },
+        "src/app/modules/resources/pages/search-index/search-index.component.ts": {
+          "bytesInOutput": 12257
+        },
+        "src/app/modules/resources/pages/server-configuration/server-configuration.component.ts": {
+          "bytesInOutput": 5569
+        },
+        "src/app/modules/resources/pages/worker-lag/worker-lag.component.ts": {
+          "bytesInOutput": 10248
+        },
+        "src/app/modules/resources/resources-routing.module.ts": {
+          "bytesInOutput": 1017
+        },
+        "src/app/modules/resources/resources.module.ts": {
+          "bytesInOutput": 172
+        },
+        "src/app/modules/shared/util/load-failure.ts": {
+          "bytesInOutput": 84
+        },
+        "src/app/modules/shared/util/report-refresh.ts": {
+          "bytesInOutput": 831
+        },
+        "src/app/services/load-data/host-report.service.ts": {
+          "bytesInOutput": 334
+        },
+        "src/app/services/load-data/log-query.service.ts": {
+          "bytesInOutput": 630
+        },
+        "src/app/services/load-data/log-usage.service.ts": {
+          "bytesInOutput": 619
+        },
+        "src/app/services/load-data/server-report.service.ts": {
+          "bytesInOutput": 1255
+        },
+        "src/app/services/load-data/worker-lag.service.ts": {
+          "bytesInOutput": 280
+        },
+        "src/app/services/microservices.service.ts": {
+          "bytesInOutput": 352
+        },
+        "src/app/shared/model/store-section.model.ts": {
+          "bytesInOutput": 48
+        }
+      },
+      "bytes": 216728
+    },
+    "chunk-L2J3K7OX.js": {
       "imports": [],
       "exports": [
         "$",
@@ -14100,7 +14206,7 @@
           "bytesInOutput": 3926
         },
         "node_modules/@angular/common/fesm2022/_module-chunk.mjs": {
-          "bytesInOutput": 22706
+          "bytesInOutput": 22745
         },
         "node_modules/@angular/common/fesm2022/_platform_location-chunk.mjs": {
           "bytesInOutput": 1470
@@ -14115,25 +14221,25 @@
           "bytesInOutput": 0
         },
         "node_modules/@angular/core/fesm2022/_debug_node-chunk.mjs": {
-          "bytesInOutput": 110433
+          "bytesInOutput": 109058
         },
         "node_modules/@angular/core/fesm2022/_effect-chunk.mjs": {
-          "bytesInOutput": 4356
+          "bytesInOutput": 4369
         },
         "node_modules/@angular/core/fesm2022/_not_found-chunk.mjs": {
           "bytesInOutput": 170
         },
         "node_modules/@angular/core/fesm2022/_pending_tasks-chunk.mjs": {
-          "bytesInOutput": 26879
+          "bytesInOutput": 26859
         },
         "node_modules/@angular/core/fesm2022/_resource-chunk.mjs": {
-          "bytesInOutput": 544
+          "bytesInOutput": 429
         },
         "node_modules/@angular/core/fesm2022/_untracked-chunk.mjs": {
-          "bytesInOutput": 830
+          "bytesInOutput": 856
         },
         "node_modules/@angular/core/fesm2022/core.mjs": {
-          "bytesInOutput": 15989
+          "bytesInOutput": 15853
         },
         "node_modules/@angular/core/fesm2022/primitives-di.mjs": {
           "bytesInOutput": 0
@@ -14148,7 +14254,7 @@
           "bytesInOutput": 157
         },
         "node_modules/@angular/forms/fesm2022/forms.mjs": {
-          "bytesInOutput": 43545
+          "bytesInOutput": 45141
         },
         "node_modules/@angular/forms/fesm2022/signals.mjs": {
           "bytesInOutput": 72
@@ -14238,10 +14344,10 @@
           "bytesInOutput": 1220
         },
         "node_modules/@angular/router/fesm2022/_router-chunk.mjs": {
-          "bytesInOutput": 72305
+          "bytesInOutput": 73461
         },
         "node_modules/@angular/router/fesm2022/_router_module-chunk.mjs": {
-          "bytesInOutput": 11401
+          "bytesInOutput": 11481
         },
         "node_modules/@angular/router/fesm2022/router.mjs": {
           "bytesInOutput": 0
@@ -14643,7 +14749,7 @@
           "bytesInOutput": 189
         },
         "src/app/resource-address.ts": {
-          "bytesInOutput": 347
+          "bytesInOutput": 392
         },
         "src/app/services/data-handler.service.ts": {
           "bytesInOutput": 6192
@@ -14697,13 +14803,13 @@
           "bytesInOutput": 319
         },
         "src/app/services/load-data/search-index.service.ts": {
-          "bytesInOutput": 398
+          "bytesInOutput": 501
         },
         "src/app/services/monitor-access.service.ts": {
           "bytesInOutput": 483
         },
         "src/app/services/rest-api-url.service.ts": {
-          "bytesInOutput": 3667
+          "bytesInOutput": 3649
         },
         "src/app/services/spinner.service.ts": {
           "bytesInOutput": 323
@@ -14778,103 +14884,7 @@
           "bytesInOutput": 14
         }
       },
-      "bytes": 860623
-    },
-    "chunk-MD6N32U4.js": {
-      "imports": [
-        {
-          "path": "chunk-E2HZPWDG.js",
-          "kind": "import-statement"
-        }
-      ],
-      "exports": [
-        "ResourcesModule"
-      ],
-      "entryPoint": "src/app/modules/resources/resources.module.ts",
-      "inputs": {
-        "src/app/modules/resources/pages/deploy-matrix/deploy-matrix.component.ts": {
-          "bytesInOutput": 15285
-        },
-        "src/app/modules/resources/pages/environment-matrix/environment-matrix.component.ts": {
-          "bytesInOutput": 26234
-        },
-        "src/app/modules/resources/pages/health-checks/health-checks.component.ts": {
-          "bytesInOutput": 3351
-        },
-        "src/app/modules/resources/pages/host-disk/host-disk.component.ts": {
-          "bytesInOutput": 10410
-        },
-        "src/app/modules/resources/pages/jvm-insight/jvm-insight.component.ts": {
-          "bytesInOutput": 11443
-        },
-        "src/app/modules/resources/pages/log-explorer/log-explorer.component.ts": {
-          "bytesInOutput": 43261
-        },
-        "src/app/modules/resources/pages/log-usage/log-usage.component.ts": {
-          "bytesInOutput": 16666
-        },
-        "src/app/modules/resources/pages/mysql-counts/mysql-counts.component.ts": {
-          "bytesInOutput": 8539
-        },
-        "src/app/modules/resources/pages/profile/profile.component.ts": {
-          "bytesInOutput": 2828
-        },
-        "src/app/modules/resources/pages/queue-counts/queue-counts.component.ts": {
-          "bytesInOutput": 6370
-        },
-        "src/app/modules/resources/pages/resource-counts-opensearch/resource-counts-opensearch.component.ts": {
-          "bytesInOutput": 4431
-        },
-        "src/app/modules/resources/pages/resource-counts/resource-counts.component.ts": {
-          "bytesInOutput": 15320
-        },
-        "src/app/modules/resources/pages/resource-info/resource-info.component.ts": {
-          "bytesInOutput": 17785
-        },
-        "src/app/modules/resources/pages/search-index/search-index.component.ts": {
-          "bytesInOutput": 12257
-        },
-        "src/app/modules/resources/pages/server-configuration/server-configuration.component.ts": {
-          "bytesInOutput": 5569
-        },
-        "src/app/modules/resources/pages/worker-lag/worker-lag.component.ts": {
-          "bytesInOutput": 10248
-        },
-        "src/app/modules/resources/resources-routing.module.ts": {
-          "bytesInOutput": 1017
-        },
-        "src/app/modules/resources/resources.module.ts": {
-          "bytesInOutput": 172
-        },
-        "src/app/modules/shared/util/load-failure.ts": {
-          "bytesInOutput": 84
-        },
-        "src/app/modules/shared/util/report-refresh.ts": {
-          "bytesInOutput": 831
-        },
-        "src/app/services/load-data/host-report.service.ts": {
-          "bytesInOutput": 334
-        },
-        "src/app/services/load-data/log-query.service.ts": {
-          "bytesInOutput": 630
-        },
-        "src/app/services/load-data/log-usage.service.ts": {
-          "bytesInOutput": 619
-        },
-        "src/app/services/load-data/server-report.service.ts": {
-          "bytesInOutput": 1255
-        },
-        "src/app/services/load-data/worker-lag.service.ts": {
-          "bytesInOutput": 280
-        },
-        "src/app/services/microservices.service.ts": {
-          "bytesInOutput": 352
-        },
-        "src/app/shared/model/store-section.model.ts": {
-          "bytesInOutput": 48
-        }
-      },
-      "bytes": 216728
+      "bytes": 862017
     },
     "dashboard.component-BRD6ARCA.css": {
       "imports": [],
@@ -14976,14 +14986,14 @@
       "bytes": 4663,
       "ng-component": true
     },
-    "main-C7BVN3NM.js": {
+    "main-G4JUPMHT.js": {
       "imports": [
         {
-          "path": "chunk-E2HZPWDG.js",
+          "path": "chunk-L2J3K7OX.js",
           "kind": "import-statement"
         },
         {
-          "path": "chunk-MD6N32U4.js",
+          "path": "chunk-JHHMEYHJ.js",
           "kind": "dynamic-import"
         }
       ],
