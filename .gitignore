@@ -47,3 +47,6 @@ Thumbs.db
 browser/node_modules/
 browser/test-results/
 browser/playwright-report/
+
+# Structured reports survive browser artifact cleanup
+test-reports/

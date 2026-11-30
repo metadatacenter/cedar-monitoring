@@ -69,6 +69,15 @@ jobs:
         working-directory: .
         run: python3 shared-design-checks/tools/check_icons.py --repo .
 
+      - name: Retain individual test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-records-build
+          path: '**/test-reports/**'
+          if-no-files-found: ignore
+          retention-days: 90
+
   browser:
     name: Browser contracts (${{ matrix.browser }})
     needs: build
@@ -113,3 +122,12 @@ jobs:
         with:
           name: monitoring-${{ matrix.browser }}-diagnostics
           path: browser/test-results
+
+      - name: Retain individual test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-records-browser-${{ matrix.browser }}-${{ matrix.project }}
+          path: '**/test-reports/**'
+          if-no-files-found: ignore
+          retention-days: 90

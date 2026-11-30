@@ -18,6 +18,7 @@ const port = Number(process.env.PORT || 4795);
 // answered from fixtures.
 
 export default defineConfig({
+  reporter: [[process.env.CI ? "line" : "list"], ["json", { outputFile: `test-reports/cedar-playwright-${process.pid}.json` }]],
   testDir: "./tests",
   // Every functional/accessibility spec runs in all engines by default.
   projects: [
