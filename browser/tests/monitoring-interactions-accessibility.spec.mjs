@@ -277,7 +277,7 @@ test('a status read cannot re-enable rebuild while its start request is pending'
   let status = {...running, totalCount: 0, jobs: []};
   await openMonitor(page, {'jobs': () => status});
   let pending;
-  await page.route('**/search-index/regenerate', route => {pending = route;});
+  await page.route('**/command/regenerate-search-index', route => {pending = route;});
   await page.goto('/search-index');
   const rebuild = page.getByRole('button', {name: /Rebuild search index|Starting…/});
   await expect(rebuild).toBeEnabled();

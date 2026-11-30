@@ -201,7 +201,7 @@ export class RestApiUrlService {
 
   /** Start a full rebuild. The Monitor forwards the caller's credential; the resource server decides. */
   searchIndexRegenerate() {
-    return `${this.base()}search-index/regenerate`;
+    return `${this.base()}command/regenerate-search-index`;
   }
 
   logsCoverage() {
