@@ -13433,7 +13433,7 @@
       "format": "esm"
     },
     "src/app/services/rest-api-url.service.ts": {
-      "bytes": 6566,
+      "bytes": 6574,
       "imports": [
         {
           "path": "src/app/resource-address.ts",
@@ -13828,10 +13828,10 @@
       "bytes": 0,
       "ng-component": true
     },
-    "chunk-JHHMEYHJ.js": {
+    "chunk-3DT2HAZM.js": {
       "imports": [
         {
-          "path": "chunk-L2J3K7OX.js",
+          "path": "chunk-CYA6W5CL.js",
           "kind": "import-statement"
         }
       ],
@@ -13924,7 +13924,7 @@
       },
       "bytes": 216728
     },
-    "chunk-L2J3K7OX.js": {
+    "chunk-CYA6W5CL.js": {
       "imports": [],
       "exports": [
         "$",
@@ -14809,7 +14809,7 @@
           "bytesInOutput": 483
         },
         "src/app/services/rest-api-url.service.ts": {
-          "bytesInOutput": 3649
+          "bytesInOutput": 3657
         },
         "src/app/services/spinner.service.ts": {
           "bytesInOutput": 323
@@ -14884,7 +14884,7 @@
           "bytesInOutput": 14
         }
       },
-      "bytes": 862017
+      "bytes": 862025
     },
     "dashboard.component-BRD6ARCA.css": {
       "imports": [],
@@ -14986,14 +14986,14 @@
       "bytes": 4663,
       "ng-component": true
     },
-    "main-G4JUPMHT.js": {
+    "main-6BXIMNND.js": {
       "imports": [
         {
-          "path": "chunk-L2J3K7OX.js",
+          "path": "chunk-CYA6W5CL.js",
           "kind": "import-statement"
         },
         {
-          "path": "chunk-JHHMEYHJ.js",
+          "path": "chunk-3DT2HAZM.js",
           "kind": "dynamic-import"
         }
       ],
