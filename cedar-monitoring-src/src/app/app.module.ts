@@ -4,7 +4,6 @@ import {BrowserModule} from '@angular/platform-browser';
 import {AppRoutingModule} from './app-routing.module';
 import {AppComponent} from './app.component';
 import {SharedModule} from "./modules/shared";
-import {MaterialModule} from "./modules/material-module";
 import {provideHttpClient, withInterceptorsFromDi, withXhr} from "@angular/common/http";
 import {provideTranslateService} from "@ngx-translate/core";
 import {AppConfigService} from "./services/app-config.service";
@@ -27,7 +26,6 @@ const appInitializerFn = (appConfig: AppConfigService) => {
     BrowserModule,
     AppRoutingModule,
     SharedModule,
-    MaterialModule,
     KeycloakAngularModule,
   ],
   providers: [
