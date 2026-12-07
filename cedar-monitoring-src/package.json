@@ -32,7 +32,7 @@
     "@angular/build": "22.3.0",
     "@angular/cli": "22.3.0",
     "@angular/compiler-cli": "^22.3.0",
-    "@org.metadatacenter/cedar-design-tokens": "0.1.0-dev.20261204.g659158553654.t0941",
+    "@org.metadatacenter/cedar-design-tokens": "0.1.0-dev.20261205.82d1cfd8",
     "@vitest/browser-playwright": "^5.1.2",
     "chokidar": "^6.0.0",
     "istanbul-lib-instrument": "^6.0.3",
