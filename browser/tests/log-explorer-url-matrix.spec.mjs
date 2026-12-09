@@ -5,8 +5,7 @@ import { fixture, logsExplorer, openMonitor, settled } from './monitor-fixture.m
 // send. Each parameter is opened absent, valid and invalid, on the plain table and on a board, with
 // the board catalogue arriving after the first query as it does over a real network. The page must
 // show what the URL asked for, query for it, and write the URL back as it came, less what it could
-// not use. A shared board link used to open the plain table, because the first load rewrote the URL
-// before the catalogue arrived to say which board it named.
+// not use, without dropping a shared board link before the catalogue resolves it.
 
 const BOARD = 'slow-endpoints';
 const FILTER = [{ col: 'handler', op: 'eq', val: 'TemplatesResource' }];

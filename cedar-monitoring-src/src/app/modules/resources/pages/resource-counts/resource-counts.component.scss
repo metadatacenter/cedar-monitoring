@@ -22,8 +22,7 @@
 
 .counts-card {
   min-width: min(400px, 100%);
-  // A drift column since 2026-09-16: each row can carry two checks (artifact store and search
-  // index), so the table needs room for them beside the four store columns.
+  // Wide enough for the four store columns plus the drift column (up to two checks per row).
   max-width: min(980px, 100%);
   margin-left: auto;
   margin-right: auto;
@@ -133,7 +132,7 @@
   cursor: help;
 }
 
-// User home folders and system folders are subsets of the Folders row, not resource types beside
+// Regular, user home, and system folders are subsets of the Folders row, not resource types beside
 // it. Indented and unnumbered so the Neo4j column is not read as a sum.
 .sub-row {
   padding-left: var(--cedar-space-6);
@@ -156,8 +155,6 @@
   }
 }
 
-// The table scrolls inside the card when the window is too narrow for its columns, so the card
-// stops at the window's width.
 .table-scroll {
   overflow-x: auto;
 }

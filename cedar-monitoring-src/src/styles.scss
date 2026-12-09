@@ -1,7 +1,6 @@
 @use 'sass:map';
 @use 'sass:math';
 @use '@org.metadatacenter/cedar-design-tokens/motion';
-/* You can add global styles to this file, and also import other style files */
 @use '@angular/material' as mat;
 @use '@org.metadatacenter/cedar-design-tokens/tokens' as tokens;
 @use '@org.metadatacenter/cedar-design-tokens/controls';
@@ -62,8 +61,7 @@ html, body {
   height: 100%;
 }
 
-// The tint the cards sit on. It belonged to the wrapper card alone, so the page below the last row
-// stayed white and the background looked like it stopped short of the bottom of the window.
+// Shared by body and .wrapper-card so the subtle surface fills the viewport below the last row of cards.
 $page-background: tokens.$surface-subtle;
 
 body {
@@ -78,9 +76,7 @@ body {
   background-color: $page-background !important;
   padding-top: tokens.$space-4;
   padding-bottom: tokens.$space-4;
-  // A mat-card carries an elevation shadow. It drew an edge when the card was a lighter panel on a
-  // white page; now that the card and the page are the same colour, all it leaves is a stray
-  // horizontal rule under the last row of content.
+  // Remove mat-card's elevation shadow so it does not leave a stray horizontal rule against the matching page background.
   box-shadow: none !important;
 }
 
@@ -89,8 +85,7 @@ body {
   flex-direction: row;
   justify-content: left;
   flex-wrap: wrap;
-  // Cards on one line match the tallest of that line. They carried a fixed height instead, so the
-  // longest subtitle — Deploy's — ran past the bottom edge of its own card.
+  // Stretch cards on each row to match the tallest card so long subtitles do not overflow.
   align-items: stretch;
 
   .dash-card {
@@ -184,10 +179,10 @@ button:focus-visible, a:focus-visible { outline: var(--cedar-focus-ring-width) s
 .mat-toolbar.mat-primary :focus-visible { outline-color: var(--cedar-color-on-primary); }
 
 // Material's M2 elevation shadows and greys on the shared roles. Cards, raised buttons and expansion
-// panels rest on the overlay shadow. A raised button still lifts onto the dialog shadow under the
-// pointer and on keyboard focus, as the dashboard cards do. Secondary text, placeholders, form-field
-// labels and the expansion chevron take the muted text colour. Table dividers take the rule colour.
-// The fill field sits on the subtle surface above the outline of an editable control.
+// panels use the overlay shadow (disabled raised buttons drop their shadow). Secondary text,
+// placeholders, form-field labels and the expansion chevron take the muted text colour. Table
+// dividers take the rule colour. The fill field sits on the subtle surface above the outline of an
+// editable control.
 @include mat.card-overrides((
   title-text-size: tokens.$font-size-large,
   title-text-weight: tokens.$font-weight-medium,

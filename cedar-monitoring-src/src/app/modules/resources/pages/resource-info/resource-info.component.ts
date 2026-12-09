@@ -60,7 +60,6 @@ export class ResourceInfoComponent extends CedarPageComponent implements OnInit 
   public resourceIdToLookUp: string = '';
   public resourceIdLookupMap: Map<string, ResourceIdLookup> = new Map<string, ResourceIdLookup>();
   public resourceIdLookupStatusMap: Map<string, number> = new Map<string, number>();
-  /** Why the lookup or its report could not be loaded, when it could not. */
   public error: string | null = null;
   public resourceReportStatusMap: Map<string, number> = new Map<string, number>();
 

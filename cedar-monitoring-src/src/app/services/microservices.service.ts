@@ -5,7 +5,6 @@ import {Injectable} from '@angular/core';
 })
 export class MicroservicesService {
 
-  // keys
   private static SERVER_NAMES: string[] = [
     'artifact',
     'bridge',

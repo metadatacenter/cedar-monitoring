@@ -23,19 +23,13 @@ interface JvmRow {
 const HEAP_WARNING_PERCENT = 85;
 
 /**
- * How often the page reloads itself while auto-refresh is on, and why it is off until asked for.
+ * How often the page reloads itself while auto-refresh is on, and why it defaults to off.
  *
- * <p>This page is the most expensive read in the Monitor. It fans out to every service, so one
- * cycle is fifteen requests from the browser to the monitor and fifteen more from the monitor to
- * the services it proxies - and `/insight` is served on the application connector, so every one of
- * those thirty is a row in `log_request` like any other request. The app-log consumer drains at
- * roughly six messages a second. At the ten-second default this page was leaving on by itself,
- * an open tab produced about three rows a second: half the pipeline, indefinitely, for a page
- * nobody was necessarily still looking at.
- *
- * <p>So the default is off and the interval is thirty seconds. Someone watching a restart can
- * still turn it on, which is the case it was built for; a tab left open on another monitor no
- * longer competes with the logging of real traffic.
+ * This page is the most expensive read in the Monitor. It fans out to every service, so one cycle
+ * sends a request per service from the browser to the monitor and another from the monitor to each
+ * proxied service — and `/insight` is served on the application connector, so every request writes
+ * a row in `log_request`. Keeping auto-refresh off by default with a 30-second interval lets an
+ * operator enable it while watching a restart without an idle tab saturating the app-log pipeline.
  */
 const REFRESH_INTERVAL_MS = 30_000;
 
@@ -119,7 +113,7 @@ export class JvmInsightComponent implements OnInit, OnDestroy {
     return this.rows.reduce((sum, row) => sum + (row.threads ?? 0), 0);
   }
 
-  /** Fifteen JVMs on one box share its load average, so reporting it once is honest and reporting it per row is not. */
+  /** Co-located JVMs on one host share its load average, so reporting it once is honest and reporting it per row is not. */
   get loadAverage(): number | null {
     const values = this.rows.map(row => row.loadAverage).filter((v): v is number => v !== null && v >= 0);
     return values.length ? Math.max(...values) : null;

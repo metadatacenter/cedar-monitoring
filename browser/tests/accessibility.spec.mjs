@@ -425,17 +425,15 @@ const SETTLED = [
  */
 const EXCEPTIONS = [];
 
-/** Whether the element at an axe node matches a selector. */
 const matches = (page, node, selector) =>
   element(page, node).evaluate((found, selector) => found.matches(selector), selector);
 
-/** Whether an entry applies to `state`. */
 const applies = (entry, state) =>
   entry.states.includes(state) &&
   (!entry.platforms || entry.platforms.includes(process.platform)) &&
   (!entry.browsers || entry.browsers.includes(test.info().project.use.browserName));
 
-/** The first entry of `list` that applies to `state`, names `rule` and whose target the result's element matches. */
+/** The first entry of `list` matching `state`, `rule`, `target`, and any `behind` overlay check. */
 async function entryFor(page, list, state, rule, node) {
   for (const entry of list)
     if (

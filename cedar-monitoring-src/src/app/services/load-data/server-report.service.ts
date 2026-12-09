@@ -18,8 +18,8 @@ import {
  * Reads each service's own report through cedar-monitor-server /server-report/{server}/*.
  * The keycloak-angular bearer interceptor attaches the token; every route is MONITOR_READ-gated.
  *
- * The fan-out lives here rather than on the server. Fifteen small parallel requests complete in the
- * time of the slowest server, and one server being unreachable leaves fourteen populated rows
+ * The fan-out lives here rather than on the server. Parallel per-server requests complete in the
+ * time of the slowest server, and one server being unreachable leaves the remaining rows populated
  * instead of failing the page — which is exactly the situation these pages exist to diagnose, so
  * failing whole on it would be the wrong behaviour.
  */

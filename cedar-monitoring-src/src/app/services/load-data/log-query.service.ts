@@ -12,11 +12,11 @@ import {
 } from '../../shared/model/log-query.model';
 
 /**
- * The structured query engine — cedar-monitor-server /logs/{query,facets,coverage}, MONITOR_READ-gated
+ * The structured query engine — cedar-monitor-server /logs/*, MONITOR_READ-gated
  * (the keycloak-angular bearer interceptor attaches the token).
  *
  * One endpoint answers raw rows, aggregates and pattern queries, so new questions do not need new
- * services. The older LogUsageService remains for the fixed-shape usage page.
+ * services. LogUsageService remains for the fixed-shape usage page.
  */
 @Injectable({
   providedIn: 'root'

@@ -1,6 +1,5 @@
-// DTOs for the structured query engine — cedar-monitor-server /logs/{query,facets,coverage}.
+// DTOs for the structured query engine — cedar-monitor-server /logs/*.
 // Mirrors LogQuerySpec / LogQueryResults on the Java side. Durations are nanos; timestamps are ISO-8601.
-// Design: cedar-development/ops/LOG-EXPLORER-UI-PLAN.md
 
 export type LogTable = 'request' | 'cypher';
 
@@ -141,9 +140,9 @@ export interface TraceResult {
 }
 
 /**
- * A pre-defined question. A board IS a saved LogQuerySpec — no bespoke endpoint — so opening one
- * loads its spec into the same controls and stays editable. The spec carries no from/to; the page
- * supplies the range, and defaultRangeMinutes is the suggested starting window.
+ * A pre-defined question. Most boards are saved LogQuerySpecs (without from/to; the page supplies
+ * the range and uses defaultRangeMinutes as the initial window), while cross-table boards declare
+ * a dedicated endpoint instead.
  */
 export interface Board {
   id: string;

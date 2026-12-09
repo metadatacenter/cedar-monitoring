@@ -33,7 +33,6 @@
     }
 
     @if (summary && !loading && !error) {
-      <!-- tiles -->
       <div class="tiles">
         <div class="tile">
           <div class="tl">Requests</div>
@@ -55,7 +54,6 @@
           <div class="td">distinct query shapes in range</div>
         </div>
       </div>
-      <!-- insights -->
       @if (insights) {
         <div class="insights">
           <div class="ins-card">
@@ -108,7 +106,6 @@
           </div>
         </div>
       }
-      <!-- endpoints table -->
       <h3 class="section" #endpointsHeading>Endpoints</h3>
       <div class="tblwrap" [cedarScrollRegion]="endpointsHeading">
         <table class="data">
@@ -130,7 +127,6 @@
           </tbody>
         </table>
       </div>
-      <!-- cypher table -->
       <h3 class="section" #cypherHeading>Cypher shapes</h3>
       <div class="tblwrap" [cedarScrollRegion]="cypherHeading">
         <table class="data">
@@ -151,7 +147,6 @@
           </tbody>
         </table>
       </div>
-      <!-- users table -->
       <h3 class="section" #usersHeading>Users &amp; API keys</h3>
       <div class="tblwrap" [cedarScrollRegion]="usersHeading">
         <table class="data">

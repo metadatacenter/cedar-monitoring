@@ -5,12 +5,8 @@
   margin-top: var(--cedar-space-6);
 }
 
-// The fields are names and values with nothing to open. The list keeps the surface, clipping and
-// shadow the single expansion panel had, and a row takes no hover fill, since a click does nothing.
-// A row has that header's measures. Its value's right margin includes the 8px the header's content
-// kept. The name and the value clip their own overflow, as that content did, which keeps the text
-// raster identical. A name is never narrower than its longest word, so a narrow window wraps it
-// rather than cutting it off.
+// Read-only name/value list styled as a raised card with no hover fill.
+// Labels keep at least min-content width so narrow windows wrap rather than clip them.
 .profile-fields {
   display: block;
   margin: 0;

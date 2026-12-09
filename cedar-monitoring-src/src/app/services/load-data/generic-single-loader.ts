@@ -37,8 +37,7 @@ export class GenericSingleLoaderService<T> extends AbstractDataLoaderService {
           tap(data => {
             this.data = data;
           }),
-          // A failed request reaches the page as a failure. Answering it with null made it a success
-          // with no data, so the page drew an empty or placeholder report and said nothing.
+          // Propagate errors instead of returning null so callers show a failure rather than an empty report.
           catchError((error) => {
             this.observable = null;
             return throwError(() => error);

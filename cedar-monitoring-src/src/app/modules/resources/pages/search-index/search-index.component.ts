@@ -13,12 +13,10 @@ import {IndexJobStatus, SearchIndexJobStatus} from "../../../../shared/model/sea
 import {SearchIndexService} from "../../../../services/load-data/search-index.service";
 
 /**
- * Starting a search index rebuild, and watching one that is running.
+ * Starting a search index rebuild and watching its progress.
  *
- * <p>A full rebuild runs for as long as the repository requires — hours, on a large one — and until
- * this page existed the only way to start it was a shell on the application server, after which the
- * only account of its progress was in a log file. That is the whole reason for this: somewhere to
- * start it, and somewhere to see that it is advancing rather than wedged.
+ * A full rebuild can run for hours on a large repository, so this page exposes a control to start
+ * one and live progress to confirm it is advancing rather than wedged.
  */
 @Component({
   selector: 'app-search-index',
@@ -49,7 +47,6 @@ export class SearchIndexComponent extends CedarPageComponent implements OnInit, 
     super(translateService, router, route, dataStore, dataHandler, keycloak, uiService);
   }
 
-  /** Why the job status could not be read, while it cannot. */
   public error: string | null = null;
   readonly refresh = new ReportRefresh(3000, () => {
     this.searchIndexService.reset();

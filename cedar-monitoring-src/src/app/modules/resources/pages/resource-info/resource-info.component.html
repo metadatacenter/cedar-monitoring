@@ -61,7 +61,6 @@
   }
 
 
-  <!-- User -->
   @if (reportDataUser) {
     <app-json-view
       [inputObject]="storeView(reportDataUser.keycloak, 'user')"
@@ -108,7 +107,6 @@
   }
 
 
-  <!-- Group -->
   @if (reportDataGroup) {
     <app-json-view
       [inputObject]="reportDataGroup.neo4j"
@@ -146,7 +144,6 @@
   }
 
 
-  <!-- Folder -->
   @if (reportDataFolder) {
     <app-json-view
       [inputObject]="reportDataFolder.neo4j.folder"
@@ -184,7 +181,6 @@
   }
 
 
-  <!-- Template Field -->
   @if (reportDataField) {
     <app-json-view
       [inputObject]="reportDataField.neo4j.artifact"
@@ -231,7 +227,6 @@
   }
 
 
-  <!-- Template Element -->
   @if (reportDataElement) {
     <app-json-view
       [inputObject]="reportDataElement.neo4j.artifact"
@@ -278,7 +273,6 @@
   }
 
 
-  <!-- Template -->
   @if (reportDataTemplate) {
     <app-json-view
       [inputObject]="reportDataTemplate.neo4j.artifact"
@@ -325,7 +319,6 @@
   }
 
 
-  <!-- Template instance -->
   @if (reportDataInstance) {
     <app-json-view
       [inputObject]="reportDataInstance.neo4j.artifact"

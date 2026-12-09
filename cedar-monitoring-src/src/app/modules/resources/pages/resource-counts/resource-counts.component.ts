@@ -25,8 +25,8 @@ export interface ReportRow {
   checks: StoreCountDrift[];
   /**
    * The subset of `checks` that actually checked something, and so has a chip to show. A row whose
-   * only entry is `NOT_CHECKED` shows a dash instead - it is a number carried for context, and
-   * giving it a chip made it look like a check that had passed.
+   * only entry is `NOT_CHECKED` shows a dash instead — it is a number carried for context, and
+   * giving it a chip would make it look like a passing check.
    */
   chips: StoreCountDrift[];
   /** Why this row has no chips, for the dash to carry on hover. */
@@ -35,8 +35,8 @@ export interface ReportRow {
   status: DriftStatus | null;
   /**
    * A breakdown of the row above rather than a resource type of its own. Shown indented and
-   * without a number: user home folders and system folders are subsets of Folders, and numbering
-   * them 9 and 10 beside Users and Templates would invite adding them to the total.
+   * without a number: regular, user home, and system folders are subsets of Folders, so numbering
+   * them beside Users and Templates would invite adding them to the total.
    */
   indent?: boolean;
 }
@@ -53,7 +53,7 @@ const STATUS_SEVERITY: Record<DriftStatus, number> = {
 /**
  * What a cell says where the store genuinely does not hold this kind of resource.
  *
- * <p>Left blank, those cells read as a count nobody managed to take - which on a page whose whole
+ * Left blank, those cells read as a count nobody managed to take — which on a page whose whole
  * subject is stores disagreeing is the worst possible ambiguity. Saying which store holds what is
  * also half the explanation for the differences the page reports.
  */
@@ -72,7 +72,7 @@ const ABSENT_TOOLTIPS: Record<string, string> = {
 
 // Each row starts at what the store would say if it holds nothing of this kind; the load then
 // overwrites the cells that have a real count. Keycloak is left blank deliberately: it holds users
-// and nothing else on this page, and eight "not stored" chips down that column would be noise.
+// and nothing else on this page, and repeated "not stored" chips down that column would be noise.
 const REPORT: ReportRow[] = [
   {position: 1, name: 'Users', neo4j: 0, mongo: NOT_STORED, opensearch: NOT_INDEXED, keycloak: '', checks: [], chips: [], dashTooltip: '', status: null},
   {position: 2, name: 'Groups', neo4j: 0, mongo: NOT_STORED, opensearch: NOT_INDEXED, keycloak: '', checks: [], chips: [], dashTooltip: '', status: null},
@@ -113,7 +113,6 @@ export class ResourceCountsComponent extends CedarPageComponent implements OnIni
     super(translateService, router, route, dataStore, dataHandler, keycloak, uiService);
   }
 
-  /** Why the report could not be loaded, when it could not. */
   public error: string | null = null;
 
   override ngOnInit() {
@@ -145,7 +144,7 @@ export class ResourceCountsComponent extends CedarPageComponent implements OnIni
       REPORT[4].neo4j = this.resourceCounts.neo4j.template;
       REPORT[5].neo4j = this.resourceCounts.neo4j.instance;
       REPORT[6].neo4j = this.resourceCounts.neo4j.folder;
-      // The three parts of the folder row, in the order they expand it: 2374 + 5659 + 2 = 8035.
+      // The three parts of the folder row, in the order they expand it.
       REPORT[7].neo4j = this.resourceCounts.neo4j.regularFolder;
       REPORT[7].opensearch = '' + this.resourceCounts.opensearch.folder;
       REPORT[8].neo4j = this.resourceCounts.neo4j.userHomeFolder;
@@ -172,7 +171,7 @@ export class ResourceCountsComponent extends CedarPageComponent implements OnIni
   /**
    * Hangs each check off the row it belongs to.
    *
-   * <p>Matched on the check's own `resourceType`, which the server sets to the row name, rather
+   * Matched on the check's own `resourceType`, which the server sets to the row name, rather
    * than on a position: the row order here and the check order there are two lists that would
    * otherwise have to be kept in step by hand.
    */
@@ -216,17 +215,9 @@ export class ResourceCountsComponent extends CedarPageComponent implements OnIni
   }
 
   /**
-   * What one chip says.
-   *
-   * <p>A signed count carries its sign, because which way a check leans is usually which failure
-   * happened. A check with no exact expectation gets a word instead of a number: writing the
-   * Keycloak-to-graph gap as a figure in this column would make the one difference nobody can act
-   * on look exactly like the ones they can.
-   */
-  /**
    * The word under a chip whose figure is not a fault.
    *
-   * <p>A signed number in a drift column reads as something to go and fix. The Keycloak-to-graph
+   * A signed number in a drift column reads as something to go and fix. The Keycloak-to-graph
    * difference is not: it is mostly accounts that have never signed in, and no total can separate
    * those from a provisioning callback that failed. Amber already says "not a clean pass"; this
    * says which kind of not-a-clean-pass it is, in the column rather than only in the tooltip.

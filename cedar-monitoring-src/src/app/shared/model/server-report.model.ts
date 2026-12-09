@@ -1,9 +1,9 @@
 /**
  * What a single CEDAR service reports about itself, from cedar-monitor-server /server-report/{server}/*.
  *
- * Every one of these is read per server and assembled into a matrix in the browser, the same way the
- * health-check page has always worked: fifteen small parallel requests finish in the time of the
- * slowest server, and a server that is down leaves one row blank instead of failing the page.
+ * Every one of these is read per server and assembled into a matrix in the browser, like the
+ * health-check page: parallel per-server requests finish in the time of the slowest server, and a
+ * server that is down leaves one row blank instead of failing the page.
  */
 
 /** Where one environment variable stands for one service. Mirrors CedarEnvironmentReport.VariableState. */

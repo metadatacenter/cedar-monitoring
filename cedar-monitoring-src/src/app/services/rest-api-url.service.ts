@@ -23,7 +23,7 @@ export class RestApiUrlService {
 
   /**
    * Per-server report routes. One server per call by design: the monitor proxies these, and fanning
-   * out here rather than in the browser would serialize fifteen network calls behind one request.
+   * out server-side rather than in the browser would serialize every service's call behind one request.
    */
   private serverReports(server: string) {
     return `${this.base()}server-report/${encodeURIComponent(server)}`;

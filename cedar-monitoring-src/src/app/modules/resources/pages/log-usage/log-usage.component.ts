@@ -72,8 +72,6 @@ export class LogUsageComponent implements OnInit {
     });
   }
 
-  // ---- display helpers ---------------------------------------------------------------------------
-
   fmtMs(nanos: number): string {
     if (!nanos) {
       return '0';

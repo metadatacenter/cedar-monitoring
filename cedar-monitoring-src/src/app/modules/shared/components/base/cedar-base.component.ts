@@ -59,7 +59,6 @@ export abstract class CedarBase implements OnInit {
       setTimeout(() => {
         const element = document.querySelector('#' + fragment);
         if (element) {
-          // element.scrollIntoView();
           element.scrollIntoView({behavior: 'smooth', block: 'start', inline: 'nearest'});
         }
       });
@@ -69,7 +68,6 @@ export abstract class CedarBase implements OnInit {
   protected scrollToId(elementId: string) {
     const element = document.querySelector('#' + elementId);
     if (element) {
-      // element.scrollIntoView();
       element.scrollIntoView({behavior: 'smooth', block: 'start', inline: 'nearest'});
     }
   }
@@ -96,13 +94,11 @@ export abstract class CedarBase implements OnInit {
   }
 
   protected navigateByUrlDone(url: string | UrlTree, extras?: NavigationExtras): void {
-    //console.log('NavigateByUrl:' + url);
     this.router.navigateByUrl(url, extras).then(_ => {
     });
   }
 
   protected navigateByUrlThen(url: string | UrlTree, extras?: NavigationExtras): Promise<boolean> {
-    //console.log('NavigateByUrlThen:' + url);
     return this.router.navigateByUrl(url, extras);
   }
 
