@@ -1,8 +1,13 @@
 import {NgModule} from '@angular/core';
 import {FormsModule} from '@angular/forms';
+import {ClipboardModule} from '@angular/cdk/clipboard';
 import {SharedModule} from '../shared';
+import {ScrollRegionDirective} from '../shared/directives/scroll-region.directive';
+import {NounPipe} from '../shared/pipes/noun.pipe';
+import {JsonViewComponent} from '../shared/components/json-view/json-view.component';
 import {ResourcesRoutingModule} from './resources-routing.module';
 import {MaterialModule} from '../material-module';
+import {ResourcesMaterialModule} from './resources-material.module';
 import {HealthChecksComponent} from "./pages/health-checks/health-checks.component";
 import {ProfileComponent} from "./pages/profile/profile.component";
 import {ResourceInfoComponent} from "./pages/resource-info/resource-info.component";
@@ -23,6 +28,7 @@ import {WorkerLagComponent} from "./pages/worker-lag/worker-lag.component";
 
 @NgModule({
   declarations: [
+    JsonViewComponent,
     HealthChecksComponent,
     ProfileComponent,
     ResourceInfoComponent,
@@ -42,8 +48,12 @@ import {WorkerLagComponent} from "./pages/worker-lag/worker-lag.component";
   ],
   imports: [
     SharedModule,
+    ScrollRegionDirective,
+    NounPipe,
     ResourcesRoutingModule,
     MaterialModule,
+    ResourcesMaterialModule,
+    ClipboardModule,
     FormsModule
   ],
   exports: [],

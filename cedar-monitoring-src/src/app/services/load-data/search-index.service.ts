@@ -57,6 +57,6 @@ export class SearchIndexService extends GenericSingleLoaderService<JobPage> {
    * page reports rather than swallows: "already running" is the answer to the question asked.
    */
   regenerate(): Observable<any> {
-    return this.http.post(this.restApiUrl.searchIndexRegenerate(), {});
+    return this.http.post(this.restApiUrl.searchIndexRegenerate(), {force: true});
   }
 }

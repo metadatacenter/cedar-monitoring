@@ -28,3 +28,22 @@ test('diagnostic screens load only after leaving the dashboard', async ({ page }
   await expect(page.locator('.profile-card')).toBeVisible();
   expect(scripts.has(basename(diagnostics))).toBe(true);
 });
+
+test('diagnostic-only Material, CDK and Forms modules stay out of initial chunks', () => {
+  expect(diagnostics).toBeTruthy();
+  const initialInputs = Object.entries(stats.outputs)
+    .filter(([file]) => file.endsWith('.js') && file !== diagnostics)
+    .flatMap(([, output]) => Object.keys(output.inputs ?? {}));
+  for (const lazyOnly of [
+    'node_modules/@angular/forms/',
+    'node_modules/@angular/cdk/fesm2022/table.mjs',
+    'node_modules/@angular/material/fesm2022/checkbox.mjs',
+    'node_modules/@angular/material/fesm2022/expansion.mjs',
+    'node_modules/@angular/material/fesm2022/input.mjs',
+    'node_modules/@angular/material/fesm2022/table.mjs',
+    'node_modules/@angular/material/fesm2022/tooltip.mjs',
+    'src/app/modules/shared/components/json-view/json-view.component.ts',
+  ]) {
+    expect(initialInputs.some((input) => input.includes(lazyOnly)), `${lazyOnly} leaked into initial bundle`).toBe(false);
+  }
+});

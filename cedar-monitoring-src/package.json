@@ -1,6 +1,6 @@
 {
   "name": "cedar-monitoring",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "publishConfig": {
     "registry": "https://nexus.bmir.stanford.edu/repository/npm-cedar/"
   },
@@ -32,8 +32,9 @@
     "@angular/build": "22.3.0",
     "@angular/cli": "22.3.0",
     "@angular/compiler-cli": "^22.3.0",
-    "@org.metadatacenter/cedar-design-tokens": "0.1.0-dev.20261204.g659158553654.t0941",
+    "@org.metadatacenter/cedar-design-tokens": "0.1.0-dev.20261208.g3582026c98ba.t2311",
     "@vitest/browser-playwright": "^5.1.2",
+    "chokidar": "^6.0.0",
     "istanbul-lib-instrument": "^6.0.3",
     "playwright": "^1.63.0",
     "typescript": "~6.0.3",

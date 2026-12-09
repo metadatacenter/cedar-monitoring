@@ -102,7 +102,7 @@ export class RestApiUrlService {
   }
 
   public resourceIdLookup(resourceId: string) {
-    return `${this.resourceIdLookups()}?input=${encodeURIComponent(resourceSelector(resourceId))}`;
+    return `${this.resourceIdLookups()}?q=${encodeURIComponent(resourceSelector(resourceId))}`;
   }
 
   public resourceReportUser(userId: string) {
