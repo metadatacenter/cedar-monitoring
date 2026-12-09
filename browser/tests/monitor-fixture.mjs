@@ -118,6 +118,22 @@ export async function expectAllHealthChecksErrored(page) {
 export async function settled(page) {
   await expect(page.locator('.loading-spinner')).toHaveCount(0);
   await expect(page.locator('.banner.loading')).toHaveCount(0);
+  // Let WebKit start and complete any finite CSS transitions (e.g. mat-label blur) before style checks.
+  await page.evaluate(async () => {
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    for (let pass = 0; pass < 4; pass++) {
+      const active = document
+        .getAnimations()
+        .filter(
+          (animation) =>
+            (animation.playState === 'running' || animation.pending) &&
+            animation.effect?.getComputedTiming().iterations !== Infinity,
+        );
+      if (active.length === 0) break;
+      await Promise.all(active.map((animation) => animation.finished.catch(() => {})));
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+    }
+  });
 }
 
 export const logsExplorer = {
