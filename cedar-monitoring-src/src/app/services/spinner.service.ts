@@ -11,12 +11,10 @@ export class SpinnerService {
   show() {
     this.active = true;
     this.loadCount++;
-    //console.log("Spinner.show" + this.loadCount);
   }
 
   hide() {
     this.loadCount--;
-    //console.log("Spinner.hide" + this.loadCount);
     if (this.loadCount <= 0) {
       this.loadCount = 0;
       this.active = false;

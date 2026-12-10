@@ -51,7 +51,6 @@ export class ResourceCountsOpensearchComponent extends CedarPageComponent implem
     super(translateService, router, route, dataStore, dataHandler, keycloak, uiService);
   }
 
-  /** Why the report could not be loaded, when it could not. */
   public error: string | null = null;
 
   override ngOnInit() {

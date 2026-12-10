@@ -327,7 +327,6 @@ export const extraStates = {
     await card.locator('mat-expansion-panel-header').click();
     await expect(card.locator('pre')).toContainText(opensearch.unavailable);
   },
-  // A column header's help, which a tooltip shows.
   'column help': async (page) => {
     await scenarios['resource-counts'](page);
     await page.getByRole('columnheader', { name: 'Drift' }).hover();

@@ -3,7 +3,7 @@ import {CedarMonitoring} from "./cedar-monitoring.model";
 /**
  * How far a search index rebuild has got.
  *
- * <p>Each phase counts its own units, because what is being counted changes with the phase: pages of
+ * Each phase counts its own units, because what is being counted changes with the phase: pages of
  * resources while enumerating, resources while indexing, nothing at all while promoting. A total of
  * -1 means the phase's denominator is not known yet, and a null rate means it has not been measured
  * yet rather than that nothing is happening.

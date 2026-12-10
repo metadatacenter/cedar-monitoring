@@ -13,14 +13,6 @@ import {
 } from "../../shared/model/search-index-job-status.model";
 
 /**
- * Reading the state of a search index rebuild, and starting one.
- *
- * <p>Unlike the other pages here, this one also writes. The write adds no authority: the Monitor
- * forwards the caller's own credential, and the resource server decides against the reindex
- * permission it has always required. A user who could not start a rebuild themselves cannot start
- * one from here, and the refusal arrives as a 403 from that server rather than from this page.
- */
-/**
  * The page's status from the Monitor's job listing. The newest search index job is the one running
  * now or the one that ran last. An empty listing means no rebuild has run since the resource server
  * started, which the page shows as idle.
@@ -34,6 +26,14 @@ export function searchIndexStatusFrom(page: JobPage | null): SearchIndexJobStatu
   return status;
 }
 
+/**
+ * Reading the state of a search index rebuild, and starting one.
+ *
+ * Unlike the other pages here, this one also writes. The write adds no authority: the Monitor
+ * forwards the caller's own credential, and the resource server decides against the reindex
+ * permission it requires. A user who could not start a rebuild themselves cannot start one from
+ * here, and the refusal arrives as a 403 from that server rather than from this page.
+ */
 @Injectable({
   providedIn: 'root'
 })

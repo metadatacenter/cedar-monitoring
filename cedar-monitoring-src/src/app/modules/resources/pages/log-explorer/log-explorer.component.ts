@@ -25,17 +25,14 @@ interface FacetDef {
 }
 
 /**
- * Live Log Explorer, on the structured query engine (POST /logs/query).
+ * Live Log Explorer, backed by the structured query engine (POST /logs/query).
  *
- * Three things this page does that the previous flat list could not, per
- * cedar-development/ops/LOG-EXPLORER-UI-PLAN.md §6-7:
- *  - pages past the first 100 rows, by keyset cursor on (timeColumn, id) rather than OFFSET;
- *  - filters on any allowlisted column, with facet dropdowns populated from the data itself;
- *  - copies the FULL value of any cell — the display truncates ids and hashes, so copying the
- *    rendered text would hand over a useless prefix.
+ *  - Pages by keyset cursor on (timeColumn, id) rather than OFFSET.
+ *  - Filters on any allowlisted column, with facet dropdowns populated from the data.
+ *  - Copies the full value of any cell even when displayed text is truncated.
  *
  * Columns come from the response's ColumnMeta rather than hardcoded markup, so one template renders
- * both tables (and, later, the grouped/pivot mode).
+ * both raw tables and grouped board results.
  */
 @Component({
   selector: 'app-log-explorer',
@@ -85,14 +82,13 @@ export class LogExplorerComponent implements OnInit, OnDestroy {
   boardGroups: string[] = [];
   activeBoard: Board | null = null;
   /**
-   * A board the URL names before the catalogue has arrived to resolve it. Until it resolves, the URL
-   * keeps naming it: the first load rewrites the URL, and without this it dropped the board, so a
-   * shared board link opened the plain request table.
+   * A board id from the URL held until the catalogue arrives to resolve it, so the initial URL sync
+   * does not drop a shared board link.
    */
   private pendingBoard: string | null = null;
   /**
-   * Facet selections the URL carries, by column, until the facets are built to hold them. Without
-   * this a selection came back as an ad-hoc filter, a different control for the same condition.
+   * Facet selections from the URL held by column until the facets are built, so they populate the
+   * facet dropdowns instead of becoming ad-hoc filter chips.
    */
   private pendingFacets = new Map<string, string>();
 
@@ -180,8 +176,6 @@ export class LogExplorerComponent implements OnInit, OnDestroy {
     this.resetAndLoad();
   }
 
-  // ---- URL state ---------------------------------------------------------------------------------
-
   /**
    * The page's state lives in the route, so a board or a filter set is a link you can send someone.
    * replaceUrl keeps paging and reloads out of the browser history.
@@ -260,8 +254,6 @@ export class LogExplorerComponent implements OnInit, OnDestroy {
     }
   }
 
-  // ---- boards ------------------------------------------------------------------------------------
-
   boardsIn(group: string): Board[] {
     return this.boards.filter(b => b.group === group);
   }
@@ -289,8 +281,6 @@ export class LogExplorerComponent implements OnInit, OnDestroy {
     this.source = 'raw';        // row mode has no rollup equivalent
     this.resetAndLoad();
   }
-
-  // ---- trace -------------------------------------------------------------------------------------
 
   /**
    * Follow one request across the fleet. Opens as an overlay rather than navigating, so the row you
@@ -343,8 +333,6 @@ export class LogExplorerComponent implements OnInit, OnDestroy {
     }
     return Math.max((s.durationMs / total) * 100, 0.4) + '%';   // keep sub-millisecond spans visible
   }
-
-  // ---- controls ----------------------------------------------------------------------------------
 
   setTable(t: LogTable): void {
     if (this.table !== t) {
@@ -421,8 +409,6 @@ export class LogExplorerComponent implements OnInit, OnDestroy {
       || this.facets.some(f => !!f.selected);
   }
 
-  // ---- paging ------------------------------------------------------------------------------------
-
   nextPage(): void {
     if (!this.nextCursor) {
       return;
@@ -449,16 +435,13 @@ export class LogExplorerComponent implements OnInit, OnDestroy {
     this.load();
   }
 
-  // ---- loading -----------------------------------------------------------------------------------
-
   private buildSpec(): LogQuerySpec {
     const to = new Date();
     const from = new Date(to.getTime() - this.rangeMinutes * 60_000);
 
-    // A board is just a saved spec — take it verbatim and supply what the page controls: the range,
-    // and the source. `source` must be applied here and not only in the ad-hoc branch below, because
-    // the exact/rollup toggle is shown ONLY in board mode; leaving it off made the toggle a silent
-    // no-op that re-ran the same raw query.
+    // A board is a saved spec — take it verbatim and supply what the page controls: the range and
+    // source. `source` must be applied here because the exact/rollup toggle is shown only in board
+    // mode; omitting it would make the toggle silently re-run the raw query.
     if (this.activeBoard) {
       return {
         ...this.activeBoard.spec,
@@ -533,13 +516,8 @@ export class LogExplorerComponent implements OnInit, OnDestroy {
   }
 
   /**
-   * The message out of a failed CEDAR API call.
-   *
-   * <p>The engine validates a spec and returns the reason in the error body, naming the offending
-   * field — but the body is a CedarError, whose field is `message`. This read was `e.error.error`,
-   * which is never set, so every rejected query rendered as a bare "Request failed (HTTP 400)" and
-   * the one piece of information worth showing was discarded. `errorKey` is the machine-readable
-   * companion and is a better last resort than the status code alone.
+   * Extracts the message from a failed CEDAR API call: CedarError carries the validation reason in
+   * `message` and a machine-readable `errorKey` fallback, both more informative than a bare status.
    */
   private static apiError(e: any, fallback: string): string {
     const body = e?.error;
@@ -550,7 +528,7 @@ export class LogExplorerComponent implements OnInit, OnDestroy {
   /** Facet values are fetched once per (table, range) and reused across filter changes. */
   private loadFacets(): void {
     if (this.facets.length || this.activeBoard) {
-      return;                  // board mode has no ad-hoc filter row, so don't spend 4 requests on it
+      return;                  // board mode has no ad-hoc filter row, so skip facet requests
     }
     const to = new Date();
     const from = new Date(to.getTime() - this.rangeMinutes * 60_000);
@@ -565,8 +543,6 @@ export class LogExplorerComponent implements OnInit, OnDestroy {
       });
     });
   }
-
-  // ---- copy (delegated: ONE listener for the whole table) ----------------------------------------
 
   /**
    * Single delegated handler on <tbody>, resolving both "copy this cell" and "expand this row".
@@ -637,8 +613,6 @@ export class LogExplorerComponent implements OnInit, OnDestroy {
     return v == null ? '' : String(v).replace(/[\t\r\n]+/g, ' ');
   }
 
-  // ---- rendering helpers -------------------------------------------------------------------------
-
   get mainColumns(): ColumnMeta[] {
     return this.columns.filter(c => !LogExplorerComponent.DETAIL_ONLY.includes(c.key));
   }
@@ -695,7 +669,7 @@ export class LogExplorerComponent implements OnInit, OnDestroy {
   cellClass(col: ColumnMeta): string {
     const literal = col.type === 'NANOS' || col.type === 'TEXT'
       || ['userId', 'runnableHash', 'apiKeyHash', 'globalRequestId', 'operation'].includes(col.key);
-    // ellipsise the two columns that would otherwise push everything else off-screen
+    // Ellipsise wide columns so remaining columns stay visible.
     const wide = col.type === 'TEXT' || col.key === 'handler' || col.key === 'path';
     return (literal ? 'literal ' : '') + (col.type === 'NANOS' ? 'num ' : '') + (wide ? 'ell' : '');
   }

@@ -129,8 +129,7 @@ table.grid {
     color: var(--cedar-status-warning-text);
   }
 
-  // A service with no build to report reads quieter than the rest, in the muted text colour. The
-  // row was faded instead, which took its text below 4.5:1.
+  // Use the muted text colour rather than reduced opacity so unreachable rows keep 4.5:1 contrast.
   tr.absent-row {
     color: var(--cedar-text-muted);
   }

@@ -2,7 +2,7 @@
 
 .counts-card {
   min-width: min(400px, 100%);
-  // Three numeric columns rather than one since 2026-09-15: pending, processing, dead-letter.
+  // Wide enough for three numeric columns: pending, processing, dead-letter.
   max-width: min(820px, 100%);
   margin-left: auto;
   margin-right: auto;
@@ -27,8 +27,6 @@
   }
 }
 
-// The table scrolls inside the card when the window is too narrow for its columns, so the card
-// stops at the window's width.
 .table-scroll {
   overflow-x: auto;
 }

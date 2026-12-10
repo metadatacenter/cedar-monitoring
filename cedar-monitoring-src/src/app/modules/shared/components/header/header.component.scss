@@ -5,7 +5,7 @@ a {
 
 // The page title takes the room the toolbar leaves and ends in an ellipsis when it runs out, so the
 // User button stays on screen and the link's title holds the whole. The link stays the width of its
-// text, set where inline text would sit, so its focus ring and its place are as they were.
+// text, aligned with inline text so its focus ring wraps only the text.
 .title {
   width: 100%;
   min-width: 0;

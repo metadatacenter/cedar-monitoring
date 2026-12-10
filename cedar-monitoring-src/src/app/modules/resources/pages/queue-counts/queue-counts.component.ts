@@ -53,7 +53,6 @@ export class QueueCountsComponent extends CedarPageComponent implements OnInit, 
     super(translateService, router, route, dataStore, dataHandler, keycloak, uiService);
   }
 
-  /** Why the report could not be loaded, when it could not. */
   public error: string | null = null;
 
   readonly refresh = new ReportRefresh(2000, () => {

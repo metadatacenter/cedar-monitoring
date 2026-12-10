@@ -19,10 +19,9 @@
   color: var(--cedar-text-muted);
 }
 
-// styles.scss paints every .wrapper-card with indigo-50 !important — a tinted panel behind dense
-// data is most of what reads as "1990s analytics". Overridden here only: the component-scoped
-// selector is more specific than the global one, so this stays local to the explorer rather than
-// restyling every monitoring page.
+// styles.scss paints every .wrapper-card with $page-background ($surface-subtle) !important.
+// Overridden here only: the component-scoped selector is more specific than the global one, so
+// this stays local to the explorer rather than restyling every monitoring page.
 .wrapper-card {
   margin: var(--cedar-space-4);
   background-color: var(--cedar-surface-raised) !important;
@@ -30,8 +29,6 @@
   box-shadow: var(--cedar-shadow-overlay) !important;
   padding: var(--cedar-space-2) var(--cedar-space-2) var(--cedar-space-3);
 }
-
-// ---- board rail --------------------------------------------------------------------------------
 
 .rail {
   display: flex;
@@ -82,8 +79,6 @@
     margin-top: var(--cedar-space-1);
   }
 }
-
-// ---- controls ----------------------------------------------------------------------------------
 
 .controls {
   display: flex;
@@ -156,8 +151,6 @@ select {
   align-items: center;
   gap: var(--cedar-space-2);
 }
-
-// ---- chips, bars, links ------------------------------------------------------------------------
 
 .chips {
   display: flex;
@@ -240,8 +233,6 @@ select {
   }
 }
 
-// ---- table -------------------------------------------------------------------------------------
-
 .tblwrap {
   overflow-x: auto;
 }
@@ -278,7 +269,7 @@ select {
     padding: var(--cedar-space-3);
     font-size: var(--cedar-font-size);
     vertical-align: middle;
-    border: 0;                 // no ruled grid; see the note at the top of this file
+    border: 0;
   }
 
   tr.main {
@@ -421,8 +412,6 @@ select {
   white-space: nowrap;
 }
 
-// ---- expanded detail ---------------------------------------------------------------------------
-
 .kv {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -468,8 +457,6 @@ pre.code {
   color: var(--cedar-text-muted);
   padding: var(--cedar-space-6);
 }
-
-// ---- trace overlay -----------------------------------------------------------------------------
 
 .scrim {
   // Reset the native dialog's box while retaining its modal semantics and top-layer behavior.
@@ -558,7 +545,6 @@ pre.code {
 
 }
 
-// These classes belong only to the waterfall in this scoped component.
 .wrow {
   display: flex;
   align-items: center;
@@ -618,7 +604,6 @@ pre.code {
   font-variant-numeric: tabular-nums;
 }
 
-// Text for assistive technology alone.
 .sr {
   @include patterns.visually-hidden;
 }

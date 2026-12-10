@@ -4,10 +4,9 @@ import {CedarMonitoring} from "./cedar-monitoring.model";
  * Three depths per queue, as the monitor server reports them.
  *
  * `<queue>` is waiting to be claimed, `<queue>Processing` is claimed and not yet acknowledged, and
- * `<queue>DeadLetter` is parked after repeated handling failures. The last two used to need
- * redis-cli on the app host: processing stuck at 1 is how a wedged permission cascade looks, and a
- * dead-letter depth is reported by the worker's health check rather than making it unhealthy, so
- * this page is where it has to be readable.
+ * `<queue>DeadLetter` is parked after repeated handling failures. Processing stuck at 1 indicates
+ * a wedged permission cascade, and dead-letter depth is reported without marking the worker
+ * unhealthy, so both are surfaced here.
  *
  * -1 means "not loaded yet", as elsewhere in these models.
  */

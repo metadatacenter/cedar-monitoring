@@ -9878,7 +9878,7 @@
       "format": "esm"
     },
     "src/app/guard/auth.guard.ts": {
-      "bytes": 2251,
+      "bytes": 1965,
       "imports": [
         {
           "path": "node_modules/@angular/core/fesm2022/core.mjs",
@@ -10055,7 +10055,7 @@
       "imports": []
     },
     "src/app/modules/resources/pages/environment-matrix/environment-matrix.component.ts": {
-      "bytes": 51962,
+      "bytes": 51587,
       "imports": [
         {
           "path": "node_modules/@angular/core/fesm2022/core.mjs",
@@ -10325,7 +10325,7 @@
       "imports": []
     },
     "src/app/modules/resources/pages/jvm-insight/jvm-insight.component.ts": {
-      "bytes": 22469,
+      "bytes": 22092,
       "imports": [
         {
           "path": "node_modules/@angular/core/fesm2022/core.mjs",
@@ -10395,7 +10395,7 @@
       "imports": []
     },
     "src/app/modules/resources/pages/log-explorer/log-explorer.component.ts": {
-      "bytes": 92094,
+      "bytes": 90434,
       "imports": [
         {
           "path": "src/app/modules/shared/pipes/noun.pipe.ts",
@@ -10480,7 +10480,7 @@
       "imports": []
     },
     "src/app/modules/resources/pages/log-usage/log-usage.component.ts": {
-      "bytes": 33093,
+      "bytes": 32989,
       "imports": [
         {
           "path": "node_modules/@angular/core/fesm2022/core.mjs",
@@ -10720,7 +10720,7 @@
       "imports": []
     },
     "src/app/modules/resources/pages/queue-counts/queue-counts.component.ts": {
-      "bytes": 14332,
+      "bytes": 14262,
       "imports": [
         {
           "path": "node_modules/rxjs/dist/esm/index.js",
@@ -10850,7 +10850,7 @@
       "imports": []
     },
     "src/app/modules/resources/pages/resource-counts-opensearch/resource-counts-opensearch.component.ts": {
-      "bytes": 10616,
+      "bytes": 10546,
       "imports": [
         {
           "path": "src/app/modules/shared/util/load-failure.ts",
@@ -10940,7 +10940,7 @@
       "imports": []
     },
     "src/app/modules/resources/pages/resource-counts/resource-counts.component.ts": {
-      "bytes": 33597,
+      "bytes": 33105,
       "imports": [
         {
           "path": "src/app/modules/shared/util/load-failure.ts",
@@ -11045,7 +11045,7 @@
       "imports": []
     },
     "src/app/modules/resources/pages/resource-info/resource-info.component.ts": {
-      "bytes": 36816,
+      "bytes": 36732,
       "imports": [
         {
           "path": "src/app/modules/shared/util/load-failure.ts",
@@ -11165,7 +11165,7 @@
       "imports": []
     },
     "src/app/modules/resources/pages/search-index/search-index.component.ts": {
-      "bytes": 25247,
+      "bytes": 24960,
       "imports": [
         {
           "path": "node_modules/rxjs/dist/esm/index.js",
@@ -11689,7 +11689,7 @@
       "format": "esm"
     },
     "src/app/modules/shared/components/base/cedar-base.component.ts": {
-      "bytes": 3568,
+      "bytes": 3380,
       "imports": [
         {
           "path": "node_modules/@angular/core/fesm2022/core.mjs",
@@ -12070,7 +12070,7 @@
       "format": "esm"
     },
     "src/app/modules/shared/model/data-handler-data-status.model.ts": {
-      "bytes": 1087,
+      "bytes": 1065,
       "imports": [
         {
           "path": "src/app/modules/shared/model/data-handler-data-type.model.ts",
@@ -12338,7 +12338,7 @@
       "format": "esm"
     },
     "src/app/modules/shared/util/load-failure.ts": {
-      "bytes": 361,
+      "bytes": 308,
       "imports": [],
       "format": "esm"
     },
@@ -12658,7 +12658,7 @@
       "format": "esm"
     },
     "src/app/services/load-data/generic-single-loader.ts": {
-      "bytes": 2048,
+      "bytes": 1962,
       "imports": [
         {
           "path": "node_modules/@angular/core/fesm2022/core.mjs",
@@ -12776,7 +12776,7 @@
       "format": "esm"
     },
     "src/app/services/load-data/log-query.service.ts": {
-      "bytes": 2318,
+      "bytes": 2286,
       "imports": [
         {
           "path": "node_modules/@angular/core/fesm2022/core.mjs",
@@ -13279,7 +13279,7 @@
       "format": "esm"
     },
     "src/app/services/load-data/search-index.service.ts": {
-      "bytes": 2620,
+      "bytes": 2606,
       "imports": [
         {
           "path": "node_modules/@angular/core/fesm2022/core.mjs",
@@ -13330,7 +13330,7 @@
       "format": "esm"
     },
     "src/app/services/load-data/server-report.service.ts": {
-      "bytes": 3872,
+      "bytes": 3874,
       "imports": [
         {
           "path": "node_modules/@angular/core/fesm2022/core.mjs",
@@ -13397,7 +13397,7 @@
       "format": "esm"
     },
     "src/app/services/microservices.service.ts": {
-      "bytes": 878,
+      "bytes": 866,
       "imports": [
         {
           "path": "node_modules/@angular/core/fesm2022/core.mjs",
@@ -13444,7 +13444,7 @@
       "format": "esm"
     },
     "src/app/services/rest-api-url.service.ts": {
-      "bytes": 6570,
+      "bytes": 6576,
       "imports": [
         {
           "path": "src/app/resource-address.ts",
@@ -13470,7 +13470,7 @@
       "format": "esm"
     },
     "src/app/services/spinner.service.ts": {
-      "bytes": 891,
+      "bytes": 779,
       "imports": [
         {
           "path": "node_modules/@angular/core/fesm2022/core.mjs",
@@ -13529,7 +13529,7 @@
       "format": "esm"
     },
     "src/app/shared/model/redis-queue-counts.model.ts": {
-      "bytes": 1094,
+      "bytes": 991,
       "imports": [
         {
           "path": "src/app/shared/model/cedar-monitoring.model.ts",
@@ -13739,7 +13739,7 @@
       "format": "esm"
     },
     "src/app/shared/model/search-index-job-status.model.ts": {
-      "bytes": 1698,
+      "bytes": 1695,
       "imports": [
         {
           "path": "src/app/shared/model/cedar-monitoring.model.ts",
@@ -13750,7 +13750,7 @@
       "format": "esm"
     },
     "src/app/shared/model/store-count-drift.model.ts": {
-      "bytes": 2107,
+      "bytes": 1836,
       "imports": [
         {
           "path": "src/app/shared/model/cedar-monitoring.model.ts",
@@ -13808,7 +13808,7 @@
       "format": "esm"
     },
     "src/styles.scss": {
-      "bytes": 47213,
+      "bytes": 47133,
       "imports": [
         {
           "path": "node_modules/@org.metadatacenter/cedar-design-tokens/dist/custom-properties.css",

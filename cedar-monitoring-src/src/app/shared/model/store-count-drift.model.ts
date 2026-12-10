@@ -6,11 +6,9 @@ export type DriftStatus = 'OK' | 'DRIFT' | 'UNVERIFIED' | 'UNAVAILABLE' | 'NOT_C
 /**
  * One store's count read against another's, with the rule that says what the second one ought to be.
  *
- * <p>The counts table used to put the stores side by side and leave the arithmetic to the reader.
- * Two of its gaps are expected and permanent — the search index holds no user home or system
- * folders, and a Keycloak account only becomes a CEDAR user node on first sign-in — so the page
- * showed thousands of resources' worth of difference that nobody should act on, in the same
- * typeface as the differences that matter.
+ * Two cross-store gaps are expected and permanent — the search index holds no user home or system
+ * folders, and a Keycloak account only becomes a CEDAR user node on first sign-in — so each check
+ * applies its rule to separate expected differences from actionable drift.
  */
 export class StoreCountDrift extends CedarMonitoring {
   id: string = '';
@@ -23,16 +21,15 @@ export class StoreCountDrift extends CedarMonitoring {
   expected: number | null = null;
   /**
    * `comparedCount - authorityCount`: the whole difference, before any rule is applied. On the
-   * folder row this is -5661 while `drift` is 0, which is the distinction the column exists to draw.
+   * folder row this includes unindexed home and system folders even when `drift` is 0.
    */
   gap: number = 0;
   /** `comparedCount - expected`. Signed: which way it leans says which failure happened. */
   drift: number | null = null;
   status: DriftStatus = 'UNVERIFIED';
   /**
-   * A few words saying what the check came to - "index in step", "80 orphaned documents". Written
-   * per check by the server rather than composed here from the side names and the number, which
-   * produced labels like "parts 0" that only meant something to someone who knew the rule.
+   * Short human-readable verdict (e.g. "index in step", "80 orphaned documents"), composed
+   * server-side per check so each label reads naturally without requiring knowledge of the rule.
    */
   label: string = '';
   rule: string = '';

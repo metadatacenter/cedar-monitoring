@@ -23,7 +23,7 @@ interface MatrixRow {
   drifts: boolean;
   /** Declared by at least one server and supplied by none of them — a boot-breaking hole. */
   missing: boolean;
-  /** Set on the host but declared by no server, so nothing reads it. */
+  /** Set on the host but declared by no component (server or non-server), so nothing reads it. */
   unused: boolean;
 }
 
@@ -58,7 +58,7 @@ export class EnvironmentMatrixComponent implements OnInit {
   unmodelled: UnmodelledReport | null = null;
 
   /**
-   * Which long values the reader has opened, keyed by variable and value.
+   * Which long values the reader has opened, keyed by variable name and value-group index.
    *
    * Kept here rather than on the row because the rows are recomputed on every change detection pass,
    * which would discard the flag as fast as it was set.
@@ -88,7 +88,7 @@ export class EnvironmentMatrixComponent implements OnInit {
         this.declarations = r.declarations?.components ?? [];
         this.declarationNote = r.declarations?.note ?? '';
         // Rows are built after the declarations, because whether a variable is read by anything is a
-        // question about every component and not only the fifteen that answer over HTTP.
+        // question about every component and not only the running services that answer over HTTP.
         this.rows = buildRows(r.environments, declaredNames(this.declarations));
         this.unmodelled = r.unmodelled;
         this.loading = false;
@@ -146,9 +146,8 @@ export class EnvironmentMatrixComponent implements OnInit {
   /**
    * One row per distinct value a variable resolved to, with the services that reported it.
    *
-   * Grouped rather than listed per service because the fifteen services almost always agree, so a
-   * per-service list is fourteen repetitions of one fact. Grouping collapses agreement to a single row
-   * and makes disagreement the thing that takes up space.
+   * Grouped rather than listed per service because the services almost always agree, so grouping
+   * collapses agreement to a single row and highlights disagreement.
    */
   get valueRows(): ValueRow[] {
     const rows: ValueRow[] = [];
@@ -176,9 +175,8 @@ export class EnvironmentMatrixComponent implements OnInit {
   /**
    * Long enough that printing it whole costs more than it explains.
    *
-   * CEDAR_TERMINOLOGY_LOCAL_ONTOLOGIES is nine hundred comma-separated ontology acronyms. Rendered in
-   * full it took fifteen lines and pushed every other variable off the screen, so the table stopped
-   * being a table.
+   * For example, CEDAR_TERMINOLOGY_LOCAL_ONTOLOGIES holds hundreds of comma-separated ontology
+   * acronyms and would otherwise push every other variable off the screen.
    */
   isLong(value: string): boolean {
     return value.length > LONG_VALUE_CHARS;
@@ -239,10 +237,8 @@ export class EnvironmentMatrixComponent implements OnInit {
   /**
    * The grid says which components hold a variable, not what they hold.
    *
-   * Values belong in the table below: they are long, mostly identical across the fifteen services, and
-   * putting them in the grid made it four screens wide to show a column of repeated hostnames. A glyph
-   * per state keeps all four states legible in a column narrow enough that every component fits at once,
-   * which is what makes a gap visible as a gap.
+   * Values belong in the table below: they are long and mostly identical across services, whereas a
+   * glyph per state keeps all four states legible in narrow columns so gaps stand out.
    */
   stateGlyph(cell: EnvironmentVariableEntry | null): string {
     if (!cell) {
@@ -299,17 +295,9 @@ export class EnvironmentMatrixComponent implements OnInit {
   }
 }
 
-/**
- * Turns fifteen per-server reports into one row per variable.
- *
- * Drift is judged only across servers that actually declare the variable. Counting an undeclared
- * server as a differing value would mark almost every variable as drifting, since by design most
- * variables are read by only a few services.
- */
 /** Beyond this many characters a value is collapsed behind a count. */
 const LONG_VALUE_CHARS = 140;
 
-/** One value, and the services that reported it. */
 interface ValueGroup {
   value: string;
   servers: string[];
@@ -322,7 +310,6 @@ interface ValueRow {
   drifts: boolean;
 }
 
-/** Every variable name declared by any non-server component. */
 function declaredNames(declarations: ComponentDeclarations[]): Set<string> {
   const names = new Set<string>();
   for (const component of declarations) {
@@ -333,6 +320,13 @@ function declaredNames(declarations: ComponentDeclarations[]): Set<string> {
   return names;
 }
 
+/**
+ * Turns per-server reports into one row per variable.
+ *
+ * Drift is judged only across servers that actually declare the variable. Counting an undeclared
+ * server as a differing value would mark almost every variable as drifting, since by design most
+ * variables are read by only a few services.
+ */
 function buildRows(results: ServerResult<EnvironmentReport>[], declaredElsewhere: Set<string>): MatrixRow[] {
   const names: string[] = [];
   const seen = new Set<string>();

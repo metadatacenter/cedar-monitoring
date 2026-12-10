@@ -30,8 +30,8 @@
   }
 }
 
-// The status surface carries the verdict. Its border takes the same colour, so the box keeps its
-// size without drawing a second outline.
+// Transparent border preserves the box dimensions without drawing an outline (except
+// .status-unknown, which uses the rule colour).
 .verdict {
   display: flex;
   align-items: baseline;

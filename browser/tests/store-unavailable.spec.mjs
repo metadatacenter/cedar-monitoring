@@ -1,11 +1,10 @@
 import { test, expect } from '@playwright/test';
 import { fixture, openMonitor, settled, templateId } from './monitor-fixture.mjs';
 
-// A diagnostic report puts each store's record of one resource side by side. A store the Monitor
-// could not read used to leave only a null on its card, which is also what a store holding nothing
-// gives, so an index that was down read as a template that had never been indexed. The report now
-// says why beside the null, and the card must show that reason, show nothing more when the store
-// holds nothing, and show the record when there is one.
+// A diagnostic report puts each store's record of one resource side by side. When a store cannot be
+// read, the report pairs null with an `unavailable` reason so an unreachable index is distinguishable
+// from a resource that has never been indexed; the card must show that reason, plain null when
+// absent, or the record when present.
 
 const REASON = 'OpenSearch could not be read: Connection refused';
 
