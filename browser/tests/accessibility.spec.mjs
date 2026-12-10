@@ -20,20 +20,30 @@ const LABEL_IN_NAME = 'label-content-name-mismatch';
  * full opacity.
  */
 async function audit(page, { include } = {}) {
-  // ResizeObserver supplies scroll-region semantics on the next rendering turn. Scan the painted
-  // report, after fonts and those observers settle, rather than an intermediate DOM snapshot.
+  // ResizeObserver supplies scroll-region semantics on the next rendering turn, and button ripples or
+  // transitions must finish before axe samples pixel contrast. Loop until fonts, scroll, and
+  // non-infinite animations are calm across frames rather than trusting a single snapshot.
   await page.evaluate(async () => {
     await document.fonts.ready;
-    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+    const activeAnimations = () => {
+      const roots = [document];
+      for (const element of document.querySelectorAll('*')) if (element.shadowRoot) roots.push(element.shadowRoot);
+      return roots
+        .flatMap((root) => root.getAnimations())
+        .filter((animation) => animation.playState === 'running' && animation.effect?.getTiming().iterations !== Infinity);
+    };
+    for (let attempts = 0; attempts < 20; attempts++) {
+      const xBefore = window.scrollX;
+      const yBefore = window.scrollY;
+      await frame();
+      await frame();
+      const running = activeAnimations();
+      const settledScroll = window.scrollX === xBefore && window.scrollY === yBefore;
+      if (!running.length && settledScroll) break;
+      if (running.length) await Promise.all(running.map((animation) => animation.finished.catch(() => undefined)));
+    }
   });
-  await page.evaluate(() =>
-    Promise.all(
-      document
-        .getAnimations()
-        .filter((animation) => animation.effect?.getTiming().iterations !== Infinity)
-        .map((animation) => animation.finished.catch(() => undefined)),
-    ),
-  );
   // axe-core lets a rule enabled by name override the tag selection, so one scan covers both. The
   // builder's `options` replaces every option set before it, so it comes ahead of `withTags`.
   const builder = new AxeBuilder({ page })
