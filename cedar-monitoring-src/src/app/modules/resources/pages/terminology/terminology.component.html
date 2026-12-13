@@ -1,0 +1,184 @@
+<app-header title="Terminology"></app-header>
+<mat-card class="wrapper-card" role="main">
+  <mat-card-content>
+    <div class="heading">
+      <h1>Terminology</h1>
+      <div class="refresh-controls">
+        @if (report) {
+          <span class="muted">Measured {{ report.measuredAt | date:'MMM d, y, HH:mm:ss':'UTC' }} UTC · Cached for 5 min</span>
+        }
+        <button mat-button (click)="reload()"><mat-icon cedarIcon="refresh"></mat-icon> Reload</button>
+      </div>
+    </div>
+    @if (error) {
+      <div role="alert" class="banner error">{{ error }}</div>
+    } @else if (!report) {
+      <p role="status">Reading the local terminology store…</p>
+    } @else {
+      <dl class="metrics">
+        <div><dt>Ontology sources</dt><dd>{{ ontologies | number }}</dd></div>
+        <div><dt>Value set collections</dt><dd>{{ rows.length - ontologies | number }}</dd></div>
+        <div><dt>Ontology releases</dt><dd>{{ releases | number }}</dd></div>
+        <div><dt>Retained snapshots</dt><dd>{{ snapshots | number }}</dd></div>
+        <div><dt>Indexed terms</dt><dd>{{ report.indexAvailable ? (report.indexedTerms | number) : 'Unavailable' }}</dd></div>
+        <div><dt>Measured storage</dt><dd>{{ bytes(total) }}</dd></div>
+      </dl>
+      @if (!report.indexAvailable || mismatches || missing || report.failedIngests.length || report.indexOnly.length || report.storage.readErrors) {
+        <div class="banner" role="status">Some store checks need attention. See Health for details.</div>
+      }
+      <div role="tablist" aria-label="Terminology reports">
+        @for (label of tabs; track label; let i = $index) {
+          <button role="tab" [id]="'term-tab-' + i" [attr.aria-selected]="tab === i"
+            [attr.aria-controls]="'term-panel-' + i" [tabIndex]="tab === i ? 0 : -1"
+            (keydown)="tabKey($event, i)" (click)="tab = i">{{ label }}</button>
+        }
+      </div>
+      <section role="tabpanel" id="term-panel-0" aria-labelledby="term-tab-0" [hidden]="tab !== 0">
+        <div class="filters">
+          <label>Find a source
+            <input type="search" spellcheck="false" placeholder="Acronym, name or version" [(ngModel)]="query" (ngModelChange)="apply()">
+          </label>
+          <label>Authority
+            <select [(ngModel)]="authority" (ngModelChange)="apply()">
+              <option value="">All authorities</option>
+              @for (item of authorities; track item) { <option [value]="item">{{ item }}</option> }
+            </select>
+          </label>
+          <label>Show
+            <select [(ngModel)]="filter" (ngModelChange)="apply()">
+              <option value="">All sources</option>
+              <option value="ontologies">Ontologies</option>
+              <option value="collections">Value set collections</option>
+              <option value="issues">Needs attention</option>
+              <option value="partial">Limited local routing</option>
+              <option value="confirmed">Confirmed ingest</option>
+              <option value="unknown">No confirmed ingest</option>
+              <option value="failed">Last ingest failed</option>
+            </select>
+          </label>
+          <div class="pager">
+            <span role="status">{{ filtered.length ? offset + 1 : 0 }}–{{ offset + (filtered.slice(offset, offset + pageSize)).length }} of {{ filtered.length | number }}</span>
+            <button [disabled]="!offset" (click)="close(); offset = offset - pageSize">Previous</button>
+            <button [disabled]="offset + pageSize >= filtered.length" (click)="close(); offset = offset + pageSize">Next</button>
+          </div>
+        </div>
+        <p class="note" #inventory>Choose a source to see its history. Last ingest shows confirmed successes only. Older records may have only a snapshot date.</p>
+        @if (!filtered.length) {
+          <p role="status">{{ rows.length ? 'No sources match these filters.' : 'No sources in the local catalog.' }}</p>
+        } @else {
+          <div class="table-scroll" [cedarScrollRegion]="inventory">
+            <table aria-label="Local terminology inventory">
+              <thead><tr>
+                @for (col of columns; track col[0]) {
+                  <th scope="col" [attr.aria-sort]="sort === col[0] ? (ascending ? 'ascending' : 'descending') : null">
+                    <button class="sort" (click)="order(col[0])">{{ col[1] }}@if (sort === col[0]) {<mat-icon [cedarIcon]="ascending ? 'chevron-up' : 'chevron-down'"></mat-icon>}</button>
+                  </th>
+                }
+              </tr></thead>
+              <tbody>
+                @for (row of filtered.slice(offset, offset + pageSize); track row.acronym) {
+                  <tr [class.active]="selected === row.acronym">
+                    <th scope="row">
+                      <button class="source" [attr.aria-expanded]="selected === row.acronym" (click)="toggle(row.acronym)">
+                        <mat-icon [cedarIcon]="selected === row.acronym ? 'chevron-down' : 'chevron-right'"></mat-icon>{{ row.acronym }}
+                      </button>
+                      @if (row.name && row.name !== row.acronym) { <small>{{ row.name }}</small> }
+                      @if (row.kind !== 'ontology') { <small>Value set collection</small> }
+                    </th>
+                    <td class="version">{{ row.displayVersion }}<small>{{ row.authority || 'Unknown' }}</small></td>
+                    <td>{{ row.releases | number }}</td>
+                    <td>{{ row.snapshots | number }}</td>
+                    <td>{{ row.lastSuccess?.slice(0, 10) || 'Unknown' }}
+                      @if (!row.lastSuccess && row.lastSnapshot) { <small>Snapshot {{ row.lastSnapshot.slice(0, 10) }}</small> }
+                    </td>
+                    <td>{{ (row.terms | number) ?? '—' }}</td>
+                    <td>{{ bytes(row.bytes) }}</td>
+                    <td>{{ row.routing }}</td>
+                    <td><span [class.good]="row.status === 'Current'" [class.bad]="row.status !== 'Current'">{{ row.status }}</span></td>
+                  </tr>
+                  @if (selected === row.acronym) {
+                    <tr><td [attr.colspan]="columns.length" class="detail">
+                      @if (detailError) {
+                        <div role="alert" class="banner error">{{ detailError }}</div>
+                      } @else if (!history) {
+                        <p role="status">Loading {{ row.acronym }} history…</p>
+                      } @else {
+                        <h2>{{ row.acronym }} history</h2>
+                        <p>Last snapshot {{ time(row.lastSnapshot) }} · Last indexed {{ time(row.indexedAt) }}</p>
+                        @if (row.indexedId && row.indexedId !== row.currentId) { <p class="bad">Indexed version {{ row.indexedId }}</p> }
+                        <p class="note">Each release can have multiple extractions. Older snapshots are retained for pinned versions.</p>
+                        <table [attr.aria-label]="row.acronym + ' snapshots'">
+                          <thead><tr><th>Version</th><th>Release date</th><th>Snapshot date</th><th>Authority</th><th>Classes</th><th>Edges</th><th>Size</th><th>Content hash</th></tr></thead>
+                          <tbody>
+                            @for (v of history.snapshots; track v.versionId) {
+                              <tr>
+                                <td class="version">{{ v.version || '—' }} @if (v.current) { <strong class="good">Current</strong> }</td>
+                                <td>{{ v.releasedAt?.slice(0, 10) || 'Unknown' }}</td><td>{{ v.ingestedAt.slice(0, 10) }}</td>
+                                <td>{{ v.authority || 'Unknown' }}</td><td>{{ (v.classes | number) ?? '—' }}</td>
+                                <td>{{ (v.edges | number) ?? '—' }}</td><td>{{ bytes(v.bytes) }}</td><td class="hash">{{ v.versionId }}</td>
+                              </tr>
+                            }
+                          </tbody>
+                        </table>
+                        <h3>Ingestion events</h3>
+                        @if (history.events.length) {
+                          <table [attr.aria-label]="row.acronym + ' ingestion events'">
+                            <thead><tr><th>Event</th><th>Outcome</th><th>Retrieved</th><th>Recorded</th><th>Content hash</th></tr></thead>
+                            <tbody>
+                              @for (event of history.events; track $index) {
+                                <tr>
+                                  <td>{{ event.kind === 'legacy' ? 'Legacy snapshot' : event.kind }}</td>
+                                  <td>{{ event.status }} {{ event.errorType }}</td><td>{{ time(event.retrievedAt) }}</td>
+                                  <td>{{ time(event.completedAt) }}</td><td class="hash">{{ event.versionId || '—' }}</td>
+                                </tr>
+                              }
+                            </tbody>
+                          </table>
+                        } @else { <p>No recorded events.</p> }
+                      }
+                    </td></tr>
+                  }
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </section>
+      <section role="tabpanel" id="term-panel-1" aria-labelledby="term-tab-1" [hidden]="tab !== 1" tabindex="0">
+        <h2>Storage by file type</h2>
+        <p class="note">Logical sizes of the catalog, active index, telemetry and snapshot files. Backups and candidate stores outside the snapshot directory are excluded.</p>
+        @if (report.storage.readErrors || missing) { <p class="bad">Partial measurement. Some files could not be read.</p> }
+        <dl class="sizes">
+          @for (part of sizes; track part.label) {
+            <div>
+              <dt>{{ part.label }}</dt>
+              <dd><div class="bar"><div [style.width.%]="total ? 100 * part.bytes / total : 0"></div></div>{{ bytes(part.bytes) }}</dd>
+            </div>
+          }
+        </dl>
+      </section>
+      <section role="tabpanel" id="term-panel-2" aria-labelledby="term-tab-2" [hidden]="tab !== 2" tabindex="0">
+        <h2>Catalog and search index</h2>
+        <dl class="checks">
+          <div><dt>Catalog sources</dt><dd>{{ rows.length | number }}</dd></div>
+          <div><dt>Configured for local search</dt><dd>{{ search | number }}</dd></div>
+          <div><dt>Configured for local browsing</dt><dd>{{ browse | number }}</dd></div>
+          <div><dt>Missing or unreadable snapshots</dt><dd [class.bad]="missing">{{ missing }}</dd></div>
+          <div><dt>Storage read errors</dt><dd [class.bad]="report.storage.readErrors">{{ report.storage.readErrors }}</dd></div>
+          <div><dt>Missing or mismatched index versions</dt><dd [class.bad]="!report.indexAvailable || mismatches">{{ report.indexAvailable ? mismatches : 'Index unavailable' }}</dd></div>
+          <div><dt>Index entries outside catalog</dt><dd>{{ report.indexOnly.join(', ') || 'None' }}</dd></div>
+          <div><dt>Configured sources outside catalog</dt><dd>{{ report.uncataloguedRoutes.join(', ') || 'None' }}</dd></div>
+        </dl>
+        <h2>Ingestion</h2>
+        <dl class="checks">
+          <div><dt>Last confirmed success</dt><dd>{{ time(report.lastSuccess) }}</dd></div>
+          <div><dt>Sources whose last ingest failed</dt><dd [class.bad]="report.failedIngests.length">{{ report.failedIngests.length }}</dd></div>
+        </dl>
+        @for (failure of report.failedIngests; track failure.acronym) {
+          <p class="bad">{{ failure.acronym }} · {{ time(failure.completedAt) }} · {{ failure.errorType || 'Unknown error' }}</p>
+        }
+        <p class="note">Only completed ingestion attempts are recorded. Legacy records and re-extractions do not confirm a download.</p>
+      </section>
+    }
+  </mat-card-content>
+</mat-card>

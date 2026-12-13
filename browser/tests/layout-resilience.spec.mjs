@@ -48,7 +48,7 @@ const SCROLLS_IN_PLACE = [
   {
     selector: '.table-scroll',
     states: [
-      'deploy', 'deploy failed', 'host-disk', 'jvm', 'jvm failed', 'worker-lag', 'environment', 'queue-counts',
+      'deploy', 'deploy failed', 'host-disk', 'terminology', 'jvm', 'jvm failed', 'worker-lag', 'environment', 'queue-counts',
       'resource-counts', 'column help', 'mysql-counts', 'resource-info', 'store unavailable',
     ],
     why: "A table of services, repositories, log files, log tables, variable values, counts or parsing phases, a row each with a column per measurement, which a narrow window scrolls inside its container.",

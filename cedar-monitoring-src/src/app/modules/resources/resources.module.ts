@@ -11,6 +11,7 @@ import {ResourcesMaterialModule} from './resources-material.module';
 import {HealthChecksComponent} from "./pages/health-checks/health-checks.component";
 import {ProfileComponent} from "./pages/profile/profile.component";
 import {ResourceInfoComponent} from "./pages/resource-info/resource-info.component";
+import {TerminologyComponent} from './pages/terminology/terminology.component';
 import {SearchIndexComponent} from "./pages/search-index/search-index.component";
 import {QueueCountsComponent} from "./pages/queue-counts/queue-counts.component";
 import {ResourceCountsComponent} from "./pages/resource-counts/resource-counts.component";
@@ -34,6 +35,7 @@ import {WorkerLagComponent} from "./pages/worker-lag/worker-lag.component";
     ResourceInfoComponent,
     QueueCountsComponent,
     SearchIndexComponent,
+    TerminologyComponent,
     ResourceCountsComponent,
     ResourceCountsOpensearchComponent,
     MySqlCountsComponent,

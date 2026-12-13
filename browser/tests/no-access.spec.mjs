@@ -4,7 +4,7 @@ import { byServer, expectAllHealthChecksErrored, openMonitor, settled } from './
 // Signed in is not the same as allowed: every monitor route needs MONITOR_READ. A user without it is
 // told so once, on its own page, instead of every page filling with refusals that read as outages.
 
-const ROUTES = ['/', '/health-checks', '/queue-counts', '/logs-usage', '/worker-lag', '/host-disk'];
+const ROUTES = ['/', '/health-checks', '/queue-counts', '/logs-usage', '/worker-lag', '/terminology', '/host-disk'];
 
 for (const answer of [401, 403])
   for (const route of ROUTES)

@@ -16,6 +16,12 @@ const PAGES = {
     // The monitor's own health check answers for whether the user may read the Monitor at all.
     refused: (page) => page.locator('app-no-access'),
   },
+  terminology: {
+    route: '/terminology',
+    answers: { 'terminology-report': fixture('terminology') },
+    loaded: (page) => expect(page.getByRole('button', { name: 'DOID' })).toBeVisible(),
+    data: (page) => page.locator('.metrics'),
+  },
   'search index': {
     route: '/search-index',
     answers: { 'jobs': fixture('search-index-job-status') },
