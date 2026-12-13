@@ -105,6 +105,7 @@ tbody th { min-width: 13rem; padding-block: var(--cedar-space-2); }
   background: var(--cedar-surface-raised);
   white-space: normal;
   h2 { margin-top: 0; }
+  p.hash { max-width: 100%; overflow-wrap: anywhere; }
   table { font-size: var(--cedar-font-size-small); table-layout: fixed; }
   td, th { white-space: normal; }
   th:last-child { width: 24%; }
