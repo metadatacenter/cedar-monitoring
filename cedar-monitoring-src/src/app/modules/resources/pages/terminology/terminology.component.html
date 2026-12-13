@@ -54,6 +54,10 @@
               <option value="confirmed">Confirmed ingest</option>
               <option value="unknown">No confirmed ingest</option>
               <option value="failed">Last ingest failed</option>
+              @if (report.refreshEnabled) {
+                <option value="changed">Upstream changes</option>
+                <option value="checkFailed">Unverified or failed checks</option>
+              }
             </select>
           </label>
           <div class="pager">
@@ -62,7 +66,10 @@
             <button [disabled]="offset + pageSize >= filtered.length" (click)="close(); offset = offset + pageSize">Next</button>
           </div>
         </div>
-        <p class="note" #inventory>Choose a source to see its history. Last ingest shows confirmed successes only. Older records may have only a snapshot date.</p>
+        <p class="note" #inventory>Choose a source to see its history. Last ingest shows confirmed successes only. Older records may have only a snapshot date.
+          @if (report.refreshEnabled === false) { Automatic upstream checks are off. }
+          @if (report.refreshEnabled) { Upstream checks run separately from local health checks. }
+        </p>
         @if (!filtered.length) {
           <p role="status">{{ rows.length ? 'No sources match these filters.' : 'No sources in the local catalog.' }}</p>
         } @else {
@@ -94,10 +101,24 @@
                     <td>{{ (row.terms | number) ?? '—' }}</td>
                     <td>{{ bytes(row.bytes) }}</td>
                     <td>{{ row.routing }}</td>
-                    <td><span [class.good]="row.status === 'Current'" [class.bad]="row.status !== 'Current'">{{ row.status }}</span></td>
+                    <td><span [class.good]="row.status === 'Current'" [class.bad]="row.status !== 'Current'">{{ row.status }}</span>
+                      @if (row.check; as check) {
+                        <small>Upstream · {{ check.status }}</small>
+                      }
+                    </td>
                   </tr>
                   @if (selected === row.acronym) {
                     <tr><td [attr.colspan]="columns.length" class="detail">
+                      @if (row.check; as check) {
+                        <h3>Upstream release · {{ check.status }}</h3>
+                        <p>Last checked {{ time(check.lastChecked) }} · Next check {{ check.nextCheck ? time(check.nextCheck) : 'Not scheduled' }}</p>
+                        @if (check.upstream) {
+                          <p class="hash">{{ check.upstream.length === 64 ? 'Publisher SHA-256' : 'Submission' }} {{ check.upstream }}</p>
+                        }
+                        @if (check.reason) { <p>{{ check.reason }}</p> }
+                        @if (check.candidate) { <p class="hash">Candidate {{ check.candidate }}</p> }
+                        @if (check.approval) { <p class="hash">Approval ID {{ check.approval }}</p> }
+                      }
                       @if (detailError) {
                         <div role="alert" class="banner error">{{ detailError }}</div>
                       } @else if (!history) {

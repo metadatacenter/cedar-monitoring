@@ -1,5 +1,18 @@
+export interface TerminologyCheck {
+  status: string;
+  lastChecked?: string;
+  nextCheck?: string;
+  upstream?: string;
+  reason?: string;
+  failures: number;
+  candidate?: string;
+  approval?: string;
+}
+
 export interface TerminologyReport {
   measuredAt: string;
+  refreshEnabled?: boolean;
+  checks?: Record<string, TerminologyCheck>;
   indexAvailable: boolean;
   indexedTerms: number;
   indexOnly: string[];

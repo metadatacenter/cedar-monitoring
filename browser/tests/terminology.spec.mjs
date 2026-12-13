@@ -64,3 +64,24 @@ test('terminology paging and filtering preserve accurate counts', async ({page})
   await expect(page.locator('.source')).toHaveText('T101');
   await expect(page.getByRole('button', {name: 'Previous'})).toBeDisabled();
 });
+
+test('upstream checks stay separate from local health and support review', async ({page}) => {
+  const report = fixture('terminology');
+  report.refreshEnabled = true;
+  report.checks = {
+    DOID: {status: 'Ready', lastChecked: '2026-12-01T10:00:00Z', nextCheck: '2026-12-02T10:00:00Z',
+      upstream: '12', failures: 0, candidate: 'abc', approval: 'def'},
+    LOCALVS: {status: 'Failed', failures: 1, reason: 'HTTP 503'}
+  };
+  await openMonitor(page, {'terminology-report': report,
+    'terminology-report/DOID': {acronym: 'DOID', snapshots: [], events: []}});
+  await page.goto('/terminology');
+  await page.getByRole('combobox', {name: 'Show'}).selectOption('changed');
+  await expect(page.locator('.source')).toHaveText('DOID');
+  await page.locator('.source').click();
+  await expect(page.locator('.detail')).toContainText('Next check 2026-12-02 10:00:00 UTC');
+  await expect(page.locator('.detail')).toContainText('Submission 12');
+  await expect(page.locator('.detail')).toContainText('Approval ID def');
+  await page.getByRole('combobox', {name: 'Show'}).selectOption('checkFailed');
+  await expect(page.locator('.source')).toHaveText('LOCALVS');
+});
