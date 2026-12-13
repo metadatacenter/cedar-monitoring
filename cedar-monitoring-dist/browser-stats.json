@@ -4053,7 +4053,7 @@
       ]
     },
     "node_modules/@org.metadatacenter/cedar-design-tokens/dist/icon-contract.css": {
-      "bytes": 1142,
+      "bytes": 1429,
       "imports": []
     },
     "node_modules/@org.metadatacenter/cedar-design-tokens/dist/icons.js": {
@@ -11341,6 +11341,81 @@
       ],
       "format": "esm"
     },
+    "src/app/modules/resources/pages/terminology/terminology.component.scss": {
+      "bytes": 6824,
+      "imports": []
+    },
+    "src/app/modules/resources/pages/terminology/terminology.component.ts": {
+      "bytes": 54108,
+      "imports": [
+        {
+          "path": "node_modules/@angular/core/fesm2022/core.mjs",
+          "kind": "import-statement",
+          "original": "@angular/core"
+        },
+        {
+          "path": "node_modules/@angular/common/fesm2022/http.mjs",
+          "kind": "import-statement",
+          "original": "@angular/common/http"
+        },
+        {
+          "path": "src/app/services/rest-api-url.service.ts",
+          "kind": "import-statement",
+          "original": "../../../../services/rest-api-url.service"
+        },
+        {
+          "path": "node_modules/@angular/core/fesm2022/core.mjs",
+          "kind": "import-statement",
+          "original": "@angular/core"
+        },
+        {
+          "path": "src/app/modules/shared/directives/cedar-icon.directive.ts",
+          "kind": "import-statement",
+          "original": "../../../shared/directives/cedar-icon.directive"
+        },
+        {
+          "path": "src/app/modules/shared/components/header/header.component.ts",
+          "kind": "import-statement",
+          "original": "../../../shared/components/header/header.component"
+        },
+        {
+          "path": "src/app/modules/shared/directives/scroll-region.directive.ts",
+          "kind": "import-statement",
+          "original": "../../../shared/directives/scroll-region.directive"
+        },
+        {
+          "path": "node_modules/@angular/material/fesm2022/button.mjs",
+          "kind": "import-statement",
+          "original": "@angular/material/button"
+        },
+        {
+          "path": "node_modules/@angular/material/fesm2022/card.mjs",
+          "kind": "import-statement",
+          "original": "@angular/material/card"
+        },
+        {
+          "path": "node_modules/@angular/material/fesm2022/icon.mjs",
+          "kind": "import-statement",
+          "original": "@angular/material/icon"
+        },
+        {
+          "path": "node_modules/@angular/forms/fesm2022/forms.mjs",
+          "kind": "import-statement",
+          "original": "@angular/forms"
+        },
+        {
+          "path": "node_modules/@angular/common/fesm2022/common.mjs",
+          "kind": "import-statement",
+          "original": "@angular/common"
+        },
+        {
+          "path": "<runtime>",
+          "kind": "import-statement",
+          "external": true
+        }
+      ],
+      "format": "esm"
+    },
     "src/app/modules/resources/pages/worker-lag/worker-lag.component.scss": {
       "bytes": 4131,
       "imports": []
@@ -11453,7 +11528,7 @@
       "format": "esm"
     },
     "src/app/modules/resources/resources-routing.module.ts": {
-      "bytes": 4139,
+      "bytes": 4337,
       "imports": [
         {
           "path": "node_modules/@angular/router/fesm2022/router.mjs",
@@ -11484,6 +11559,11 @@
           "path": "src/app/modules/resources/pages/resource-info/resource-info.component.ts",
           "kind": "import-statement",
           "original": "./pages/resource-info/resource-info.component"
+        },
+        {
+          "path": "src/app/modules/resources/pages/terminology/terminology.component.ts",
+          "kind": "import-statement",
+          "original": "./pages/terminology/terminology.component"
         },
         {
           "path": "src/app/modules/resources/pages/search-index/search-index.component.ts",
@@ -11559,7 +11639,7 @@
       "format": "esm"
     },
     "src/app/modules/resources/resources.module.ts": {
-      "bytes": 2637,
+      "bytes": 2719,
       "imports": [
         {
           "path": "node_modules/@angular/core/fesm2022/core.mjs",
@@ -11625,6 +11705,11 @@
           "path": "src/app/modules/resources/pages/resource-info/resource-info.component.ts",
           "kind": "import-statement",
           "original": "./pages/resource-info/resource-info.component"
+        },
+        {
+          "path": "src/app/modules/resources/pages/terminology/terminology.component.ts",
+          "kind": "import-statement",
+          "original": "./pages/terminology/terminology.component"
         },
         {
           "path": "src/app/modules/resources/pages/search-index/search-index.component.ts",
@@ -12106,7 +12191,7 @@
       "imports": []
     },
     "src/app/modules/shared/pages/dashboard/dashboard.component.ts": {
-      "bytes": 12607,
+      "bytes": 13230,
       "imports": [
         {
           "path": "src/app/modules/shared/components/base/cedar-page-component.component.ts",
@@ -13455,7 +13540,7 @@
       "format": "esm"
     },
     "src/app/services/rest-api-url.service.ts": {
-      "bytes": 6576,
+      "bytes": 6719,
       "imports": [
         {
           "path": "src/app/resource-address.ts",
@@ -13819,7 +13904,7 @@
       "format": "esm"
     },
     "src/styles.scss": {
-      "bytes": 47133,
+      "bytes": 46726,
       "imports": [
         {
           "path": "node_modules/@org.metadatacenter/cedar-design-tokens/dist/custom-properties.css",
@@ -13850,191 +13935,7 @@
       "bytes": 0,
       "ng-component": true
     },
-    "chunk-4DFKN4UB.js": {
-      "imports": [
-        {
-          "path": "chunk-BTCHAJYA.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "chunk-YEWEO3AL.js",
-          "kind": "import-statement"
-        }
-      ],
-      "exports": [
-        "ResourcesModule"
-      ],
-      "entryPoint": "src/app/modules/resources/resources.module.ts",
-      "inputs": {
-        "node_modules/@angular/cdk/fesm2022/_dispose-view-repeater-strategy-chunk.mjs": {
-          "bytesInOutput": 323
-        },
-        "node_modules/@angular/cdk/fesm2022/_unique-selection-dispatcher-chunk.mjs": {
-          "bytesInOutput": 324
-        },
-        "node_modules/@angular/cdk/fesm2022/accordion.mjs": {
-          "bytesInOutput": 1997
-        },
-        "node_modules/@angular/cdk/fesm2022/clipboard.mjs": {
-          "bytesInOutput": 2115
-        },
-        "node_modules/@angular/cdk/fesm2022/collections.mjs": {
-          "bytesInOutput": 0
-        },
-        "node_modules/@angular/cdk/fesm2022/observers-private.mjs": {
-          "bytesInOutput": 1253
-        },
-        "node_modules/@angular/cdk/fesm2022/table.mjs": {
-          "bytesInOutput": 30012
-        },
-        "node_modules/@angular/cdk/fesm2022/text-field.mjs": {
-          "bytesInOutput": 2374
-        },
-        "node_modules/@angular/forms/fesm2022/_validation_errors-chunk.mjs": {
-          "bytesInOutput": 157
-        },
-        "node_modules/@angular/forms/fesm2022/forms.mjs": {
-          "bytesInOutput": 44833
-        },
-        "node_modules/@angular/forms/fesm2022/signals.mjs": {
-          "bytesInOutput": 72
-        },
-        "node_modules/@angular/material/fesm2022/_error-options-chunk.mjs": {
-          "bytesInOutput": 288
-        },
-        "node_modules/@angular/material/fesm2022/_error-state-chunk.mjs": {
-          "bytesInOutput": 784
-        },
-        "node_modules/@angular/material/fesm2022/_form-field-chunk.mjs": {
-          "bytesInOutput": 59437
-        },
-        "node_modules/@angular/material/fesm2022/_input-value-accessor-chunk.mjs": {
-          "bytesInOutput": 41
-        },
-        "node_modules/@angular/material/fesm2022/_internal-form-field-chunk.mjs": {
-          "bytesInOutput": 1520
-        },
-        "node_modules/@angular/material/fesm2022/_tooltip-chunk.mjs": {
-          "bytesInOutput": 17315
-        },
-        "node_modules/@angular/material/fesm2022/checkbox.mjs": {
-          "bytesInOutput": 28880
-        },
-        "node_modules/@angular/material/fesm2022/core.mjs": {
-          "bytesInOutput": 0
-        },
-        "node_modules/@angular/material/fesm2022/expansion.mjs": {
-          "bytesInOutput": 17060
-        },
-        "node_modules/@angular/material/fesm2022/form-field.mjs": {
-          "bytesInOutput": 153
-        },
-        "node_modules/@angular/material/fesm2022/input.mjs": {
-          "bytesInOutput": 7249
-        },
-        "node_modules/@angular/material/fesm2022/table.mjs": {
-          "bytesInOutput": 10387
-        },
-        "node_modules/@angular/material/fesm2022/tooltip.mjs": {
-          "bytesInOutput": 156
-        },
-        "src/app/modules/resources/pages/deploy-matrix/deploy-matrix.component.ts": {
-          "bytesInOutput": 15289
-        },
-        "src/app/modules/resources/pages/environment-matrix/environment-matrix.component.ts": {
-          "bytesInOutput": 26241
-        },
-        "src/app/modules/resources/pages/health-checks/health-checks.component.ts": {
-          "bytesInOutput": 3348
-        },
-        "src/app/modules/resources/pages/host-disk/host-disk.component.ts": {
-          "bytesInOutput": 10416
-        },
-        "src/app/modules/resources/pages/jvm-insight/jvm-insight.component.ts": {
-          "bytesInOutput": 11447
-        },
-        "src/app/modules/resources/pages/log-explorer/log-explorer.component.ts": {
-          "bytesInOutput": 43276
-        },
-        "src/app/modules/resources/pages/log-usage/log-usage.component.ts": {
-          "bytesInOutput": 16674
-        },
-        "src/app/modules/resources/pages/mysql-counts/mysql-counts.component.ts": {
-          "bytesInOutput": 8545
-        },
-        "src/app/modules/resources/pages/profile/profile.component.ts": {
-          "bytesInOutput": 2830
-        },
-        "src/app/modules/resources/pages/queue-counts/queue-counts.component.ts": {
-          "bytesInOutput": 6375
-        },
-        "src/app/modules/resources/pages/resource-counts-opensearch/resource-counts-opensearch.component.ts": {
-          "bytesInOutput": 4434
-        },
-        "src/app/modules/resources/pages/resource-counts/resource-counts.component.ts": {
-          "bytesInOutput": 15349
-        },
-        "src/app/modules/resources/pages/resource-info/resource-info.component.ts": {
-          "bytesInOutput": 17791
-        },
-        "src/app/modules/resources/pages/search-index/search-index.component.ts": {
-          "bytesInOutput": 12260
-        },
-        "src/app/modules/resources/pages/server-configuration/server-configuration.component.ts": {
-          "bytesInOutput": 5574
-        },
-        "src/app/modules/resources/pages/worker-lag/worker-lag.component.ts": {
-          "bytesInOutput": 10253
-        },
-        "src/app/modules/resources/resources-material.module.ts": {
-          "bytesInOutput": 178
-        },
-        "src/app/modules/resources/resources-routing.module.ts": {
-          "bytesInOutput": 1033
-        },
-        "src/app/modules/resources/resources.module.ts": {
-          "bytesInOutput": 178
-        },
-        "src/app/modules/shared/components/json-view/json-view.component.ts": {
-          "bytesInOutput": 1988
-        },
-        "src/app/modules/shared/directives/scroll-region.directive.ts": {
-          "bytesInOutput": 1049
-        },
-        "src/app/modules/shared/pipes/noun.pipe.ts": {
-          "bytesInOutput": 221
-        },
-        "src/app/modules/shared/util/load-failure.ts": {
-          "bytesInOutput": 84
-        },
-        "src/app/modules/shared/util/report-refresh.ts": {
-          "bytesInOutput": 831
-        },
-        "src/app/services/load-data/host-report.service.ts": {
-          "bytesInOutput": 334
-        },
-        "src/app/services/load-data/log-query.service.ts": {
-          "bytesInOutput": 630
-        },
-        "src/app/services/load-data/log-usage.service.ts": {
-          "bytesInOutput": 619
-        },
-        "src/app/services/load-data/server-report.service.ts": {
-          "bytesInOutput": 1255
-        },
-        "src/app/services/load-data/worker-lag.service.ts": {
-          "bytesInOutput": 280
-        },
-        "src/app/services/microservices.service.ts": {
-          "bytesInOutput": 352
-        },
-        "src/app/shared/model/store-section.model.ts": {
-          "bytesInOutput": 48
-        }
-      },
-      "bytes": 447779
-    },
-    "chunk-BTCHAJYA.js": {
+    "chunk-SBL7VHC6.js": {
       "imports": [
         {
           "path": "chunk-YEWEO3AL.js",
@@ -14212,6 +14113,7 @@
         "ka",
         "kb",
         "kc",
+        "kd",
         "l",
         "la",
         "lb",
@@ -14392,7 +14294,7 @@
           "bytesInOutput": 0
         },
         "node_modules/@angular/core/fesm2022/_debug_node-chunk.mjs": {
-          "bytesInOutput": 108884
+          "bytesInOutput": 108908
         },
         "node_modules/@angular/core/fesm2022/_effect-chunk.mjs": {
           "bytesInOutput": 4365
@@ -14851,7 +14753,7 @@
           "bytesInOutput": 105
         },
         "src/app/modules/shared/pages/dashboard/dashboard.component.ts": {
-          "bytesInOutput": 5731
+          "bytesInOutput": 6038
         },
         "src/app/modules/shared/pages/no-access/no-access.component.ts": {
           "bytesInOutput": 3146
@@ -14920,7 +14822,7 @@
           "bytesInOutput": 483
         },
         "src/app/services/rest-api-url.service.ts": {
-          "bytesInOutput": 3653
+          "bytesInOutput": 3747
         },
         "src/app/services/spinner.service.ts": {
           "bytesInOutput": 323
@@ -14995,7 +14897,7 @@
           "bytesInOutput": 14
         }
       },
-      "bytes": 626173
+      "bytes": 626606
     },
     "chunk-UGUWSYB3.js": {
       "imports": [
@@ -15015,6 +14917,193 @@
         }
       },
       "bytes": 6099
+    },
+    "chunk-Y2LVKR64.js": {
+      "imports": [
+        {
+          "path": "chunk-SBL7VHC6.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "chunk-YEWEO3AL.js",
+          "kind": "import-statement"
+        }
+      ],
+      "exports": [
+        "ResourcesModule"
+      ],
+      "entryPoint": "src/app/modules/resources/resources.module.ts",
+      "inputs": {
+        "node_modules/@angular/cdk/fesm2022/_dispose-view-repeater-strategy-chunk.mjs": {
+          "bytesInOutput": 323
+        },
+        "node_modules/@angular/cdk/fesm2022/_unique-selection-dispatcher-chunk.mjs": {
+          "bytesInOutput": 324
+        },
+        "node_modules/@angular/cdk/fesm2022/accordion.mjs": {
+          "bytesInOutput": 1997
+        },
+        "node_modules/@angular/cdk/fesm2022/clipboard.mjs": {
+          "bytesInOutput": 2115
+        },
+        "node_modules/@angular/cdk/fesm2022/collections.mjs": {
+          "bytesInOutput": 0
+        },
+        "node_modules/@angular/cdk/fesm2022/observers-private.mjs": {
+          "bytesInOutput": 1253
+        },
+        "node_modules/@angular/cdk/fesm2022/table.mjs": {
+          "bytesInOutput": 30012
+        },
+        "node_modules/@angular/cdk/fesm2022/text-field.mjs": {
+          "bytesInOutput": 2374
+        },
+        "node_modules/@angular/forms/fesm2022/_validation_errors-chunk.mjs": {
+          "bytesInOutput": 157
+        },
+        "node_modules/@angular/forms/fesm2022/forms.mjs": {
+          "bytesInOutput": 44833
+        },
+        "node_modules/@angular/forms/fesm2022/signals.mjs": {
+          "bytesInOutput": 72
+        },
+        "node_modules/@angular/material/fesm2022/_error-options-chunk.mjs": {
+          "bytesInOutput": 288
+        },
+        "node_modules/@angular/material/fesm2022/_error-state-chunk.mjs": {
+          "bytesInOutput": 784
+        },
+        "node_modules/@angular/material/fesm2022/_form-field-chunk.mjs": {
+          "bytesInOutput": 59437
+        },
+        "node_modules/@angular/material/fesm2022/_input-value-accessor-chunk.mjs": {
+          "bytesInOutput": 41
+        },
+        "node_modules/@angular/material/fesm2022/_internal-form-field-chunk.mjs": {
+          "bytesInOutput": 1520
+        },
+        "node_modules/@angular/material/fesm2022/_tooltip-chunk.mjs": {
+          "bytesInOutput": 17315
+        },
+        "node_modules/@angular/material/fesm2022/checkbox.mjs": {
+          "bytesInOutput": 28880
+        },
+        "node_modules/@angular/material/fesm2022/core.mjs": {
+          "bytesInOutput": 0
+        },
+        "node_modules/@angular/material/fesm2022/expansion.mjs": {
+          "bytesInOutput": 17060
+        },
+        "node_modules/@angular/material/fesm2022/form-field.mjs": {
+          "bytesInOutput": 153
+        },
+        "node_modules/@angular/material/fesm2022/input.mjs": {
+          "bytesInOutput": 7249
+        },
+        "node_modules/@angular/material/fesm2022/table.mjs": {
+          "bytesInOutput": 10387
+        },
+        "node_modules/@angular/material/fesm2022/tooltip.mjs": {
+          "bytesInOutput": 156
+        },
+        "src/app/modules/resources/pages/deploy-matrix/deploy-matrix.component.ts": {
+          "bytesInOutput": 15289
+        },
+        "src/app/modules/resources/pages/environment-matrix/environment-matrix.component.ts": {
+          "bytesInOutput": 26241
+        },
+        "src/app/modules/resources/pages/health-checks/health-checks.component.ts": {
+          "bytesInOutput": 3348
+        },
+        "src/app/modules/resources/pages/host-disk/host-disk.component.ts": {
+          "bytesInOutput": 10416
+        },
+        "src/app/modules/resources/pages/jvm-insight/jvm-insight.component.ts": {
+          "bytesInOutput": 11447
+        },
+        "src/app/modules/resources/pages/log-explorer/log-explorer.component.ts": {
+          "bytesInOutput": 43276
+        },
+        "src/app/modules/resources/pages/log-usage/log-usage.component.ts": {
+          "bytesInOutput": 16674
+        },
+        "src/app/modules/resources/pages/mysql-counts/mysql-counts.component.ts": {
+          "bytesInOutput": 8545
+        },
+        "src/app/modules/resources/pages/profile/profile.component.ts": {
+          "bytesInOutput": 2830
+        },
+        "src/app/modules/resources/pages/queue-counts/queue-counts.component.ts": {
+          "bytesInOutput": 6375
+        },
+        "src/app/modules/resources/pages/resource-counts-opensearch/resource-counts-opensearch.component.ts": {
+          "bytesInOutput": 4434
+        },
+        "src/app/modules/resources/pages/resource-counts/resource-counts.component.ts": {
+          "bytesInOutput": 15349
+        },
+        "src/app/modules/resources/pages/resource-info/resource-info.component.ts": {
+          "bytesInOutput": 17791
+        },
+        "src/app/modules/resources/pages/search-index/search-index.component.ts": {
+          "bytesInOutput": 12260
+        },
+        "src/app/modules/resources/pages/server-configuration/server-configuration.component.ts": {
+          "bytesInOutput": 5574
+        },
+        "src/app/modules/resources/pages/terminology/terminology.component.ts": {
+          "bytesInOutput": 27074
+        },
+        "src/app/modules/resources/pages/worker-lag/worker-lag.component.ts": {
+          "bytesInOutput": 10253
+        },
+        "src/app/modules/resources/resources-material.module.ts": {
+          "bytesInOutput": 178
+        },
+        "src/app/modules/resources/resources-routing.module.ts": {
+          "bytesInOutput": 1084
+        },
+        "src/app/modules/resources/resources.module.ts": {
+          "bytesInOutput": 178
+        },
+        "src/app/modules/shared/components/json-view/json-view.component.ts": {
+          "bytesInOutput": 1988
+        },
+        "src/app/modules/shared/directives/scroll-region.directive.ts": {
+          "bytesInOutput": 1049
+        },
+        "src/app/modules/shared/pipes/noun.pipe.ts": {
+          "bytesInOutput": 221
+        },
+        "src/app/modules/shared/util/load-failure.ts": {
+          "bytesInOutput": 84
+        },
+        "src/app/modules/shared/util/report-refresh.ts": {
+          "bytesInOutput": 831
+        },
+        "src/app/services/load-data/host-report.service.ts": {
+          "bytesInOutput": 334
+        },
+        "src/app/services/load-data/log-query.service.ts": {
+          "bytesInOutput": 630
+        },
+        "src/app/services/load-data/log-usage.service.ts": {
+          "bytesInOutput": 619
+        },
+        "src/app/services/load-data/server-report.service.ts": {
+          "bytesInOutput": 1255
+        },
+        "src/app/services/load-data/worker-lag.service.ts": {
+          "bytesInOutput": 280
+        },
+        "src/app/services/microservices.service.ts": {
+          "bytesInOutput": 352
+        },
+        "src/app/shared/model/store-section.model.ts": {
+          "bytesInOutput": 48
+        }
+      },
+      "bytes": 474913
     },
     "chunk-YEWEO3AL.js": {
       "imports": [],
@@ -15128,10 +15217,10 @@
       "bytes": 4663,
       "ng-component": true
     },
-    "main-Q7AHUCBU.js": {
+    "main-65CXSGVW.js": {
       "imports": [
         {
-          "path": "chunk-BTCHAJYA.js",
+          "path": "chunk-SBL7VHC6.js",
           "kind": "import-statement"
         },
         {
@@ -15139,7 +15228,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "chunk-4DFKN4UB.js",
+          "path": "chunk-Y2LVKR64.js",
           "kind": "dynamic-import"
         }
       ],
@@ -15424,7 +15513,7 @@
       "bytes": 381,
       "ng-component": true
     },
-    "styles-4YVCIU7A.css": {
+    "styles-2KKBPKPK.css": {
       "imports": [
         {
           "path": "media/83572c3ab2cc39e33fb02c9050652e82eb00351564f8fa1581b586372934a754-PRJ7OQMU.woff2",
@@ -15498,13 +15587,23 @@
           "bytesInOutput": 3936
         },
         "node_modules/@org.metadatacenter/cedar-design-tokens/dist/icon-contract.css": {
-          "bytesInOutput": 1049
+          "bytesInOutput": 1292
         },
         "src/styles.scss": {
-          "bytesInOutput": 43661
+          "bytesInOutput": 43524
         }
       },
-      "bytes": 50618
+      "bytes": 50724
+    },
+    "terminology.component-Q6J7DABK.css": {
+      "imports": [],
+      "inputs": {
+        "src/app/modules/resources/pages/terminology/terminology.component.scss": {
+          "bytesInOutput": 5870
+        }
+      },
+      "bytes": 5871,
+      "ng-component": true
     },
     "worker-lag.component-GTWAOV2A.css": {
       "imports": [],
