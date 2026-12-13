@@ -1,0 +1,26 @@
+{
+  "measuredAt": "2026-11-11T12:00:00Z",
+  "indexAvailable": true,
+  "indexedTerms": 450,
+  "indexOnly": [],
+  "uncataloguedRoutes": [],
+  "failedIngests": [],
+  "lastSuccess": "2026-11-10T12:00:00Z",
+  "storage": {
+    "catalog": 20000, "index": 1000000, "telemetry": 2000, "snapshots": 3200000,
+    "downloads": 250000, "workingCopies": 12000, "unreferenced": 42000, "other": 0, "readErrors": 0
+  },
+  "sources": [
+    {
+      "acronym": "DOID", "name": "Human Disease Ontology", "kind": "ontology", "authority": "bioportal",
+      "search": true, "browse": true, "releases": 1, "snapshots": 2, "bytes": 3000000, "missingFiles": 0,
+      "currentId": "abc", "version": "1.0", "releasedAt": "2026-03-01", "lastSnapshot": "2026-11-10T12:00:00Z",
+      "lastSuccess": "2026-11-10T12:00:00Z", "lastAttempt": "succeeded", "indexedId": "abc", "terms": 400
+    },
+    {
+      "acronym": "LOCALVS", "name": "Local value sets", "kind": "value_set_collection", "authority": "ols",
+      "search": true, "browse": false, "releases": 1, "snapshots": 1, "bytes": 200000, "missingFiles": 0,
+      "currentId": "def", "lastSnapshot": "2026-02-01T00:00:00Z", "lastSuccess": null, "indexedId": "def", "terms": 50
+    }
+  ]
+}

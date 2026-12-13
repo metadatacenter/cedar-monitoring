@@ -155,6 +155,28 @@
       "test": "browser/tests/surfaces.spec.mjs"
     },
     {
+      "id": "monitoring.terminology",
+      "name": "Terminology",
+      "section": "Monitoring",
+      "source": [
+        {
+          "file": "cedar-monitoring-src/src/app/modules/resources/resources-routing.module.ts",
+          "anchor": "path: 'terminology'"
+        },
+        {
+          "file": "cedar-monitoring-src/src/app/modules/resources/pages/terminology/terminology.component.ts",
+          "anchor": "export class TerminologyComponent"
+        }
+      ],
+      "contract": "page",
+      "scenario": "terminology",
+      "selector": "app-root",
+      "states": [
+        "open"
+      ],
+      "test": "browser/tests/surfaces.spec.mjs"
+    },
+    {
       "id": "monitoring.queue-counts",
       "name": "Queue Counts",
       "section": "Monitoring",

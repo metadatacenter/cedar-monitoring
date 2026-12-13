@@ -17,6 +17,10 @@ export class RestApiUrlService {
     return `${this.API_URL}`;
   }
 
+  terminologyReport(acronym?: string): string {
+    return this.base() + 'terminology-report' + (acronym ? '/' + encodeURIComponent(acronym) : '');
+  }
+
   private healthChecks() {
     return `${this.base()}healthcheck`;
   }

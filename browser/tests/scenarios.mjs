@@ -55,6 +55,12 @@ export const scenarios = {
     await expect(page.locator('app-json-view')).toHaveCount(5);
     await settled(page);
   },
+  terminology: async (page) => {
+    await openMonitor(page, { 'terminology-report': fixture('terminology') });
+    await page.goto('/terminology');
+    await expect(page.getByRole('button', {name: 'DOID'})).toBeVisible();
+    await settled(page);
+  },
   'search-index': async (page) => {
     await openMonitor(page, { 'jobs': fixture('search-index-job-status') });
     await page.goto('/search-index');
