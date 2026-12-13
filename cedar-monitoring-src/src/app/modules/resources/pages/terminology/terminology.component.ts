@@ -2,9 +2,9 @@ import {ChangeDetectionStrategy, Component, OnDestroy, OnInit, inject} from '@an
 import {HttpClient} from '@angular/common/http';
 import {Subscription} from 'rxjs';
 import {RestApiUrlService} from '../../../../services/rest-api-url.service';
-import {TerminologyHistory, TerminologyReport, TerminologySource} from '../../../../shared/model/terminology-report.model';
+import {TerminologyCheck, TerminologyHistory, TerminologyReport, TerminologySource} from '../../../../shared/model/terminology-report.model';
 
-type Row = TerminologySource & {status: string; routing: string; displayVersion: string};
+type Row = TerminologySource & {check?: TerminologyCheck; status: string; routing: string; displayVersion: string};
 const columns = [
   ['acronym', 'Source'], ['displayVersion', 'Current version'], ['releases', 'Releases'],
   ['snapshots', 'Snapshots'], ['lastSuccess', 'Last ingest'], ['terms', 'Indexed terms'],
@@ -74,6 +74,7 @@ export class TerminologyComponent implements OnInit, OnDestroy {
     this.report = report;
     this.rows = report.sources.map(s => ({
       ...s,
+      check: report.checks?.[s.acronym],
       displayVersion: s.version || s.releasedAt?.slice(0, 10) || s.currentId?.slice(0, 12) || '—',
       routing: s.search ? (s.browse ? 'Search & browse' : 'Search only') : s.browse ? 'Browse only' : 'Neither',
       status: s.missingFiles ? 'File unavailable' : !s.currentId ? 'No current tag' :
@@ -108,6 +109,8 @@ export class TerminologyComponent implements OnInit, OnDestroy {
       if (this.authority && (r.authority || 'Unknown') !== this.authority) return false;
       if (query && ![r.acronym, r.name, r.currentId, r.version].some(v => v?.toLowerCase().includes(query))) return false;
       switch (this.filter) {
+        case 'changed': return ['Changed', 'Ready', 'Review'].includes(r.check?.status ?? '');
+        case 'checkFailed': return ['Failed', 'Unverified', 'Unsupported'].includes(r.check?.status ?? '');
         case 'issues': return r.status !== 'Current';
         case 'partial': return !r.search || !r.browse;
         case 'confirmed': return !!r.lastSuccess;
