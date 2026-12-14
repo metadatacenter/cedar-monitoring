@@ -17,6 +17,10 @@ export class RestApiUrlService {
     return `${this.API_URL}`;
   }
 
+  releaseImpact(): string {
+    return this.base() + 'release-impact';
+  }
+
   terminologyReport(acronym?: string): string {
     return this.base() + 'terminology-report' + (acronym ? '/' + encodeURIComponent(acronym) : '');
   }

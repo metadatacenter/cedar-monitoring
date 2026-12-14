@@ -37,7 +37,8 @@ small { display: block; font-weight: var(--cedar-font-weight-regular); }
   }
   dd { font-size: var(--cedar-font-size-large); margin-top: var(--cedar-space-1); }
 }
-[role='tablist'] { @include patterns.tabs; }
+[role='tablist'] { @include patterns.tabs; flex-wrap: wrap; }
+
 [role='tab'] { @include patterns.tab; }
 .filters {
   margin-top: var(--cedar-space-4);

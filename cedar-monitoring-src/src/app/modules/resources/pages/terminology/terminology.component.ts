@@ -1,4 +1,6 @@
-import {ChangeDetectionStrategy, Component, OnDestroy, OnInit, inject} from '@angular/core';
+import {KeycloakEventTypeLegacy, KeycloakService} from 'keycloak-angular';
+import {isReleaseImpact, ReleaseImpact} from '../../../../shared/model/release-impact.model';
+import {ChangeDetectionStrategy, Component, HostListener, OnDestroy, OnInit, inject} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {Subscription} from 'rxjs';
 import {RestApiUrlService} from '../../../../services/rest-api-url.service';
@@ -24,7 +26,57 @@ export class TerminologyComponent implements OnInit, OnDestroy {
   private urls = inject(RestApiUrlService);
   private load?: Subscription;
   private detail?: Subscription;
-  readonly tabs = ['Inventory', 'Storage', 'Health'];
+  private readonly keycloak = inject(KeycloakService);
+  private readonly standardTabs = ['Inventory', 'Storage', 'Health'];
+  tabs = this.standardTabs;
+  impact?: ReleaseImpact;
+  private impactLoad?: Subscription;
+  private authEvents?: Subscription;
+  private recheck?: ReturnType<typeof setTimeout>;
+  private resumeImpact = false;
+
+  private clearImpact(): void {
+    this.impactLoad?.unsubscribe();
+    clearTimeout(this.recheck);
+    this.impact = undefined;
+    this.tabs = this.standardTabs;
+    if (this.tab === 3) this.tab = 0;
+  }
+
+  private loadImpact(): void {
+    this.impactLoad?.unsubscribe();
+    clearTimeout(this.recheck);
+    const instance = this.keycloak.getKeycloakInstance();
+    const user = instance.subject;
+    if (!user || !instance.authenticated) {
+      this.clearImpact();
+      return;
+    }
+    this.impactLoad = this.http.get<unknown>(this.urls.releaseImpact(), {timeout: 5000}).subscribe({
+      next: report => {
+        const current = this.keycloak.getKeycloakInstance();
+        if (!current.authenticated || current.subject !== user || !isReleaseImpact(report)) {
+          this.clearImpact();
+          return;
+        }
+        this.impact = report;
+        this.tabs = [...this.standardTabs, 'Release impact'];
+        this.recheck = setTimeout(() => this.loadImpact(), 60000);
+      },
+      error: () => this.clearImpact()
+    });
+  }
+
+  @HostListener('document:visibilitychange')
+  visibilityChanged(): void {
+    if (document.hidden) {
+      this.resumeImpact = !!this.impact || (!!this.impactLoad && !this.impactLoad.closed);
+      this.clearImpact();
+    } else if (this.resumeImpact) {
+      this.resumeImpact = false;
+      this.loadImpact();
+    }
+  }
   readonly columns = columns;
   readonly pageSize = 25;
   tab = 0;
@@ -52,13 +104,24 @@ export class TerminologyComponent implements OnInit, OnDestroy {
   history?: TerminologyHistory;
   detailError = '';
 
-  ngOnInit(): void { this.reload(); }
+  ngOnInit(): void {
+    this.authEvents = this.keycloak.keycloakEvents$.subscribe(event => {
+      if (event.type === KeycloakEventTypeLegacy.OnAuthRefreshSuccess) return;
+      this.resumeImpact = false;
+      this.clearImpact();
+    });
+    this.reload();
+  }
   ngOnDestroy(): void {
+    this.authEvents?.unsubscribe();
+    this.clearImpact();
     this.load?.unsubscribe();
     this.detail?.unsubscribe();
   }
 
   reload(): void {
+    this.clearImpact();
+    this.loadImpact();
     this.load?.unsubscribe();
     this.close();
     this.report = undefined;

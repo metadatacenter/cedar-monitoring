@@ -200,6 +200,37 @@
         }
         <p class="note">Only completed ingestion attempts are recorded. Legacy records and re-extractions do not confirm a download.</p>
       </section>
+      @if (impact; as simulation) {
+        <section role="tabpanel" id="term-panel-3" aria-labelledby="term-tab-3" [hidden]="tab !== 3" tabindex="0">
+          <h2>{{ simulation.source }} release simulation</h2>
+          <p class="note">Generated {{ simulation.generatedAt * 1000 | date:'MMM d, y, HH:mm':'UTC' }} UTC.
+            This comparison keeps version pins in place. It does not activate a release or measure recorded answers.</p>
+          <dl class="checks">
+            <div><dt>Baseline</dt><dd><code>{{ simulation.before }}</code></dd></div>
+            <div><dt>Candidate</dt><dd><code>{{ simulation.after }}</code></dd></div>
+            <div><dt>Branch rule</dt><dd>{{ simulation.policy === 'INCLUSIVE' ? 'Root and descendants' : 'Descendants only' }}</dd></div>
+          </dl>
+          @if (!simulation.inventoryComplete) {
+            <p class="banner">The template inventory was incomplete. Coverage is limited to the fields captured.</p>
+          }
+          @if (simulation.counts; as c) {
+            <h3>{{ c.fields | number }} fields across {{ c.templates | number }} templates</h3>
+            <dl class="metrics">
+              <div><dt>Allowed terms changed</dt><dd>{{ c.membership | number }}</dd></div>
+              <div><dt>Metadata or paths only</dt><dd>{{ c.metadataOrPath | number }}</dd></div>
+              <div><dt>Unchanged</dt><dd>{{ c.unchanged | number }}</dd></div>
+              <div><dt>Pinned</dt><dd>{{ c.pinned | number }}</dd></div>
+              <div><dt>Unresolved</dt><dd>{{ c.unresolved | number }}</dd></div>
+            </dl>
+            @if (c.unresolved) {
+              <p class="note">The comparison could not determine all permitted terms for the unresolved fields.
+                They are excluded from both the changed and unchanged counts.</p>
+            }
+          } @else {
+            <p class="note">All counts are withheld because this comparison includes a small group of templates.</p>
+          }
+        </section>
+      }
     }
   </mat-card-content>
 </mat-card>
