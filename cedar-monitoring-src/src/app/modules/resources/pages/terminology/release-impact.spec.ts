@@ -55,6 +55,25 @@ describe('Release impact in Terminology', () => {
     });
   }
 
+  it('inherits the shared typography and spacing roles on the release impact tab', () => {
+    const {fixture, request, tabs, el} = start();
+    request.flush(approved);
+    fixture.detectChanges();
+    tabs()[3].click();
+    fixture.detectChanges();
+    const panel = el.querySelector<HTMLElement>('#term-panel-3')!;
+    const role = (selector: string) => getComputedStyle(panel.querySelector(selector)!);
+    expect(role('h2').fontFamily).toContain('CEDAR Roboto');
+    expect(role('.metrics').display).toBe('grid');
+    el.style.setProperty('--cedar-font-size-large', '19px');
+    el.style.setProperty('--cedar-font-size-small', '13px');
+    el.style.setProperty('--cedar-space-3', '15px');
+    expect(role('h2').fontSize).toBe('19px');
+    expect(role('.metrics dd').fontSize).toBe('19px');
+    expect(role('.metrics dt').fontSize).toBe('13px');
+    expect(role('.metrics').gap).toBe('15px');
+  });
+
   it('shows only the authorized simulation, supports keyboard navigation and clears on logout', () => {
     const {fixture, request, tabs, events, el} = start();
     request.flush(approved);
