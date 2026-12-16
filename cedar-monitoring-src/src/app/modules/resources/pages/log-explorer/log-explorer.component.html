@@ -54,7 +54,8 @@
         </div>
       }
       @if (!activeBoard) {
-        <input spellcheck="false" class="txt" [(ngModel)]="contains" (keyup.enter)="resetAndLoad()"
+        <input spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" writingsuggestions="false"
+          class="txt" [(ngModel)]="contains" (keyup.enter)="resetAndLoad()"
           [placeholder]="table === 'request' ? 'path contains…' : 'query contains…'">
         <label class="fld">Min duration
           <select [(ngModel)]="minDurationMs" (change)="resetAndLoad()">

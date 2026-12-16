@@ -36,7 +36,8 @@
       <section role="tabpanel" id="term-panel-0" aria-labelledby="term-tab-0" [hidden]="tab !== 0">
         <div class="filters">
           <label>Find a source
-            <input type="search" spellcheck="false" placeholder="Acronym, name or version" [(ngModel)]="query" (ngModelChange)="apply()">
+            <input type="search" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" writingsuggestions="false"
+              placeholder="Acronym, name or version" [(ngModel)]="query" (ngModelChange)="apply()">
           </label>
           <label>Authority
             <select [(ngModel)]="authority" (ngModelChange)="apply()">
