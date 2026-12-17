@@ -227,6 +227,51 @@
     ></app-json-view>
   }
 
+  @if (reportDataValueConstraint) {
+    <app-json-view
+      [inputObject]="reportDataValueConstraint.neo4j.artifact"
+      title="Neo4j - Value Constraint"
+      icon="property"
+      subtitle="Data loaded from Neo4j using folderSession.findArtifactById();"
+    ></app-json-view>
+  }
+
+  @if (reportDataValueConstraint) {
+    <app-json-view
+      [inputObject]="storeView(reportDataValueConstraint.opensearch, 'document')"
+      title="Opensearch"
+      icon="search"
+      subtitle="Data loaded from Opensearch using nodeSearchingService.getDocumentByCedarId()"
+    ></app-json-view>
+  }
+
+  @if (reportDataValueConstraint) {
+    <app-json-view
+      [inputObject]="reportDataValueConstraint.computed.report"
+      title="Computed - Report"
+      icon="document"
+      subtitle="Data loaded using ArtifactReportUtil.getArtifactReport()"
+    ></app-json-view>
+  }
+
+  @if (reportDataValueConstraint) {
+    <app-json-view
+      [inputObject]="reportDataValueConstraint.computed.permissions"
+      title="Computed - Permissions"
+      icon="document"
+      subtitle="Data loaded using permissionSession.getResourcePermissions()"
+    ></app-json-view>
+  }
+
+  @if (reportDataValueConstraint) {
+    <app-json-view
+      [inputObject]="reportDataValueConstraint.computed.materializedPermissions"
+      title="Computed - Materialized Permissions"
+      icon="document"
+      subtitle="Data loaded using permissionSession.getResourceMaterializedPermission()"
+    ></app-json-view>
+  }
+
 
   @if (reportDataElement) {
     <app-json-view

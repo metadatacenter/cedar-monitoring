@@ -21,8 +21,9 @@ const REPORT: ReportRow[] = [
   {position: 4, name: 'Element', searchIndex: ''},
   {position: 5, name: 'Templates', searchIndex: ''},
   {position: 6, name: 'Instances', searchIndex: ''},
-  {position: 7, name: 'Folders', searchIndex: ''},
-  {position: 8, name: 'Total', searchIndex: ''},
+  {position: 7, name: 'Value constraints', searchIndex: ''},
+  {position: 8, name: 'Folders', searchIndex: ''},
+  {position: 9, name: 'Total', searchIndex: ''},
 ];
 
 @Component({
@@ -80,8 +81,9 @@ export class ResourceCountsOpensearchComponent extends CedarPageComponent implem
       REPORT[1].searchIndex = '' + this.resourceCounts.opensearch.element;
       REPORT[2].searchIndex = '' + this.resourceCounts.opensearch.template;
       REPORT[3].searchIndex = '' + this.resourceCounts.opensearch.instance;
-      REPORT[4].searchIndex = '' + this.resourceCounts.opensearch.folder;
-      REPORT[5].searchIndex = '' + this.resourceCounts.opensearch.artifactTotal;
+      REPORT[4].searchIndex = '' + this.resourceCounts.opensearch.valueConstraint;
+      REPORT[5].searchIndex = '' + this.resourceCounts.opensearch.folder;
+      REPORT[6].searchIndex = '' + this.resourceCounts.opensearch.artifactTotal;
 
     }
   }

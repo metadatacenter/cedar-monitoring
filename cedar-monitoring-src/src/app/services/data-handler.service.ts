@@ -17,6 +17,8 @@ import {ResourceReportTemplate} from "../shared/model/resource-report-template.m
 import {ResourceReportTemplateService} from "./load-data/resource-report-template.service";
 import {ResourceReportInstance} from "../shared/model/resource-report-instance.model";
 import {ResourceReportInstanceService} from "./load-data/resource-report-instance.service";
+import {ResourceReportValueConstraint} from "../shared/model/resource-report-value-constraint.model";
+import {ResourceReportValueConstraintService} from "./load-data/resource-report-value-constraint.service";
 import {ResourceReportGroup} from "../shared/model/resource-report-group.model";
 import {ResourceReportGroupService} from "./load-data/resource-report-group.service";
 import {ResourceReportFolder} from "../shared/model/resource-report-folder.model";
@@ -53,6 +55,7 @@ export class DataHandlerService {
     private resourceReportElementService: ResourceReportElementService,
     private resourceReportTemplateService: ResourceReportTemplateService,
     private resourceReportInstanceService: ResourceReportInstanceService,
+    private resourceReportValueConstraintService: ResourceReportValueConstraintService,
     private redisQueueCountsService: RedisQueueCountsService,
     private searchIndexService: SearchIndexService,
     private resourceCountsService: ResourceCountsService,
@@ -78,6 +81,7 @@ export class DataHandlerService {
     this.resourceReportElementService.reset();
     this.resourceReportTemplateService.reset();
     this.resourceReportInstanceService.reset();
+    this.resourceReportValueConstraintService.reset();
     this.searchIndexService.reset();
     this.redisQueueCountsService.reset();
     this.mySqlCountsService.reset();
@@ -141,6 +145,9 @@ export class DataHandlerService {
         break;
       case DataHandlerDataId.RESOURCE_REPORT_INSTANCE:
         this.loadResourceReportInstance(dataStatus);
+        break;
+      case DataHandlerDataId.RESOURCE_REPORT_VALUE_CONSTRAINT:
+        this.loadResourceReportValueConstraint(dataStatus);
         break;
       case DataHandlerDataId.REDIS_QUEUE_COUNTS:
         this.loadRedisQueueCounts(dataStatus);
@@ -260,6 +267,20 @@ export class DataHandlerService {
     this.resourceReportInstanceService.getResourceReportInstance(dataStatus.id)
       ?.subscribe(resourceReportInstance => {
           this.dataStore.setResourceReportInstance(dataStatus.id, Object.assign(new ResourceReportInstance(), resourceReportInstance));
+          this.dataWasLoaded(dataStatus);
+        },
+        (error) => {
+          this.handleLoadError(error, dataStatus);
+        });
+  }
+
+  private loadResourceReportValueConstraint(dataStatus: DataHandlerDataStatus) {
+    this.resourceReportValueConstraintService.getResourceReportValueConstraint(dataStatus.id)
+      ?.subscribe(resourceReportValueConstraint => {
+          this.dataStore.setResourceReportValueConstraint(
+            dataStatus.id,
+            Object.assign(new ResourceReportValueConstraint(), resourceReportValueConstraint),
+          );
           this.dataWasLoaded(dataStatus);
         },
         (error) => {
