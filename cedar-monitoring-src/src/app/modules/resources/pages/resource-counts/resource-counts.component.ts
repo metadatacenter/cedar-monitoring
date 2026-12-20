@@ -64,8 +64,8 @@ const NOT_INDEXED = 'not indexed';
 const NOTHING_TO_CHECK = 'Only one store holds this, so there is nothing to check it against.';
 
 const ABSENT_TOOLTIPS: Record<string, string> = {
-  [NOT_STORED]: 'The artifact store holds fields, elements, templates and instances. Everything '
-    + 'else on this page exists only in the workspace graph, so there is no document to count.',
+  [NOT_STORED]: 'The artifact store holds fields, elements, templates, instances and value constraints. '
+    + 'Everything else on this page exists only in the workspace graph, so there is no document to count.',
   [NOT_INDEXED]: 'The search index holds artifacts and the folders a user can browse to. It never '
     + 'holds users, groups, categories, user home folders or system folders.',
 };
@@ -80,11 +80,12 @@ const REPORT: ReportRow[] = [
   {position: 4, name: 'Element', neo4j: 0, mongo: '', opensearch: '', keycloak: '', checks: [], chips: [], dashTooltip: '', status: null},
   {position: 5, name: 'Templates', neo4j: 0, mongo: '', opensearch: '', keycloak: '', checks: [], chips: [], dashTooltip: '', status: null},
   {position: 6, name: 'Instances', neo4j: 0, mongo: '', opensearch: '', keycloak: '', checks: [], chips: [], dashTooltip: '', status: null},
-  {position: 7, name: 'Folders', neo4j: 0, mongo: NOT_STORED, opensearch: '', keycloak: '', checks: [], chips: [], dashTooltip: '', status: null},
+  {position: 7, name: 'Value constraints', neo4j: 0, mongo: '', opensearch: '', keycloak: '', checks: [], chips: [], dashTooltip: '', status: null},
+  {position: 8, name: 'Folders', neo4j: 0, mongo: NOT_STORED, opensearch: '', keycloak: '', checks: [], chips: [], dashTooltip: '', status: null},
   {position: 0, name: 'Regular folders', neo4j: 0, mongo: NOT_STORED, opensearch: '', keycloak: '', checks: [], chips: [], dashTooltip: '', status: null, indent: true},
   {position: 0, name: 'User home folders', neo4j: 0, mongo: NOT_STORED, opensearch: NOT_INDEXED, keycloak: '', checks: [], chips: [], dashTooltip: '', status: null, indent: true},
   {position: 0, name: 'System folders', neo4j: 0, mongo: NOT_STORED, opensearch: NOT_INDEXED, keycloak: '', checks: [], chips: [], dashTooltip: '', status: null, indent: true},
-  {position: 8, name: 'Categories', neo4j: 0, mongo: NOT_STORED, opensearch: NOT_INDEXED, keycloak: '', checks: [], chips: [], dashTooltip: '', status: null},
+  {position: 9, name: 'Categories', neo4j: 0, mongo: NOT_STORED, opensearch: NOT_INDEXED, keycloak: '', checks: [], chips: [], dashTooltip: '', status: null},
 ];
 
 @Component({
@@ -143,24 +144,27 @@ export class ResourceCountsComponent extends CedarPageComponent implements OnIni
       REPORT[3].neo4j = this.resourceCounts.neo4j.element;
       REPORT[4].neo4j = this.resourceCounts.neo4j.template;
       REPORT[5].neo4j = this.resourceCounts.neo4j.instance;
-      REPORT[6].neo4j = this.resourceCounts.neo4j.folder;
+      REPORT[6].neo4j = this.resourceCounts.neo4j.valueConstraint;
+      REPORT[7].neo4j = this.resourceCounts.neo4j.folder;
       // The three parts of the folder row, in the order they expand it.
-      REPORT[7].neo4j = this.resourceCounts.neo4j.regularFolder;
-      REPORT[7].opensearch = '' + this.resourceCounts.opensearch.folder;
-      REPORT[8].neo4j = this.resourceCounts.neo4j.userHomeFolder;
-      REPORT[9].neo4j = this.resourceCounts.neo4j.systemFolder;
-      REPORT[10].neo4j = this.resourceCounts.neo4j.category;
+      REPORT[8].neo4j = this.resourceCounts.neo4j.regularFolder;
+      REPORT[8].opensearch = '' + this.resourceCounts.opensearch.folder;
+      REPORT[9].neo4j = this.resourceCounts.neo4j.userHomeFolder;
+      REPORT[10].neo4j = this.resourceCounts.neo4j.systemFolder;
+      REPORT[11].neo4j = this.resourceCounts.neo4j.category;
 
       REPORT[2].mongo = '' + this.resourceCounts.mongo.field;
       REPORT[3].mongo = '' + this.resourceCounts.mongo.element;
       REPORT[4].mongo = '' + this.resourceCounts.mongo.template;
       REPORT[5].mongo = '' + this.resourceCounts.mongo.instance;
+      REPORT[6].mongo = '' + this.resourceCounts.mongo.valueConstraint;
 
       REPORT[2].opensearch = '' + this.resourceCounts.opensearch.field;
       REPORT[3].opensearch = '' + this.resourceCounts.opensearch.element;
       REPORT[4].opensearch = '' + this.resourceCounts.opensearch.template;
       REPORT[5].opensearch = '' + this.resourceCounts.opensearch.instance;
-      REPORT[6].opensearch = '' + this.resourceCounts.opensearch.folder;
+      REPORT[6].opensearch = '' + this.resourceCounts.opensearch.valueConstraint;
+      REPORT[7].opensearch = '' + this.resourceCounts.opensearch.folder;
 
       REPORT[0].keycloak = '' + this.resourceCounts.keycloak.user;
 

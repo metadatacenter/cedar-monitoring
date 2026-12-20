@@ -9,6 +9,7 @@ export enum DataHandlerDataId {
   RESOURCE_REPORT_ELEMENT = 'resource-report-element',
   RESOURCE_REPORT_TEMPLATE = 'resource-report-template',
   RESOURCE_REPORT_INSTANCE = 'resource-report-instance',
+  RESOURCE_REPORT_VALUE_CONSTRAINT = 'resource-report-value-constraint',
   REDIS_QUEUE_COUNTS = 'redis-queue-counts',
   SEARCH_INDEX_JOB_STATUS = 'search-index-job-status',
   RESOURCE_COUNTS = 'resource-counts',

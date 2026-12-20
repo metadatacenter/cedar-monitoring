@@ -6,6 +6,7 @@ import {ResourceReportField} from "../shared/model/resource-report-field.model";
 import {ResourceReportElement} from "../shared/model/resource-report-element.model";
 import {ResourceReportTemplate} from "../shared/model/resource-report-template.model";
 import {ResourceReportInstance} from "../shared/model/resource-report-instance.model";
+import {ResourceReportValueConstraint} from "../shared/model/resource-report-value-constraint.model";
 import {ResourceReportGroup} from "../shared/model/resource-report-group.model";
 import {ResourceReportFolder} from "../shared/model/resource-report-folder.model";
 import {RedisQueueCounts} from "../shared/model/redis-queue-counts.model";
@@ -28,6 +29,7 @@ export class DataStoreService {
   private resourceReportElementMap: Map<string, ResourceReportElement>;
   private resourceReportTemplateMap: Map<string, ResourceReportTemplate>;
   private resourceReportInstanceMap: Map<string, ResourceReportInstance>;
+  private resourceReportValueConstraintMap: Map<string, ResourceReportValueConstraint>;
   private redisQueueCounts: RedisQueueCounts;
   private resourceCounts: ResourceCounts;
   private resourceCountsOpensearch: ResourceCountsOpensearchIndex;
@@ -44,6 +46,7 @@ export class DataStoreService {
     this.resourceReportElementMap = new Map<string, ResourceReportElement>();
     this.resourceReportTemplateMap = new Map<string, ResourceReportTemplate>();
     this.resourceReportInstanceMap = new Map<string, ResourceReportInstance>();
+    this.resourceReportValueConstraintMap = new Map<string, ResourceReportValueConstraint>();
     this.redisQueueCounts = new RedisQueueCounts();
     this.resourceCounts = new ResourceCounts();
     this.resourceCountsOpensearch = new ResourceCountsOpensearchIndex();
@@ -121,6 +124,14 @@ export class DataStoreService {
 
   getResourceReportInstance(instanceId: string): ResourceReportInstance | undefined {
     return this.resourceReportInstanceMap.get(instanceId);
+  }
+
+  setResourceReportValueConstraint(valueConstraintId: string, report: ResourceReportValueConstraint) {
+    this.resourceReportValueConstraintMap.set(valueConstraintId, report);
+  }
+
+  getResourceReportValueConstraint(valueConstraintId: string): ResourceReportValueConstraint | undefined {
+    return this.resourceReportValueConstraintMap.get(valueConstraintId);
   }
 
   setSearchIndexJobStatus(status: SearchIndexJobStatus) {

@@ -6,5 +6,6 @@ export class ResourceCountsOpensearch extends CedarMonitoring {
   element: number = -1;
   template: number = -1;
   instance: number = -1;
+  valueConstraint: number = -1;
   artifactTotal: number = -1;
 }

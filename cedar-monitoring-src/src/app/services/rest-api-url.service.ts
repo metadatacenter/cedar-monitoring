@@ -65,6 +65,10 @@ export class RestApiUrlService {
     return `${this.base()}resources/template-instances`;
   }
 
+  private resourceReportValueConstraints() {
+    return `${this.base()}resources/value-constraints`;
+  }
+
   public healthCheck(server: string) {
     return `${this.healthChecks()}/${encodeURIComponent(server)}`;
   }
@@ -135,6 +139,10 @@ export class RestApiUrlService {
 
   resourceReportInstance(instanceId: string) {
     return `${this.resourceReportInstances()}/${encodeURIComponent(resourcePathId(instanceId))}`;
+  }
+
+  resourceReportValueConstraint(valueConstraintId: string) {
+    return `${this.resourceReportValueConstraints()}/${encodeURIComponent(resourcePathId(valueConstraintId))}`;
   }
 
   redisQueueCounts() {

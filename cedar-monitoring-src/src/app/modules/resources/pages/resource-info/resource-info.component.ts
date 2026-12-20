@@ -15,6 +15,7 @@ import {ResourceReportField} from "../../../../shared/model/resource-report-fiel
 import {ResourceReportElement} from "../../../../shared/model/resource-report-element.model";
 import {ResourceReportTemplate} from "../../../../shared/model/resource-report-template.model";
 import {ResourceReportInstance} from "../../../../shared/model/resource-report-instance.model";
+import {ResourceReportValueConstraint} from "../../../../shared/model/resource-report-value-constraint.model";
 import {ResourceReportGroup} from "../../../../shared/model/resource-report-group.model";
 import {ResourceReportFolder} from "../../../../shared/model/resource-report-folder.model";
 import {storeView} from "../../../../shared/model/store-section.model";
@@ -78,6 +79,7 @@ export class ResourceInfoComponent extends CedarPageComponent implements OnInit 
   reportDataElement: ResourceReportElement | undefined;
   reportDataTemplate: ResourceReportTemplate | undefined;
   reportDataInstance: ResourceReportInstance | undefined;
+  reportDataValueConstraint: ResourceReportValueConstraint | undefined;
 
   override ngOnInit() {
     super.ngOnInit();
@@ -99,6 +101,7 @@ export class ResourceInfoComponent extends CedarPageComponent implements OnInit 
     this.reportDataElement = undefined;
     this.reportDataTemplate = undefined;
     this.reportDataInstance = undefined;
+    this.reportDataValueConstraint = undefined;
     this.dataHandler
       .requireId(DataHandlerDataId.DETECT_RESOURCE_ID, this.resourceIdToLookUp)
       .load(() => this.resourceIdLookedUpCallback(), (error: any, dataStatus: DataHandlerDataStatus) => this.resourceIdLookUpErrorCallback(error, dataStatus));
@@ -172,6 +175,11 @@ export class ResourceInfoComponent extends CedarPageComponent implements OnInit 
         .requireId(DataHandlerDataId.RESOURCE_REPORT_INSTANCE, this.responseResourceId)
         .load(() => this.resourceReportInstanceCallback(), (error: any, dataStatus: DataHandlerDataStatus) => this.resourceReportErrorCallback(error, dataStatus));
     }
+    if (this.responseResourceType == 'value-constraint') {
+      this.dataHandler
+        .requireId(DataHandlerDataId.RESOURCE_REPORT_VALUE_CONSTRAINT, this.responseResourceId)
+        .load(() => this.resourceReportValueConstraintCallback(), (error: any, dataStatus: DataHandlerDataStatus) => this.resourceReportErrorCallback(error, dataStatus));
+    }
   }
 
   private resourceReportUserCallback() {
@@ -201,6 +209,10 @@ export class ResourceInfoComponent extends CedarPageComponent implements OnInit 
   private resourceReportInstanceCallback() {
     this.reportDataInstance = this.dataStore.getResourceReportInstance(this.responseResourceId);
     console.log(this.reportDataInstance);
+  }
+
+  private resourceReportValueConstraintCallback() {
+    this.reportDataValueConstraint = this.dataStore.getResourceReportValueConstraint(this.responseResourceId);
   }
 
   private resourceReportErrorCallback(error: any, dataStatus: DataHandlerDataStatus) {
