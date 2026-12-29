@@ -10069,7 +10069,7 @@
       "format": "esm"
     },
     "src/app/init/keycloak-init.factory.ts": {
-      "bytes": 894,
+      "bytes": 2364,
       "imports": [
         {
           "path": "src/environments/global-app-config.ts",
@@ -10126,11 +10126,11 @@
       "format": "esm"
     },
     "src/app/modules/resources/pages/deploy-matrix/deploy-matrix.component.scss": {
-      "bytes": 4109,
+      "bytes": 4244,
       "imports": []
     },
     "src/app/modules/resources/pages/deploy-matrix/deploy-matrix.component.ts": {
-      "bytes": 34081,
+      "bytes": 34216,
       "imports": [
         {
           "path": "node_modules/@angular/core/fesm2022/core.mjs",
@@ -10201,11 +10201,11 @@
       "format": "esm"
     },
     "src/app/modules/resources/pages/environment-matrix/environment-matrix.component.scss": {
-      "bytes": 8514,
+      "bytes": 8649,
       "imports": []
     },
     "src/app/modules/resources/pages/environment-matrix/environment-matrix.component.ts": {
-      "bytes": 51697,
+      "bytes": 51832,
       "imports": [
         {
           "path": "node_modules/@angular/core/fesm2022/core.mjs",
@@ -10411,11 +10411,11 @@
       "format": "esm"
     },
     "src/app/modules/resources/pages/host-disk/host-disk.component.scss": {
-      "bytes": 4068,
+      "bytes": 4203,
       "imports": []
     },
     "src/app/modules/resources/pages/host-disk/host-disk.component.ts": {
-      "bytes": 20245,
+      "bytes": 20380,
       "imports": [
         {
           "path": "node_modules/@angular/core/fesm2022/core.mjs",
@@ -10476,11 +10476,11 @@
       "format": "esm"
     },
     "src/app/modules/resources/pages/jvm-insight/jvm-insight.component.scss": {
-      "bytes": 3354,
+      "bytes": 3436,
       "imports": []
     },
     "src/app/modules/resources/pages/jvm-insight/jvm-insight.component.ts": {
-      "bytes": 22103,
+      "bytes": 22185,
       "imports": [
         {
           "path": "node_modules/@angular/core/fesm2022/core.mjs",
@@ -10546,11 +10546,11 @@
       "format": "esm"
     },
     "src/app/modules/resources/pages/log-explorer/log-explorer.component.scss": {
-      "bytes": 11623,
+      "bytes": 11586,
       "imports": []
     },
     "src/app/modules/resources/pages/log-explorer/log-explorer.component.ts": {
-      "bytes": 90589,
+      "bytes": 90565,
       "imports": [
         {
           "path": "src/app/modules/shared/pipes/noun.pipe.ts",
@@ -10636,11 +10636,11 @@
       "format": "esm"
     },
     "src/app/modules/resources/pages/log-usage/log-usage.component.scss": {
-      "bytes": 5321,
+      "bytes": 5429,
       "imports": []
     },
     "src/app/modules/resources/pages/log-usage/log-usage.component.ts": {
-      "bytes": 32996,
+      "bytes": 33104,
       "imports": [
         {
           "path": "node_modules/@angular/core/fesm2022/core.mjs",
@@ -10711,11 +10711,11 @@
       "format": "esm"
     },
     "src/app/modules/resources/pages/mysql-counts/mysql-counts.component.scss": {
-      "bytes": 884,
+      "bytes": 910,
       "imports": []
     },
     "src/app/modules/resources/pages/mysql-counts/mysql-counts.component.ts": {
-      "bytes": 23083,
+      "bytes": 23109,
       "imports": [
         {
           "path": "node_modules/@angular/core/fesm2022/core.mjs",
@@ -10886,11 +10886,11 @@
       "format": "esm"
     },
     "src/app/modules/resources/pages/queue-counts/queue-counts.component.scss": {
-      "bytes": 919,
+      "bytes": 1001,
       "imports": []
     },
     "src/app/modules/resources/pages/queue-counts/queue-counts.component.ts": {
-      "bytes": 14349,
+      "bytes": 14431,
       "imports": [
         {
           "path": "node_modules/rxjs/dist/esm/index.js",
@@ -11021,11 +11021,11 @@
       "format": "esm"
     },
     "src/app/modules/resources/pages/resource-counts-opensearch/resource-counts-opensearch.component.scss": {
-      "bytes": 750,
+      "bytes": 832,
       "imports": []
     },
     "src/app/modules/resources/pages/resource-counts-opensearch/resource-counts-opensearch.component.ts": {
-      "bytes": 10778,
+      "bytes": 10860,
       "imports": [
         {
           "path": "src/app/modules/shared/util/load-failure.ts",
@@ -11116,11 +11116,11 @@
       "format": "esm"
     },
     "src/app/modules/resources/pages/resource-counts/resource-counts.component.scss": {
-      "bytes": 3414,
+      "bytes": 3496,
       "imports": []
     },
     "src/app/modules/resources/pages/resource-counts/resource-counts.component.ts": {
-      "bytes": 33589,
+      "bytes": 33671,
       "imports": [
         {
           "path": "src/app/modules/shared/util/load-failure.ts",
@@ -11226,11 +11226,11 @@
       "format": "esm"
     },
     "src/app/modules/resources/pages/resource-info/resource-info.component.scss": {
-      "bytes": 1009,
+      "bytes": 1091,
       "imports": []
     },
     "src/app/modules/resources/pages/resource-info/resource-info.component.ts": {
-      "bytes": 40085,
+      "bytes": 40167,
       "imports": [
         {
           "path": "src/app/modules/shared/util/load-failure.ts",
@@ -11346,11 +11346,11 @@
       "format": "esm"
     },
     "src/app/modules/resources/pages/search-index/search-index.component.scss": {
-      "bytes": 3466,
+      "bytes": 3574,
       "imports": []
     },
     "src/app/modules/resources/pages/search-index/search-index.component.ts": {
-      "bytes": 25018,
+      "bytes": 25126,
       "imports": [
         {
           "path": "node_modules/rxjs/dist/esm/index.js",
@@ -11461,11 +11461,11 @@
       "format": "esm"
     },
     "src/app/modules/resources/pages/server-configuration/server-configuration.component.scss": {
-      "bytes": 1457,
+      "bytes": 1593,
       "imports": []
     },
     "src/app/modules/resources/pages/server-configuration/server-configuration.component.ts": {
-      "bytes": 11493,
+      "bytes": 11629,
       "imports": [
         {
           "path": "node_modules/@angular/core/fesm2022/core.mjs",
@@ -11516,11 +11516,11 @@
       "format": "esm"
     },
     "src/app/modules/resources/pages/terminology/terminology.component.scss": {
-      "bytes": 6889,
+      "bytes": 7155,
       "imports": []
     },
     "src/app/modules/resources/pages/terminology/terminology.component.ts": {
-      "bytes": 59885,
+      "bytes": 60150,
       "imports": [
         {
           "path": "node_modules/@angular/core/fesm2022/core.mjs",
@@ -11591,11 +11591,11 @@
       "format": "esm"
     },
     "src/app/modules/resources/pages/worker-lag/worker-lag.component.scss": {
-      "bytes": 4131,
+      "bytes": 4239,
       "imports": []
     },
     "src/app/modules/resources/pages/worker-lag/worker-lag.component.ts": {
-      "bytes": 17258,
+      "bytes": 17366,
       "imports": [
         {
           "path": "node_modules/@angular/core/fesm2022/core.mjs",
@@ -12241,11 +12241,11 @@
       "format": "esm"
     },
     "src/app/modules/shared/components/spinner/spinner.component.scss": {
-      "bytes": 445,
+      "bytes": 475,
       "imports": []
     },
     "src/app/modules/shared/components/spinner/spinner.component.ts": {
-      "bytes": 1812,
+      "bytes": 1842,
       "imports": [
         {
           "path": "node_modules/@angular/core/fesm2022/core.mjs",
@@ -12446,11 +12446,11 @@
       "format": "esm"
     },
     "src/app/modules/shared/pages/no-access/no-access.component.scss": {
-      "bytes": 905,
+      "bytes": 987,
       "imports": []
     },
     "src/app/modules/shared/pages/no-access/no-access.component.ts": {
-      "bytes": 7085,
+      "bytes": 7167,
       "imports": [
         {
           "path": "node_modules/@angular/core/fesm2022/core.mjs",
@@ -14155,7 +14155,7 @@
       "format": "esm"
     },
     "src/styles.scss": {
-      "bytes": 46726,
+      "bytes": 46976,
       "imports": [
         {
           "path": "node_modules/@org.metadatacenter/cedar-design-tokens/dist/custom-properties.css",
@@ -14186,194 +14186,7 @@
       "bytes": 0,
       "ng-component": true
     },
-    "chunk-4VI2W7OK.js": {
-      "imports": [
-        {
-          "path": "chunk-JHTOACIR.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "chunk-YEWEO3AL.js",
-          "kind": "import-statement"
-        }
-      ],
-      "exports": [
-        "ResourcesModule"
-      ],
-      "entryPoint": "src/app/modules/resources/resources.module.ts",
-      "inputs": {
-        "node_modules/@angular/cdk/fesm2022/_dispose-view-repeater-strategy-chunk.mjs": {
-          "bytesInOutput": 323
-        },
-        "node_modules/@angular/cdk/fesm2022/_unique-selection-dispatcher-chunk.mjs": {
-          "bytesInOutput": 324
-        },
-        "node_modules/@angular/cdk/fesm2022/accordion.mjs": {
-          "bytesInOutput": 1866
-        },
-        "node_modules/@angular/cdk/fesm2022/clipboard.mjs": {
-          "bytesInOutput": 2115
-        },
-        "node_modules/@angular/cdk/fesm2022/collections.mjs": {
-          "bytesInOutput": 0
-        },
-        "node_modules/@angular/cdk/fesm2022/observers-private.mjs": {
-          "bytesInOutput": 1253
-        },
-        "node_modules/@angular/cdk/fesm2022/table.mjs": {
-          "bytesInOutput": 30626
-        },
-        "node_modules/@angular/cdk/fesm2022/text-field.mjs": {
-          "bytesInOutput": 2374
-        },
-        "node_modules/@angular/forms/fesm2022/_validation_errors-chunk.mjs": {
-          "bytesInOutput": 157
-        },
-        "node_modules/@angular/forms/fesm2022/forms.mjs": {
-          "bytesInOutput": 45051
-        },
-        "node_modules/@angular/forms/fesm2022/signals.mjs": {
-          "bytesInOutput": 72
-        },
-        "node_modules/@angular/material/fesm2022/_error-options-chunk.mjs": {
-          "bytesInOutput": 288
-        },
-        "node_modules/@angular/material/fesm2022/_error-state-chunk.mjs": {
-          "bytesInOutput": 784
-        },
-        "node_modules/@angular/material/fesm2022/_form-field-chunk.mjs": {
-          "bytesInOutput": 59437
-        },
-        "node_modules/@angular/material/fesm2022/_input-value-accessor-chunk.mjs": {
-          "bytesInOutput": 41
-        },
-        "node_modules/@angular/material/fesm2022/_internal-form-field-chunk.mjs": {
-          "bytesInOutput": 1520
-        },
-        "node_modules/@angular/material/fesm2022/_tooltip-chunk.mjs": {
-          "bytesInOutput": 17315
-        },
-        "node_modules/@angular/material/fesm2022/checkbox.mjs": {
-          "bytesInOutput": 28880
-        },
-        "node_modules/@angular/material/fesm2022/core.mjs": {
-          "bytesInOutput": 147
-        },
-        "node_modules/@angular/material/fesm2022/expansion.mjs": {
-          "bytesInOutput": 17087
-        },
-        "node_modules/@angular/material/fesm2022/form-field.mjs": {
-          "bytesInOutput": 150
-        },
-        "node_modules/@angular/material/fesm2022/input.mjs": {
-          "bytesInOutput": 7249
-        },
-        "node_modules/@angular/material/fesm2022/table.mjs": {
-          "bytesInOutput": 10384
-        },
-        "node_modules/@angular/material/fesm2022/tooltip.mjs": {
-          "bytesInOutput": 153
-        },
-        "src/app/modules/resources/pages/deploy-matrix/deploy-matrix.component.ts": {
-          "bytesInOutput": 15289
-        },
-        "src/app/modules/resources/pages/environment-matrix/environment-matrix.component.ts": {
-          "bytesInOutput": 26334
-        },
-        "src/app/modules/resources/pages/health-checks/health-checks.component.ts": {
-          "bytesInOutput": 3348
-        },
-        "src/app/modules/resources/pages/host-disk/host-disk.component.ts": {
-          "bytesInOutput": 10416
-        },
-        "src/app/modules/resources/pages/jvm-insight/jvm-insight.component.ts": {
-          "bytesInOutput": 11447
-        },
-        "src/app/modules/resources/pages/log-explorer/log-explorer.component.ts": {
-          "bytesInOutput": 43369
-        },
-        "src/app/modules/resources/pages/log-usage/log-usage.component.ts": {
-          "bytesInOutput": 16674
-        },
-        "src/app/modules/resources/pages/mysql-counts/mysql-counts.component.ts": {
-          "bytesInOutput": 8545
-        },
-        "src/app/modules/resources/pages/profile/profile.component.ts": {
-          "bytesInOutput": 2830
-        },
-        "src/app/modules/resources/pages/queue-counts/queue-counts.component.ts": {
-          "bytesInOutput": 6375
-        },
-        "src/app/modules/resources/pages/resource-counts-opensearch/resource-counts-opensearch.component.ts": {
-          "bytesInOutput": 4555
-        },
-        "src/app/modules/resources/pages/resource-counts/resource-counts.component.ts": {
-          "bytesInOutput": 15674
-        },
-        "src/app/modules/resources/pages/resource-info/resource-info.component.ts": {
-          "bytesInOutput": 19483
-        },
-        "src/app/modules/resources/pages/search-index/search-index.component.ts": {
-          "bytesInOutput": 12260
-        },
-        "src/app/modules/resources/pages/server-configuration/server-configuration.component.ts": {
-          "bytesInOutput": 5574
-        },
-        "src/app/modules/resources/pages/terminology/terminology.component.ts": {
-          "bytesInOutput": 28959
-        },
-        "src/app/modules/resources/pages/worker-lag/worker-lag.component.ts": {
-          "bytesInOutput": 10253
-        },
-        "src/app/modules/resources/resources-material.module.ts": {
-          "bytesInOutput": 178
-        },
-        "src/app/modules/resources/resources-routing.module.ts": {
-          "bytesInOutput": 1084
-        },
-        "src/app/modules/resources/resources.module.ts": {
-          "bytesInOutput": 178
-        },
-        "src/app/modules/shared/components/json-view/json-view.component.ts": {
-          "bytesInOutput": 1988
-        },
-        "src/app/modules/shared/directives/scroll-region.directive.ts": {
-          "bytesInOutput": 1049
-        },
-        "src/app/modules/shared/pipes/noun.pipe.ts": {
-          "bytesInOutput": 221
-        },
-        "src/app/modules/shared/util/load-failure.ts": {
-          "bytesInOutput": 84
-        },
-        "src/app/modules/shared/util/report-refresh.ts": {
-          "bytesInOutput": 831
-        },
-        "src/app/services/load-data/host-report.service.ts": {
-          "bytesInOutput": 334
-        },
-        "src/app/services/load-data/log-query.service.ts": {
-          "bytesInOutput": 630
-        },
-        "src/app/services/load-data/log-usage.service.ts": {
-          "bytesInOutput": 619
-        },
-        "src/app/services/load-data/server-report.service.ts": {
-          "bytesInOutput": 1255
-        },
-        "src/app/services/load-data/worker-lag.service.ts": {
-          "bytesInOutput": 280
-        },
-        "src/app/services/microservices.service.ts": {
-          "bytesInOutput": 352
-        },
-        "src/app/shared/model/store-section.model.ts": {
-          "bytesInOutput": 48
-        }
-      },
-      "bytes": 479943
-    },
-    "chunk-JHTOACIR.js": {
+    "chunk-HJHC2DJY.js": {
       "imports": [
         {
           "path": "chunk-YEWEO3AL.js",
@@ -15177,7 +14990,7 @@
           "bytesInOutput": 1953
         },
         "src/app/modules/shared/components/spinner/spinner.component.ts": {
-          "bytesInOutput": 913
+          "bytesInOutput": 943
         },
         "src/app/modules/shared/directives/cedar-icon.directive.ts": {
           "bytesInOutput": 454
@@ -15201,7 +15014,7 @@
           "bytesInOutput": 6037
         },
         "src/app/modules/shared/pages/no-access/no-access.component.ts": {
-          "bytesInOutput": 3145
+          "bytesInOutput": 3227
         },
         "src/app/modules/shared/shared.module.ts": {
           "bytesInOutput": 176
@@ -15348,7 +15161,194 @@
           "bytesInOutput": 14
         }
       },
-      "bytes": 628274
+      "bytes": 628386
+    },
+    "chunk-RTDZJSLP.js": {
+      "imports": [
+        {
+          "path": "chunk-HJHC2DJY.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "chunk-YEWEO3AL.js",
+          "kind": "import-statement"
+        }
+      ],
+      "exports": [
+        "ResourcesModule"
+      ],
+      "entryPoint": "src/app/modules/resources/resources.module.ts",
+      "inputs": {
+        "node_modules/@angular/cdk/fesm2022/_dispose-view-repeater-strategy-chunk.mjs": {
+          "bytesInOutput": 323
+        },
+        "node_modules/@angular/cdk/fesm2022/_unique-selection-dispatcher-chunk.mjs": {
+          "bytesInOutput": 324
+        },
+        "node_modules/@angular/cdk/fesm2022/accordion.mjs": {
+          "bytesInOutput": 1866
+        },
+        "node_modules/@angular/cdk/fesm2022/clipboard.mjs": {
+          "bytesInOutput": 2115
+        },
+        "node_modules/@angular/cdk/fesm2022/collections.mjs": {
+          "bytesInOutput": 0
+        },
+        "node_modules/@angular/cdk/fesm2022/observers-private.mjs": {
+          "bytesInOutput": 1253
+        },
+        "node_modules/@angular/cdk/fesm2022/table.mjs": {
+          "bytesInOutput": 30626
+        },
+        "node_modules/@angular/cdk/fesm2022/text-field.mjs": {
+          "bytesInOutput": 2374
+        },
+        "node_modules/@angular/forms/fesm2022/_validation_errors-chunk.mjs": {
+          "bytesInOutput": 157
+        },
+        "node_modules/@angular/forms/fesm2022/forms.mjs": {
+          "bytesInOutput": 45051
+        },
+        "node_modules/@angular/forms/fesm2022/signals.mjs": {
+          "bytesInOutput": 72
+        },
+        "node_modules/@angular/material/fesm2022/_error-options-chunk.mjs": {
+          "bytesInOutput": 288
+        },
+        "node_modules/@angular/material/fesm2022/_error-state-chunk.mjs": {
+          "bytesInOutput": 784
+        },
+        "node_modules/@angular/material/fesm2022/_form-field-chunk.mjs": {
+          "bytesInOutput": 59437
+        },
+        "node_modules/@angular/material/fesm2022/_input-value-accessor-chunk.mjs": {
+          "bytesInOutput": 41
+        },
+        "node_modules/@angular/material/fesm2022/_internal-form-field-chunk.mjs": {
+          "bytesInOutput": 1520
+        },
+        "node_modules/@angular/material/fesm2022/_tooltip-chunk.mjs": {
+          "bytesInOutput": 17315
+        },
+        "node_modules/@angular/material/fesm2022/checkbox.mjs": {
+          "bytesInOutput": 28880
+        },
+        "node_modules/@angular/material/fesm2022/core.mjs": {
+          "bytesInOutput": 147
+        },
+        "node_modules/@angular/material/fesm2022/expansion.mjs": {
+          "bytesInOutput": 17087
+        },
+        "node_modules/@angular/material/fesm2022/form-field.mjs": {
+          "bytesInOutput": 150
+        },
+        "node_modules/@angular/material/fesm2022/input.mjs": {
+          "bytesInOutput": 7249
+        },
+        "node_modules/@angular/material/fesm2022/table.mjs": {
+          "bytesInOutput": 10384
+        },
+        "node_modules/@angular/material/fesm2022/tooltip.mjs": {
+          "bytesInOutput": 153
+        },
+        "src/app/modules/resources/pages/deploy-matrix/deploy-matrix.component.ts": {
+          "bytesInOutput": 15424
+        },
+        "src/app/modules/resources/pages/environment-matrix/environment-matrix.component.ts": {
+          "bytesInOutput": 26469
+        },
+        "src/app/modules/resources/pages/health-checks/health-checks.component.ts": {
+          "bytesInOutput": 3348
+        },
+        "src/app/modules/resources/pages/host-disk/host-disk.component.ts": {
+          "bytesInOutput": 10551
+        },
+        "src/app/modules/resources/pages/jvm-insight/jvm-insight.component.ts": {
+          "bytesInOutput": 11529
+        },
+        "src/app/modules/resources/pages/log-explorer/log-explorer.component.ts": {
+          "bytesInOutput": 43345
+        },
+        "src/app/modules/resources/pages/log-usage/log-usage.component.ts": {
+          "bytesInOutput": 16782
+        },
+        "src/app/modules/resources/pages/mysql-counts/mysql-counts.component.ts": {
+          "bytesInOutput": 8571
+        },
+        "src/app/modules/resources/pages/profile/profile.component.ts": {
+          "bytesInOutput": 2830
+        },
+        "src/app/modules/resources/pages/queue-counts/queue-counts.component.ts": {
+          "bytesInOutput": 6457
+        },
+        "src/app/modules/resources/pages/resource-counts-opensearch/resource-counts-opensearch.component.ts": {
+          "bytesInOutput": 4637
+        },
+        "src/app/modules/resources/pages/resource-counts/resource-counts.component.ts": {
+          "bytesInOutput": 15756
+        },
+        "src/app/modules/resources/pages/resource-info/resource-info.component.ts": {
+          "bytesInOutput": 19565
+        },
+        "src/app/modules/resources/pages/search-index/search-index.component.ts": {
+          "bytesInOutput": 12368
+        },
+        "src/app/modules/resources/pages/server-configuration/server-configuration.component.ts": {
+          "bytesInOutput": 5710
+        },
+        "src/app/modules/resources/pages/terminology/terminology.component.ts": {
+          "bytesInOutput": 29224
+        },
+        "src/app/modules/resources/pages/worker-lag/worker-lag.component.ts": {
+          "bytesInOutput": 10361
+        },
+        "src/app/modules/resources/resources-material.module.ts": {
+          "bytesInOutput": 178
+        },
+        "src/app/modules/resources/resources-routing.module.ts": {
+          "bytesInOutput": 1084
+        },
+        "src/app/modules/resources/resources.module.ts": {
+          "bytesInOutput": 178
+        },
+        "src/app/modules/shared/components/json-view/json-view.component.ts": {
+          "bytesInOutput": 1988
+        },
+        "src/app/modules/shared/directives/scroll-region.directive.ts": {
+          "bytesInOutput": 1049
+        },
+        "src/app/modules/shared/pipes/noun.pipe.ts": {
+          "bytesInOutput": 221
+        },
+        "src/app/modules/shared/util/load-failure.ts": {
+          "bytesInOutput": 84
+        },
+        "src/app/modules/shared/util/report-refresh.ts": {
+          "bytesInOutput": 831
+        },
+        "src/app/services/load-data/host-report.service.ts": {
+          "bytesInOutput": 334
+        },
+        "src/app/services/load-data/log-query.service.ts": {
+          "bytesInOutput": 630
+        },
+        "src/app/services/load-data/log-usage.service.ts": {
+          "bytesInOutput": 619
+        },
+        "src/app/services/load-data/server-report.service.ts": {
+          "bytesInOutput": 1255
+        },
+        "src/app/services/load-data/worker-lag.service.ts": {
+          "bytesInOutput": 280
+        },
+        "src/app/services/microservices.service.ts": {
+          "bytesInOutput": 352
+        },
+        "src/app/shared/model/store-section.model.ts": {
+          "bytesInOutput": 48
+        }
+      },
+      "bytes": 481485
     },
     "chunk-UGUWSYB3.js": {
       "imports": [
@@ -15391,24 +15391,24 @@
       "bytes": 0,
       "ng-component": true
     },
-    "deploy-matrix.component-F675MTNU.css": {
+    "deploy-matrix.component-KBRR7DXA.css": {
       "imports": [],
       "inputs": {
         "src/app/modules/resources/pages/deploy-matrix/deploy-matrix.component.scss": {
-          "bytesInOutput": 3564
+          "bytesInOutput": 3699
         }
       },
-      "bytes": 3565,
+      "bytes": 3700,
       "ng-component": true
     },
-    "environment-matrix.component-3CAWROZC.css": {
+    "environment-matrix.component-3T5OKJQQ.css": {
       "imports": [],
       "inputs": {
         "src/app/modules/resources/pages/environment-matrix/environment-matrix.component.scss": {
-          "bytesInOutput": 7386
+          "bytesInOutput": 7521
         }
       },
-      "bytes": 7387,
+      "bytes": 7522,
       "ng-component": true
     },
     "header.component-MTN4IA5X.css": {
@@ -15431,14 +15431,14 @@
       "bytes": 54,
       "ng-component": true
     },
-    "host-disk.component-PQU4NN7O.css": {
+    "host-disk.component-HPQUZ4PO.css": {
       "imports": [],
       "inputs": {
         "src/app/modules/resources/pages/host-disk/host-disk.component.scss": {
-          "bytesInOutput": 3566
+          "bytesInOutput": 3701
         }
       },
-      "bytes": 3567,
+      "bytes": 3702,
       "ng-component": true
     },
     "json-view.component-JHZ4DGKO.css": {
@@ -15451,40 +15451,40 @@
       "bytes": 394,
       "ng-component": true
     },
-    "jvm-insight.component-7JMLLFXG.css": {
+    "jvm-insight.component-QFED2BS2.css": {
       "imports": [],
       "inputs": {
         "src/app/modules/resources/pages/jvm-insight/jvm-insight.component.scss": {
-          "bytesInOutput": 2905
+          "bytesInOutput": 2987
         }
       },
-      "bytes": 2906,
+      "bytes": 2988,
       "ng-component": true
     },
-    "log-explorer.component-AOZPZOWZ.css": {
+    "log-explorer.component-PLUMA7D6.css": {
       "imports": [],
       "inputs": {
         "src/app/modules/resources/pages/log-explorer/log-explorer.component.scss": {
-          "bytesInOutput": 9950
+          "bytesInOutput": 9939
         }
       },
-      "bytes": 9968,
+      "bytes": 9957,
       "ng-component": true
     },
-    "log-usage.component-OSZYHWAA.css": {
+    "log-usage.component-DBZW6HJF.css": {
       "imports": [],
       "inputs": {
         "src/app/modules/resources/pages/log-usage/log-usage.component.scss": {
-          "bytesInOutput": 4662
+          "bytesInOutput": 4770
         }
       },
-      "bytes": 4663,
+      "bytes": 4771,
       "ng-component": true
     },
-    "main-FUYFIB45.js": {
+    "main-2HQILWRO.js": {
       "imports": [
         {
-          "path": "chunk-JHTOACIR.js",
+          "path": "chunk-HJHC2DJY.js",
           "kind": "import-statement"
         },
         {
@@ -15492,7 +15492,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "chunk-4VI2W7OK.js",
+          "path": "chunk-RTDZJSLP.js",
           "kind": "dynamic-import"
         }
       ],
@@ -15512,7 +15512,7 @@
           "bytesInOutput": 338
         },
         "src/app/init/keycloak-init.factory.ts": {
-          "bytesInOutput": 420
+          "bytesInOutput": 982
         },
         "src/app/services/app-config.service.ts": {
           "bytesInOutput": 306
@@ -15521,7 +15521,7 @@
           "bytesInOutput": 101
         }
       },
-      "bytes": 4062
+      "bytes": 4624
     },
     "media/1df1ae79b14180fb1e9284310583ca4c17a861328a726b82068e0ab3ba586458-Z72STTMG.woff2": {
       "imports": [],
@@ -15663,24 +15663,24 @@
       },
       "bytes": 4796
     },
-    "mysql-counts.component-AYC3JUGO.css": {
+    "mysql-counts.component-TSTRIYWK.css": {
       "imports": [],
       "inputs": {
         "src/app/modules/resources/pages/mysql-counts/mysql-counts.component.scss": {
-          "bytesInOutput": 748
+          "bytesInOutput": 774
         }
       },
-      "bytes": 749,
+      "bytes": 775,
       "ng-component": true
     },
-    "no-access.component-NQOXJL6M.css": {
+    "no-access.component-7NXNJUVE.css": {
       "imports": [],
       "inputs": {
         "src/app/modules/shared/pages/no-access/no-access.component.scss": {
-          "bytesInOutput": 802
+          "bytesInOutput": 884
         }
       },
-      "bytes": 803,
+      "bytes": 885,
       "ng-component": true
     },
     "polyfills-EZ4WMEN6.js": {
@@ -15707,77 +15707,77 @@
       "bytes": 764,
       "ng-component": true
     },
-    "queue-counts.component-D5G64XC3.css": {
+    "queue-counts.component-BLZA6RH3.css": {
       "imports": [],
       "inputs": {
         "src/app/modules/resources/pages/queue-counts/queue-counts.component.scss": {
-          "bytesInOutput": 814
+          "bytesInOutput": 896
         }
       },
-      "bytes": 815,
+      "bytes": 897,
       "ng-component": true
     },
-    "resource-counts-opensearch.component-IIPUKCLS.css": {
+    "resource-counts-opensearch.component-FSBQ4VXQ.css": {
       "imports": [],
       "inputs": {
         "src/app/modules/resources/pages/resource-counts-opensearch/resource-counts-opensearch.component.scss": {
-          "bytesInOutput": 661
+          "bytesInOutput": 743
         }
       },
-      "bytes": 662,
+      "bytes": 744,
       "ng-component": true
     },
-    "resource-counts.component-ZNZWWPJI.css": {
+    "resource-counts.component-FJBH24UT.css": {
       "imports": [],
       "inputs": {
         "src/app/modules/resources/pages/resource-counts/resource-counts.component.scss": {
-          "bytesInOutput": 2985
+          "bytesInOutput": 3067
         }
       },
-      "bytes": 2986,
+      "bytes": 3068,
       "ng-component": true
     },
-    "resource-info.component-ZXPCN6U3.css": {
+    "resource-info.component-AVNLCHV6.css": {
       "imports": [],
       "inputs": {
         "src/app/modules/resources/pages/resource-info/resource-info.component.scss": {
-          "bytesInOutput": 880
+          "bytesInOutput": 962
         }
       },
-      "bytes": 881,
+      "bytes": 963,
       "ng-component": true
     },
-    "search-index.component-RMPJA7ZI.css": {
+    "search-index.component-HW6DLYCX.css": {
       "imports": [],
       "inputs": {
         "src/app/modules/resources/pages/search-index/search-index.component.scss": {
-          "bytesInOutput": 3012
+          "bytesInOutput": 3120
         }
       },
-      "bytes": 3013,
+      "bytes": 3121,
       "ng-component": true
     },
-    "server-configuration.component-DXASGWIQ.css": {
+    "server-configuration.component-3DJFAPM7.css": {
       "imports": [],
       "inputs": {
         "src/app/modules/resources/pages/server-configuration/server-configuration.component.scss": {
-          "bytesInOutput": 1291
+          "bytesInOutput": 1427
         }
       },
-      "bytes": 1292,
+      "bytes": 1428,
       "ng-component": true
     },
-    "spinner.component-JKFVTYO2.css": {
+    "spinner.component-VK3C3UCA.css": {
       "imports": [],
       "inputs": {
         "src/app/modules/shared/components/spinner/spinner.component.scss": {
-          "bytesInOutput": 380
+          "bytesInOutput": 410
         }
       },
-      "bytes": 381,
+      "bytes": 411,
       "ng-component": true
     },
-    "styles-2KKBPKPK.css": {
+    "styles-ZJU33NBE.css": {
       "imports": [
         {
           "path": "media/83572c3ab2cc39e33fb02c9050652e82eb00351564f8fa1581b586372934a754-PRJ7OQMU.woff2",
@@ -15854,29 +15854,29 @@
           "bytesInOutput": 1292
         },
         "src/styles.scss": {
-          "bytesInOutput": 43524
+          "bytesInOutput": 43762
         }
       },
-      "bytes": 50724
+      "bytes": 50962
     },
-    "terminology.component-L3YJOPEV.css": {
+    "terminology.component-WRLZVXP2.css": {
       "imports": [],
       "inputs": {
         "src/app/modules/resources/pages/terminology/terminology.component.scss": {
-          "bytesInOutput": 5923
+          "bytesInOutput": 6188
         }
       },
-      "bytes": 5924,
+      "bytes": 6189,
       "ng-component": true
     },
-    "worker-lag.component-GTWAOV2A.css": {
+    "worker-lag.component-KHNC2JEX.css": {
       "imports": [],
       "inputs": {
         "src/app/modules/resources/pages/worker-lag/worker-lag.component.scss": {
-          "bytesInOutput": 3655
+          "bytesInOutput": 3763
         }
       },
-      "bytes": 3656,
+      "bytes": 3764,
       "ng-component": true
     }
   }
