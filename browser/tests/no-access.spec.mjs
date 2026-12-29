@@ -49,6 +49,8 @@ test('check again lets the user in once the role is granted', async ({ page }) =
   await page.goto('/');
   await expect(page.locator('app-no-access')).toBeVisible();
   const button = page.getByRole('button', { name: 'Check again' });
+  // The button is as wide as its text, which changes when the page's font arrives.
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
   const before = await button.boundingBox();
   await button.click();
   await expect(page.getByText(/Still no access at/)).toBeVisible();

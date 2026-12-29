@@ -4,6 +4,7 @@
 // Group repeated declarations without changing selectors or their specificity.
 %rounded { border-radius: var(--cedar-radius); }
 %medium { font-weight: var(--cedar-font-weight-medium); }
+%muted { color: var(--cedar-text-muted); }
 
 // Visual language for the explorer. Deliberately quiet: the page is dense data, so the chrome should
 // recede. Three rules drive most of this:
@@ -341,9 +342,8 @@ select {
 
 // HTTP method: coloured text, not a filled chip.
 .method {
-  font-size: var(--cedar-font-size-small);
+  @extend %secondary;
   @extend %medium;
-  color: var(--cedar-text-muted);
 
   &.m-get {
     color: monitoring.http-method-text(get);
@@ -400,7 +400,7 @@ select {
 }
 
 .muted {
-  color: var(--cedar-text-muted);
+  @extend %muted;
 }
 
 // Wide columns (path, handler, query text) are clipped so the columns to their right stay on screen.
@@ -420,7 +420,7 @@ select {
   padding: var(--cedar-space-2) 0 var(--cedar-space-2) var(--cedar-space-6);
 
   .k {
-    color: var(--cedar-text-muted);
+    @extend %muted;
   }
 
   .v {
@@ -628,5 +628,5 @@ pre.code {
 }
 
 .tilde {
-  color: var(--cedar-text-muted);
+  @extend %muted;
 }
