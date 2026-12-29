@@ -93,7 +93,7 @@ body {
     cursor: pointer;
     margin: tokens.$space-2;
     width: 340px;
-    min-height: 150px;
+    min-height: calc(4 * var(--cedar-control-height-default) + var(--cedar-space-2));
     box-sizing: border-box;
     padding-bottom: tokens.$space-2;
     transition: transform tokens.$motion-duration-fast tokens.$motion-ease-standard, box-shadow tokens.$motion-duration-fast tokens.$motion-ease-standard;

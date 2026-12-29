@@ -94,7 +94,7 @@ h3.section {
 // The track is drawn in the rule colour: the card sits on the page's subtle surface, which would
 // hide a track in that same colour.
 .bar {
-  height: 8px;
+  height: var(--cedar-space-2);
   border-radius: var(--cedar-radius);
   background: var(--cedar-border-rule);
   overflow: hidden;

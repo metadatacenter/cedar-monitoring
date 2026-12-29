@@ -97,7 +97,7 @@
 }
 
 .bar {
-  height: 12px;
+  height: var(--cedar-space-3);
   width: 100%;
   max-width: 640px;
   background: var(--cedar-border-rule);

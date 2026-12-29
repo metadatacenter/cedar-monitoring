@@ -121,7 +121,7 @@ table.grid {
   .bar {
     display: inline-block;
     width: 120px;
-    height: 8px;
+    height: var(--cedar-space-2);
     border-radius: var(--cedar-radius);
     background: var(--cedar-border-rule);
     overflow: hidden;

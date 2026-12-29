@@ -92,13 +92,13 @@ table.matrix {
 
   // Column headers turned on their side so dozens of component columns stay as narrow as their glyph.
   th.rot {
-    height: 150px;
+    height: calc(4 * var(--cedar-control-height-default) + var(--cedar-space-2));
     padding: var(--cedar-space-1) 0;
     vertical-align: bottom;
     background: var(--cedar-surface-subtle);
     position: sticky;
     top: 0;
-    z-index: 2;
+    z-index: calc(var(--cedar-layer-sticky) + 1);
 
     > div {
       writing-mode: vertical-rl;
@@ -115,7 +115,7 @@ table.matrix {
     position: sticky;
     left: 0;
     background: var(--cedar-surface-raised);
-    z-index: 1;
+    z-index: var(--cedar-layer-sticky);
     font-weight: var(--cedar-font-weight-medium);
     border-right: 1px solid var(--cedar-border-rule);
     padding-right: var(--cedar-space-2);
@@ -126,7 +126,7 @@ table.matrix {
 
   thead th.name-col {
     background: var(--cedar-surface-subtle);
-    z-index: 3;
+    z-index: calc(var(--cedar-layer-sticky) + 2);
     height: auto;
     vertical-align: bottom;
   }
@@ -168,8 +168,8 @@ table.matrix {
 
   .flag {
     font-size: var(--cedar-font-size);
-    width: 14px;
-    height: 14px;
+    width: var(--cedar-font-size);
+    height: var(--cedar-font-size);
     vertical-align: middle;
     color: var(--cedar-text-muted);
 

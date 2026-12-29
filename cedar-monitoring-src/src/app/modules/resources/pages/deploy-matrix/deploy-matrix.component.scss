@@ -155,8 +155,8 @@ table.grid {
 
   .flag {
     font-size: var(--cedar-font-size);
-    width: 14px;
-    height: 14px;
+    width: var(--cedar-font-size);
+    height: var(--cedar-font-size);
     vertical-align: middle;
 
     &.bad {

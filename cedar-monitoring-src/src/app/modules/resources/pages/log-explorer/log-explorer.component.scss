@@ -231,7 +231,7 @@ select {
   th {
     position: sticky;
     top: 0;
-    z-index: 2;
+    z-index: var(--cedar-layer-sticky);
     background: var(--cedar-surface-raised);
     text-align: left;
     @extend %secondary;
