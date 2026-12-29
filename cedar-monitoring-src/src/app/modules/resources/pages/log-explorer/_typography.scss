@@ -1,0 +1,11 @@
+// Group repeated declarations without changing selectors or their specificity.
+%rounded { border-radius: var(--cedar-radius); }
+%medium { font-weight: var(--cedar-font-weight-medium); }
+%muted { color: var(--cedar-text-muted); }
+
+// Counts, captions and labels are secondary facts, set small and muted. One shared rule keeps the
+// stylesheet inside its size budget.
+%secondary {
+  font-size: var(--cedar-font-size-small);
+  color: var(--cedar-text-muted);
+}

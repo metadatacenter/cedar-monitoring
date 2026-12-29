@@ -43,20 +43,6 @@
       "value": "2",
       "count": 1
     },
-    "94ce5667149d972b9f9e": {
-      "file": "cedar-monitoring-src/src/app/modules/resources/pages/log-explorer/log-explorer.component.scss",
-      "rule": "geometry",
-      "property": "height",
-      "value": "12px",
-      "count": 2
-    },
-    "a135fcfddb54691882d0": {
-      "file": "cedar-monitoring-src/src/app/modules/resources/pages/log-explorer/log-explorer.component.scss",
-      "rule": "geometry",
-      "property": "height",
-      "value": "6px",
-      "count": 1
-    },
     "af44ac9ddeadac366fba": {
       "file": "cedar-monitoring-src/src/app/modules/resources/pages/jvm-insight/jvm-insight.component.scss",
       "rule": "geometry",

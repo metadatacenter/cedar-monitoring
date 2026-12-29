@@ -15,7 +15,7 @@ type Column = typeof columns[number][0];
 @Component({
   selector: 'app-terminology',
   templateUrl: './terminology.component.html',
-  styleUrls: ['./terminology.component.scss'],
+  styleUrls: ['../resource-notices.scss', './terminology.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })

@@ -1,0 +1,80 @@
+@use '@org.metadatacenter/cedar-design-tokens/monitoring';
+
+table.values {
+  border-collapse: collapse;
+  font-size: var(--cedar-font-size-small);
+  width: 100%;
+
+  th, td {
+    border-bottom: 1px solid var(--cedar-border-rule);
+    padding: var(--cedar-space-1) var(--cedar-space-2);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th {
+    background: var(--cedar-surface-subtle);
+    font-size: var(--cedar-font-size-small);
+    text-transform: uppercase;
+    color: var(--cedar-text-muted);
+    position: sticky;
+    top: 0;
+  }
+
+  th.vname {
+    font-weight: var(--cedar-font-weight-medium);
+    white-space: nowrap;
+    width: 1%;
+  }
+
+  td.vval {
+    word-break: break-all;
+
+    &.secret {
+      color: monitoring.masked-secret-text();
+    }
+  }
+
+  td.vsrv {
+    color: var(--cedar-text-muted);
+    white-space: normal;
+  }
+
+  tr.drift th.vname, tr.drift td.vval {
+    background: var(--cedar-status-warning-surface);
+  }
+}
+
+// A value long enough to be a list of its own gets a preview and a count. Opened, it is bounded and
+// scrolls inside its own cell rather than growing the row past the height of the screen.
+table.values {
+  .long {
+    white-space: pre-wrap;
+    word-break: break-all;
+
+    &.open {
+      max-height: 220px;
+      overflow: auto;
+      padding: var(--cedar-space-2);
+      background: var(--cedar-surface-subtle);
+      border: 1px solid var(--cedar-border-rule);
+      border-radius: var(--cedar-radius);
+      margin-bottom: var(--cedar-space-1);
+    }
+  }
+
+  .more {
+    border: 0;
+    background: none;
+    padding: 0;
+    font-size: var(--cedar-font-size-small);
+    font-family: inherit;
+    color: var(--cedar-color-primary);
+    cursor: pointer;
+    text-decoration: underline;
+
+    &:hover {
+      color: var(--cedar-color-primary-strong);
+    }
+  }
+}

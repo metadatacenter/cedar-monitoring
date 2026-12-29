@@ -22,8 +22,7 @@ dd { margin: 0; font-weight: var(--cedar-font-weight-medium); }
   font-size: var(--cedar-font-size-small);
 }
 small { display: block; font-weight: var(--cedar-font-weight-regular); }
-.banner { @include patterns.notice(warning, $boxed: true); margin-block: var(--cedar-space-3); }
-.error { @include patterns.notice-tone(error); }
+.banner { margin-block: var(--cedar-space-3); }
 .metrics {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
