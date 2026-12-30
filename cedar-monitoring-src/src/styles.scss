@@ -202,6 +202,18 @@ body .mat-mdc-form-field {
 body .mdc-text-field--filled .mdc-floating-label--float-above {
   transform: translateY(-106%) scale(var(--mat-mdc-form-field-floating-label-scale));
 }
+// Material places a filled field's label, and the text beneath it, at heights in pixels, so text a
+// browser enlarges on its own rises out of the field. Both heights follow the text once it outgrows
+// them. At the text's ordinary size they are Material's own: half the field's height for the label,
+// and 24px for the text.
+body .mdc-text-field--filled {
+  @include mat.form-field-overrides((
+    filled-with-label-container-padding-top: max(tokens.$space-6, calc(24em / 14)),
+  ));
+  .mat-mdc-form-field-flex .mdc-floating-label--float-above {
+    top: max(calc(var(--mat-form-field-container-height, 56px) / 2), 2em);
+  }
+}
 @include mat.button-overrides((
   protected-container-elevation-shadow: tokens.$shadow-overlay,
   protected-hover-container-elevation-shadow: tokens.$shadow-overlay,
