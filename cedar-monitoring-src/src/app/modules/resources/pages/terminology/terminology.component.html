@@ -17,7 +17,7 @@
     } @else {
       <dl class="metrics">
         <div><dt>Ontology sources</dt><dd>{{ ontologies | number }}</dd></div>
-        <div><dt>Value set collections</dt><dd>{{ rows.length - ontologies | number }}</dd></div>
+        <div><dt>Other sources</dt><dd>{{ rows.length - ontologies | number }}</dd></div>
         <div><dt>Ontology releases</dt><dd>{{ releases | number }}</dd></div>
         <div><dt>Retained snapshots</dt><dd>{{ snapshots | number }}</dd></div>
         <div><dt>Indexed terms</dt><dd>{{ report.indexAvailable ? (report.indexedTerms | number) : 'Unavailable' }}</dd></div>
@@ -49,7 +49,7 @@
             <select [(ngModel)]="filter" (ngModelChange)="apply()">
               <option value="">All sources</option>
               <option value="ontologies">Ontologies</option>
-              <option value="collections">Value set collections</option>
+              <option value="collections">Other sources</option>
               <option value="issues">Needs attention</option>
               <option value="partial">Limited local routing</option>
               <option value="confirmed">Confirmed ingest</option>
@@ -91,7 +91,7 @@
                         <mat-icon [cedarIcon]="selected === row.acronym ? 'chevron-down' : 'chevron-right'"></mat-icon>{{ row.acronym }}
                       </button>
                       @if (row.name && row.name !== row.acronym) { <small>{{ row.name }}</small> }
-                      @if (row.kind !== 'ontology') { <small>Value set collection</small> }
+                      @if (row.kind !== 'ontology') { <small>Other source</small> }
                     </th>
                     <td class="version">{{ row.displayVersion }}<small>{{ row.authority || 'Unknown' }}</small></td>
                     <td>{{ row.releases | number }}</td>
