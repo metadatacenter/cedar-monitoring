@@ -159,6 +159,9 @@ pre.code {
 
 .tracehead {
   display: flex;
+  // A narrow or zoomed window has no room for the request id and the buttons on one row, and the
+  // pane would scroll the close button out of sight.
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--cedar-space-3);
   margin-bottom: var(--cedar-space-3);
@@ -166,6 +169,10 @@ pre.code {
   .tracetitle {
     font-size: var(--cedar-font-size);
     @extend %medium;
+  }
+
+  .literal {
+    overflow-wrap: anywhere;
   }
 
   .spacer {

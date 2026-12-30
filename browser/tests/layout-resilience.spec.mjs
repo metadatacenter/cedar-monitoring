@@ -118,3 +118,32 @@ for (const state of Object.keys(states)) {
     await measured(page, { check: 'indicators', state, selected });
   });
 }
+
+// The trace pane scrolls sideways for its waterfall, so the reflow check excuses what it holds. Its
+// heading and buttons are not part of that table and stay in view.
+test('request-trace keeps its buttons in a 320 px window', async ({ page }) => {
+  await page.setViewportSize(VIEWPORTS.reflow);
+  await scenarios['request-trace'](page);
+  const pane = await page.locator('.tracepane').boundingBox();
+  for (const name of ['copy id', 'close']) {
+    const button = page.locator('.tracehead').getByRole('button', { name });
+    const box = await button.boundingBox();
+    expect(box.x + box.width, `${name} ends inside the pane`).toBeLessThanOrEqual(pane.x + pane.width);
+    await expect(button).toBeInViewport({ ratio: 0.99 });
+  }
+});
+
+// A browser's text-only zoom enlarges a line and leaves a row's height in pixels.
+test('profile rows keep their names and values when only text is enlarged', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await scenarios.profile(page);
+  const cut = await page.locator('.profile-field').evaluateAll((rows) => {
+    for (const cell of rows.flatMap((row) => [...row.children]))
+      cell.style.fontSize = `${2 * parseFloat(getComputedStyle(cell).fontSize)}px`;
+    return rows
+      .flatMap((row) => [row, ...row.children])
+      .filter((box) => box.scrollHeight > box.clientHeight + 1 || box.scrollWidth > box.clientWidth + 1)
+      .map((box) => box.textContent.trim());
+  });
+  expect(cut, 'rows, names and values cut off').toEqual([]);
+});
