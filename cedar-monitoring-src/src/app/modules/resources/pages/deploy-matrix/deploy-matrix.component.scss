@@ -1,4 +1,6 @@
 @use '@org.metadatacenter/cedar-design-tokens/patterns';
+@use '@org.metadatacenter/cedar-design-tokens/spacing';
+@use '../page-style';
 
 .wrapper-card {
   margin: var(--cedar-space-4);
@@ -56,10 +58,7 @@
     }
 
     .tl {
-      font-size: var(--cedar-font-size-small);
-      text-transform: uppercase;
-      color: var(--cedar-text-muted);
-      font-weight: var(--cedar-font-weight-medium);
+      @include page-style.small-label;
     }
 
     .tv {
@@ -109,10 +108,7 @@ table.grid {
   }
 
   thead th {
-    background: var(--cedar-surface-subtle);
-    font-size: var(--cedar-font-size-small);
-    text-transform: uppercase;
-    color: var(--cedar-text-muted);
+    @include page-style.table-heading;
   }
 
   th.name {
@@ -155,8 +151,8 @@ table.grid {
 
   .flag {
     font-size: var(--cedar-font-size);
-    width: var(--cedar-font-size);
-    height: var(--cedar-font-size);
+    width: spacing.$text-icon-size;
+    height: spacing.$text-icon-size;
     vertical-align: middle;
 
     &.bad {

@@ -1,5 +1,7 @@
 @use '@org.metadatacenter/cedar-design-tokens/monitoring';
 @use '@org.metadatacenter/cedar-design-tokens/patterns';
+@use '@org.metadatacenter/cedar-design-tokens/spacing';
+@use '../page-style';
 
 .wrapper-card {
   margin: var(--cedar-space-4);
@@ -44,10 +46,7 @@
     }
 
     .tl {
-      font-size: var(--cedar-font-size-small);
-      text-transform: uppercase;
-      color: var(--cedar-text-muted);
-      font-weight: var(--cedar-font-weight-medium);
+      @include page-style.small-label;
     }
 
     .tv {
@@ -92,13 +91,13 @@ table.matrix {
 
   // Column headers turned on their side so dozens of component columns stay as narrow as their glyph.
   th.rot {
-    height: calc(4 * var(--cedar-control-height-default) + 1.5 * var(--cedar-space-1));
+    height: calc(4 * var(--cedar-control-height-default) + var(--cedar-space-1-5));
     padding: var(--cedar-space-1) 0;
     vertical-align: bottom;
     background: var(--cedar-surface-subtle);
     position: sticky;
     top: 0;
-    z-index: calc(var(--cedar-layer-sticky) + 1);
+    z-index: var(--cedar-layer-sticky-raised);
 
     > div {
       writing-mode: vertical-rl;
@@ -126,7 +125,8 @@ table.matrix {
 
   thead th.name-col {
     background: var(--cedar-surface-subtle);
-    z-index: calc(var(--cedar-layer-sticky) + 2);
+    // Above the turned headers, which pass beneath it as the table scrolls sideways.
+    z-index: calc(var(--cedar-layer-sticky-raised) + 1);
     height: auto;
     vertical-align: bottom;
   }
@@ -168,8 +168,8 @@ table.matrix {
 
   .flag {
     font-size: var(--cedar-font-size);
-    width: var(--cedar-font-size);
-    height: var(--cedar-font-size);
+    width: spacing.$text-icon-size;
+    height: spacing.$text-icon-size;
     vertical-align: middle;
     color: var(--cedar-text-muted);
 

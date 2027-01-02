@@ -1,0 +1,32 @@
+// The rules Monitoring's pages share. Each page includes the ones it draws.
+
+// A share of a whole. The page sets the track's width, and the fill's colour and its width.
+@mixin meter {
+  height: var(--cedar-space-2);
+  border-radius: var(--cedar-radius);
+  background: var(--cedar-border-rule);
+  overflow: hidden;
+}
+
+@mixin meter-fill {
+  height: 100%;
+  border-radius: var(--cedar-radius);
+}
+
+@mixin -small-capitals {
+  font-size: var(--cedar-font-size-small);
+  text-transform: uppercase;
+  color: var(--cedar-text-muted);
+}
+
+// The label over a tile's figure, or beside a control.
+@mixin small-label {
+  @include -small-capitals;
+  font-weight: var(--cedar-font-weight-medium);
+}
+
+// A cell in the heading row of a page's table.
+@mixin table-heading {
+  background: var(--cedar-surface-subtle);
+  @include -small-capitals;
+}

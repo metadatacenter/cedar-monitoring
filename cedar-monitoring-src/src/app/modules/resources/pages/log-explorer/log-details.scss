@@ -49,7 +49,7 @@
 
   &::before {
     content: '';
-    width: calc(var(--cedar-space-3) / 2);
+    width: var(--cedar-space-1-5);
     aspect-ratio: 1;
     border-radius: 50%;
     background: var(--cedar-text-muted);

@@ -1,5 +1,6 @@
 @use '@org.metadatacenter/cedar-design-tokens/patterns';
 @use '@org.metadatacenter/cedar-design-tokens/controls';
+@use '../page-style';
 
 .wrapper-card {
   margin-inline: var(--cedar-space-3);
@@ -133,6 +134,6 @@ tbody th { min-width: 13rem; padding-block: var(--cedar-space-2); }
   flex: 1 1 13rem;
 }
 .bar {
-  background: var(--cedar-surface-subtle);
-  div { height: var(--cedar-space-2); background: var(--cedar-color-primary); }
+  @include page-style.meter;
+  div { @include page-style.meter-fill; background: var(--cedar-color-primary); }
 }

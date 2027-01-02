@@ -1,3 +1,4 @@
+@use 'sass:list';
 @use 'sass:map';
 @use 'sass:math';
 @use '@org.metadatacenter/cedar-design-tokens/base';
@@ -14,28 +15,14 @@
 // levels light. Each level here keeps Material's line height, so no Material component changes
 // height, and takes a shared size and weight with no tracking. Material's largest levels, which no
 // Monitoring page shows, take the title size.
-$-m2-levels: mat.m2-define-typography-config($font-family: tokens.$font-family-string);
-
-@function -on-scale($level, $size, $weight: tokens.$font-weight-regular) {
-  @return mat.m2-define-typography-level($size, map.get($-m2-levels, $level, line-height), $weight);
+$-m2-config: mat.m2-define-typography-config($font-family: tokens.$font-family-string);
+$-levels: (font-family: tokens.$font-family-string);
+@each $level, $scale in tokens.$material-type-levels {
+  $-line-height: map.get($-m2-config, $level, line-height);
+  $-levels: map.set($-levels, $level, mat.m2-define-typography-level(list.nth($scale, 1), $-line-height, list.nth($scale, 2)));
 }
 
-$typography: mat.m2-define-typography-config(
-  $font-family: tokens.$font-family-string,
-  $headline-1: -on-scale(headline-1, tokens.$font-size-artifact-title, tokens.$font-weight-medium),
-  $headline-2: -on-scale(headline-2, tokens.$font-size-artifact-title, tokens.$font-weight-medium),
-  $headline-3: -on-scale(headline-3, tokens.$font-size-artifact-title, tokens.$font-weight-medium),
-  $headline-4: -on-scale(headline-4, tokens.$font-size-artifact-title, tokens.$font-weight-medium),
-  $headline-5: -on-scale(headline-5, tokens.$font-size-artifact-title, tokens.$font-weight-medium),
-  $headline-6: -on-scale(headline-6, tokens.$font-size-large, tokens.$font-weight-medium),
-  $subtitle-1: -on-scale(subtitle-1, tokens.$font-size),
-  $subtitle-2: -on-scale(subtitle-2, tokens.$font-size, tokens.$font-weight-medium),
-  $body-1: -on-scale(body-1, tokens.$font-size),
-  $body-2: -on-scale(body-2, tokens.$font-size),
-  $caption: -on-scale(caption, tokens.$font-size-small),
-  $button: -on-scale(button, tokens.$font-size, tokens.$font-weight-medium),
-  $overline: -on-scale(overline, tokens.$font-size-small),
-);
+$typography: mat.m2-define-typography-config($-levels...);
 
 // Themes only the components MaterialModule and ResourcesMaterialModule export. A component added there needs its theme here.
 $theme: mat.m2-define-light-theme((color: (primary: mat.m2-define-palette(tokens.$brand-primary), accent: mat.m2-define-palette(tokens.$brand-accent)), typography: $typography));
@@ -93,7 +80,7 @@ body {
     cursor: pointer;
     margin: tokens.$space-2;
     width: 340px;
-    min-height: calc(4 * var(--cedar-control-height-default) + 1.5 * var(--cedar-space-1));
+    min-height: calc(4 * var(--cedar-control-height-default) + var(--cedar-space-1-5));
     box-sizing: border-box;
     padding-bottom: tokens.$space-2;
     transition: transform tokens.$motion-duration-fast tokens.$motion-ease-standard, box-shadow tokens.$motion-duration-fast tokens.$motion-ease-standard;
@@ -153,8 +140,7 @@ button:focus-visible, a:focus-visible { outline: var(--cedar-focus-ring-width) s
 // after this stylesheet, so the selector names the menu panel to outrank it.
 .mat-mdc-menu-panel .mat-mdc-menu-item:focus-visible,
 .mat-expansion-panel-header:focus-visible {
-  @include controls.focus-ring;
-  outline-offset: calc(-1 * var(--cedar-focus-ring-width));
+  @include controls.focus-ring($inset: true);
 }
 
 .mat-toolbar.mat-primary :focus-visible { outline-color: var(--cedar-color-on-primary); }
