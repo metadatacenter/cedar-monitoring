@@ -1,10 +1,13 @@
-# CedarMonitoring
+# cedar-monitoring-src
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 15.2.1.
+Angular application source for [CEDAR Monitoring](../README.md). Use the Node version pinned in the
+[CEDAR frontend runbook](https://github.com/metadatacenter/cedar-development/blob/develop/ops/FRONTEND-RUNBOOK.md).
 
 ## Install Dependencies
 
-`npm install --legacy-peer-deps`
+```bash
+npm ci --legacy-peer-deps
+```
 
 ## Development Server
 
@@ -24,8 +27,8 @@ Run `ng test` to execute the unit tests with Vitest in headless Chromium.
 
 ## Running Browser Tests
 
-The browser tests in `../browser` drive the built application in Chromium with Playwright. Run
-`ng build` here, then `npm install` and `npm test` in `../browser`.
+The browser tests in `../browser` drive the built application with Playwright. Run
+`ng build` here, then `npm ci` and `npm test` in `../browser`.
 
 `accessibility.spec.mjs` scans with axe-core every state the other browser tests open: each surface
 scenario at both widths, the log explorer's boards and filters, the pages showing a failed request,
@@ -43,4 +46,4 @@ The checks come from `layout-resilience.generated.mjs`. `cedarcli check design-t
 
 ## Further Help
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+To get more help on the Angular CLI use `ng help` or see the [Angular CLI documentation](https://angular.dev/tools/cli).

@@ -29,7 +29,7 @@ export interface TerminologyReport {
 export interface TerminologySource {
   acronym: string;
   name?: string;
-  kind: 'ontology' | 'value_set_collection';
+  kind: string;
   authority?: string;
   search: boolean;
   browse: boolean;

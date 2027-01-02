@@ -3,7 +3,6 @@ import {Observable} from 'rxjs';
 import {HttpClient} from '@angular/common/http';
 import {RestApiUrlService} from '../rest-api-url.service';
 import {Router} from '@angular/router';
-import {TranslateService} from '@ngx-translate/core';
 import {GenericMultiLoaderService} from "./generic-multi-loader";
 import {HealthCheck} from "../../shared/model/health-check.model";
 
@@ -15,10 +14,9 @@ export class HealthChecksService extends GenericMultiLoaderService<HealthCheck> 
   protected constructor(
     http: HttpClient,
     restApiUrl: RestApiUrlService,
-    router: Router,
-    translateService: TranslateService
+    router: Router
   ) {
-    super(http, restApiUrl, router, translateService);
+    super(http, restApiUrl, router);
   }
 
   getHealthCheck(server: string): Observable<HealthCheck | null> | null {

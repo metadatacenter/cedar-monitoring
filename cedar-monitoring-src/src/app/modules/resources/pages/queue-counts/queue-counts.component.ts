@@ -3,7 +3,6 @@ import {ReportRefresh} from '../../../shared/util/report-refresh';
 import {RedisQueueCountsService} from '../../../../services/load-data/redis-queue-counts.service';
 import {loadFailure} from '../../../shared/util/load-failure';
 import {Component, OnInit, OnDestroy, ChangeDetectionStrategy} from '@angular/core';
-import {TranslateService} from '@ngx-translate/core';
 import {ActivatedRoute, Router} from '@angular/router';
 import {DataStoreService} from '../../../../services/data-store.service';
 import {DataHandlerService} from '../../../../services/data-handler.service';
@@ -41,7 +40,6 @@ export class QueueCountsComponent extends CedarPageComponent implements OnInit, 
   dataSource = REPORT.map(row => ({...row}));
 
   constructor(
-    translateService: TranslateService,
     router: Router,
     route: ActivatedRoute,
     dataStore: DataStoreService,
@@ -50,7 +48,7 @@ export class QueueCountsComponent extends CedarPageComponent implements OnInit, 
     uiService: UiService,
     private queueService: RedisQueueCountsService
   ) {
-    super(translateService, router, route, dataStore, dataHandler, keycloak, uiService);
+    super(router, route, dataStore, dataHandler, keycloak, uiService);
   }
 
   public error: string | null = null;

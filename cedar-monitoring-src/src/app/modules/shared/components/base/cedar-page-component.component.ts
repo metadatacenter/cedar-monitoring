@@ -1,4 +1,3 @@
-import {TranslateService} from '@ngx-translate/core';
 import {CedarBase} from './cedar-base.component';
 import {ActivatedRoute, Router} from '@angular/router';
 import {DataStoreService} from '../../../../services/data-store.service';
@@ -17,7 +16,6 @@ export abstract class CedarPageComponent extends CedarBase {
   protected keycloakUserProfile: any;
 
   protected constructor(
-    translateService: TranslateService,
     router: Router,
     route: ActivatedRoute,
     dataStore: DataStoreService,
@@ -25,7 +23,7 @@ export abstract class CedarPageComponent extends CedarBase {
     keycloak: KeycloakService,
     uiService: UiService
   ) {
-    super(translateService, router, route, dataStore, dataHandler, keycloak, uiService);
+    super(router, route, dataStore, dataHandler, keycloak, uiService);
   }
 
   ngOnInit() {

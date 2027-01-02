@@ -1,0 +1,10 @@
+@use '@org.metadatacenter/cedar-design-tokens/patterns';
+
+// Loaded as a component stylesheet so each page retains Angular's selector scoping.
+.banner {
+  @include patterns.notice(info, $boxed: true);
+  margin: var(--cedar-space-2) 0;
+
+  &.error { @include patterns.notice-tone(error); }
+  &.warn, &.note, &[role='status'] { @include patterns.notice-tone(warning); }
+}

@@ -1,6 +1,5 @@
 import {loadFailure} from '../../../shared/util/load-failure';
 import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
-import {TranslateService} from '@ngx-translate/core';
 import {ActivatedRoute, Router} from '@angular/router';
 import {DataStoreService} from '../../../../services/data-store.service';
 import {DataHandlerService} from '../../../../services/data-handler.service';
@@ -103,7 +102,6 @@ export class ResourceCountsComponent extends CedarPageComponent implements OnIni
   dataSource = REPORT;
 
   constructor(
-    translateService: TranslateService,
     router: Router,
     route: ActivatedRoute,
     dataStore: DataStoreService,
@@ -111,7 +109,7 @@ export class ResourceCountsComponent extends CedarPageComponent implements OnIni
     keycloak: KeycloakService,
     uiService: UiService
   ) {
-    super(translateService, router, route, dataStore, dataHandler, keycloak, uiService);
+    super(router, route, dataStore, dataHandler, keycloak, uiService);
   }
 
   public error: string | null = null;

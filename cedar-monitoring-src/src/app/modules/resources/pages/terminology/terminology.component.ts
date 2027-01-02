@@ -15,7 +15,7 @@ type Column = typeof columns[number][0];
 @Component({
   selector: 'app-terminology',
   templateUrl: './terminology.component.html',
-  styleUrls: ['./terminology.component.scss'],
+  styleUrls: ['../resource-notices.scss', './terminology.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
@@ -116,7 +116,7 @@ export class TerminologyComponent implements OnInit, OnDestroy {
         case 'confirmed': return !!r.lastSuccess;
         case 'unknown': return !r.lastSuccess;
         case 'failed': return r.lastAttempt === 'failed';
-        case 'collections': return r.kind === 'value_set_collection';
+        case 'collections': return r.kind !== 'ontology';
         case 'ontologies': return r.kind === 'ontology';
         default: return true;
       }

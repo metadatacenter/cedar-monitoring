@@ -1,6 +1,5 @@
 import {CedarPageComponent} from '../../components/base/cedar-page-component.component';
 import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
-import {TranslateService} from '@ngx-translate/core';
 import {ActivatedRoute, Router} from '@angular/router';
 import {DataStoreService} from '../../../../services/data-store.service';
 import {DataHandlerService} from '../../../../services/data-handler.service';
@@ -17,7 +16,6 @@ import {UiService} from "../../../../services/ui.service";
 export class DashboardComponent extends CedarPageComponent implements OnInit {
 
   constructor(
-    translateService: TranslateService,
     router: Router,
     route: ActivatedRoute,
     dataStore: DataStoreService,
@@ -25,7 +23,7 @@ export class DashboardComponent extends CedarPageComponent implements OnInit {
     keycloak: KeycloakService,
     uiService: UiService
   ) {
-    super(translateService, router, route, dataStore, dataHandler, keycloak, uiService);
+    super(router, route, dataStore, dataHandler, keycloak, uiService);
   }
 
   override ngOnInit() {

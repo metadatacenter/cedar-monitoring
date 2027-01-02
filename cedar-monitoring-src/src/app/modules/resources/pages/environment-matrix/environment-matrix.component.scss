@@ -1,5 +1,7 @@
 @use '@org.metadatacenter/cedar-design-tokens/monitoring';
 @use '@org.metadatacenter/cedar-design-tokens/patterns';
+@use '@org.metadatacenter/cedar-design-tokens/spacing';
+@use '../page-style';
 
 .wrapper-card {
   margin: var(--cedar-space-4);
@@ -18,19 +20,6 @@
 
   .spacer {
     flex: 1;
-  }
-}
-
-.banner {
-  @include patterns.notice(info, $boxed: true);
-  margin: var(--cedar-space-2) 0;
-
-  &.error {
-    @include patterns.notice-tone(error);
-  }
-
-  &.warn {
-    @include patterns.notice-tone(warning);
   }
 }
 
@@ -57,10 +46,7 @@
     }
 
     .tl {
-      font-size: var(--cedar-font-size-small);
-      text-transform: uppercase;
-      color: var(--cedar-text-muted);
-      font-weight: var(--cedar-font-weight-medium);
+      @include page-style.small-label;
     }
 
     .tv {
@@ -105,13 +91,13 @@ table.matrix {
 
   // Column headers turned on their side so dozens of component columns stay as narrow as their glyph.
   th.rot {
-    height: 150px;
+    height: calc(4 * var(--cedar-control-height-default) + var(--cedar-space-1-5));
     padding: var(--cedar-space-1) 0;
     vertical-align: bottom;
     background: var(--cedar-surface-subtle);
     position: sticky;
     top: 0;
-    z-index: 2;
+    z-index: var(--cedar-layer-sticky-raised);
 
     > div {
       writing-mode: vertical-rl;
@@ -128,7 +114,7 @@ table.matrix {
     position: sticky;
     left: 0;
     background: var(--cedar-surface-raised);
-    z-index: 1;
+    z-index: var(--cedar-layer-sticky);
     font-weight: var(--cedar-font-weight-medium);
     border-right: 1px solid var(--cedar-border-rule);
     padding-right: var(--cedar-space-2);
@@ -139,7 +125,8 @@ table.matrix {
 
   thead th.name-col {
     background: var(--cedar-surface-subtle);
-    z-index: 3;
+    // Above the turned headers, which pass beneath it as the table scrolls sideways.
+    z-index: calc(var(--cedar-layer-sticky-raised) + 1);
     height: auto;
     vertical-align: bottom;
   }
@@ -181,8 +168,8 @@ table.matrix {
 
   .flag {
     font-size: var(--cedar-font-size);
-    width: 14px;
-    height: 14px;
+    width: spacing.$text-icon-size;
+    height: spacing.$text-icon-size;
     vertical-align: middle;
     color: var(--cedar-text-muted);
 
@@ -237,51 +224,6 @@ table.matrix {
   --cedar-icon-color: var(--cedar-status-error-text);
   color: var(--cedar-status-error-text);
   font-weight: var(--cedar-font-weight-medium);
-}
-
-table.values {
-  border-collapse: collapse;
-  font-size: var(--cedar-font-size-small);
-  width: 100%;
-
-  th, td {
-    border-bottom: 1px solid var(--cedar-border-rule);
-    padding: var(--cedar-space-1) var(--cedar-space-2);
-    text-align: left;
-    vertical-align: top;
-  }
-
-  thead th {
-    background: var(--cedar-surface-subtle);
-    font-size: var(--cedar-font-size-small);
-    text-transform: uppercase;
-    color: var(--cedar-text-muted);
-    position: sticky;
-    top: 0;
-  }
-
-  th.vname {
-    font-weight: var(--cedar-font-weight-medium);
-    white-space: nowrap;
-    width: 1%;
-  }
-
-  td.vval {
-    word-break: break-all;
-
-    &.secret {
-      color: monitoring.masked-secret-text();
-    }
-  }
-
-  td.vsrv {
-    color: var(--cedar-text-muted);
-    white-space: normal;
-  }
-
-  tr.drift th.vname, tr.drift td.vval {
-    background: var(--cedar-status-warning-surface);
-  }
 }
 
 .empty {
@@ -354,38 +296,4 @@ table.matrix {
 .cell-default {
   color: var(--cedar-text-muted);
   font-style: italic;
-}
-
-// A value long enough to be a list of its own gets a preview and a count. Opened, it is bounded and
-// scrolls inside its own cell rather than growing the row past the height of the screen.
-table.values {
-  .long {
-    white-space: pre-wrap;
-    word-break: break-all;
-
-    &.open {
-      max-height: 220px;
-      overflow: auto;
-      padding: var(--cedar-space-2);
-      background: var(--cedar-surface-subtle);
-      border: 1px solid var(--cedar-border-rule);
-      border-radius: var(--cedar-radius);
-      margin-bottom: var(--cedar-space-1);
-    }
-  }
-
-  .more {
-    border: 0;
-    background: none;
-    padding: 0;
-    font-size: var(--cedar-font-size-small);
-    font-family: inherit;
-    color: var(--cedar-color-primary);
-    cursor: pointer;
-    text-decoration: underline;
-
-    &:hover {
-      color: var(--cedar-color-primary-strong);
-    }
-  }
 }

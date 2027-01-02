@@ -30,7 +30,7 @@ interface MatrixRow {
 @Component({
   selector: 'app-environment-matrix',
   templateUrl: './environment-matrix.component.html',
-  styleUrls: ['./environment-matrix.component.scss'],
+  styleUrls: ['../resource-notices.scss', './environment-matrix.component.scss', './environment-values.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })

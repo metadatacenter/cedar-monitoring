@@ -3,7 +3,6 @@ import {Observable} from 'rxjs';
 import {map} from 'rxjs/operators';
 import {HttpClient} from '@angular/common/http';
 import {Router} from '@angular/router';
-import {TranslateService} from '@ngx-translate/core';
 import {RestApiUrlService} from '../rest-api-url.service';
 import {GenericSingleLoaderService} from "./generic-single-loader";
 import {
@@ -42,10 +41,9 @@ export class SearchIndexService extends GenericSingleLoaderService<JobPage> {
   protected constructor(
     http: HttpClient,
     restApiUrl: RestApiUrlService,
-    router: Router,
-    translateService: TranslateService
+    router: Router
   ) {
-    super(http, restApiUrl, router, translateService);
+    super(http, restApiUrl, router);
   }
 
   getSearchIndexJobStatus(): Observable<SearchIndexJobStatus | null> | null {

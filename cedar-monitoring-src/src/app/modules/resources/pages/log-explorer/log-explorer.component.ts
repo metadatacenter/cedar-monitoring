@@ -37,7 +37,7 @@ interface FacetDef {
 @Component({
   selector: 'app-log-explorer',
   templateUrl: './log-explorer.component.html',
-  styleUrls: ['./log-explorer.component.scss'],
+  styleUrls: ['../resource-notices.scss', './log-explorer.component.scss', './log-details.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })

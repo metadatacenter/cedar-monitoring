@@ -14,6 +14,8 @@ const firefoxLaunch = process.platform === "darwin"
   ? { env: { ...process.env, CFFIXED_USER_HOME: firefoxHome } }
   : {};
 const port = Number(process.env.PORT || 4795);
+// Firefox alone applies text-only zoom on request.
+const FIREFOX_ONLY = "**/text-zoom.spec.mjs";
 // Hermetic: the built application, signed in through a stubbed Keycloak, with the monitor API
 // answered from fixtures.
 
@@ -22,9 +24,10 @@ export default defineConfig({
   testDir: "./tests",
   // Every functional/accessibility spec runs in all engines by default.
   projects: [
-    { name: "", use: { browserName: "chromium" } },
+    { name: "", testIgnore: FIREFOX_ONLY, use: { browserName: "chromium" } },
     ...["firefox", "webkit"].map((browserName) => ({
       name: browserName,
+      testIgnore: browserName === "firefox" ? [] : FIREFOX_ONLY,
       use: { browserName, ...(browserName === "firefox" ? { launchOptions: firefoxLaunch } : {}) },
     })),
   ],

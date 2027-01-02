@@ -371,27 +371,12 @@ const SETTLED = [
       'macOS WebKit leaves the sticky table headers undecided; the screenshot probe measures text against the actual header fill.',
   },
   {
-    rule: 'aria-valid-attr-value',
-    target: '.mat-mdc-menu-trigger',
-    states: userMenu,
-    expect: 'menu #mat-menu-panel-0',
-    reason: "axe cannot tell whether a menu button's aria-controls names its menu. The User button names the open menu.",
-  },
-  {
     rule: 'color-contrast',
     target: '.mat-mdc-menu-item-text > span',
     states: userMenu,
     measured: '5.30:1; the hovered item 4.91:1',
     reason:
       "The open menu lies in an overlay above the page, and axe cannot tell what is behind its items. Each item's text meets 4.5:1 against the menu, the hovered item's against its hover fill.",
-  },
-  {
-    rule: 'color-contrast',
-    target: '.mat-mdc-tooltip-surface',
-    states: ['column help', 'hovered checkbox'],
-    measured: '10.04:1',
-    reason:
-      'A tooltip lies in an overlay above the page, and axe cannot tell what is behind it. Its text meets 4.5:1 against its own surface.',
   },
   {
     rule: 'color-contrast',

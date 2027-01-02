@@ -1,4 +1,5 @@
 @use '@org.metadatacenter/cedar-design-tokens/patterns';
+@use '../page-style';
 
 // The page's own title, at the heading size the other pages' card titles take.
 .page-head {
@@ -97,16 +98,13 @@
 }
 
 .bar {
-  height: 12px;
+  @include page-style.meter;
   width: 100%;
   max-width: 640px;
-  background: var(--cedar-border-rule);
-  border-radius: var(--cedar-radius-pill);
-  overflow: hidden;
 }
 
 .bar-fill {
-  height: 100%;
+  @include page-style.meter-fill;
   background: var(--cedar-color-primary);
   transition: width var(--cedar-motion-duration-normal) var(--cedar-motion-ease-standard);
 }
