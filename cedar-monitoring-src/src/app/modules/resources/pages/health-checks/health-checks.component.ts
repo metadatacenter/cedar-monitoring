@@ -6,7 +6,6 @@ import {DataStoreService} from '../../../../services/data-store.service';
 import {DataHandlerService} from '../../../../services/data-handler.service';
 import {ActivatedRoute, Router} from '@angular/router';
 import {CedarPageComponent} from '../../../shared/components/base/cedar-page-component.component';
-import {TranslateService} from '@ngx-translate/core';
 import {UiService} from '../../../../services/ui.service';
 import {HealthCheck} from "../../../../shared/model/health-check.model";
 import {MicroservicesService} from "../../../../services/microservices.service";
@@ -30,7 +29,6 @@ export class HealthChecksComponent extends CedarPageComponent implements OnInit,
   public nrTotal: number = 0;
 
   constructor(
-    translateService: TranslateService,
     router: Router,
     route: ActivatedRoute,
     dataStore: DataStoreService,
@@ -40,7 +38,7 @@ export class HealthChecksComponent extends CedarPageComponent implements OnInit,
     private microservicesService: MicroservicesService,
     private healthChecksService: HealthChecksService
   ) {
-    super(translateService, router, route, dataStore, dataHandler, keycloak, uiService);
+    super(router, route, dataStore, dataHandler, keycloak, uiService);
   }
 
   readonly refresh = new ReportRefresh(5000, () => {

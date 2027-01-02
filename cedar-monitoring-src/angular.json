@@ -31,7 +31,6 @@
             "assets": [
               "src/favicon.ico",
               "src/assets/data",
-              "src/assets/i18n",
               "src/assets/silent-check-sso.html"
             ],
             "styles": [

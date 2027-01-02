@@ -3,7 +3,6 @@ import {Observable} from 'rxjs';
 import {HttpClient} from '@angular/common/http';
 import {RestApiUrlService} from '../rest-api-url.service';
 import {Router} from '@angular/router';
-import {TranslateService} from '@ngx-translate/core';
 import {GenericSingleLoaderService} from "./generic-single-loader";
 import {MySqlCounts} from "../../shared/model/mysql-counts.model";
 
@@ -15,10 +14,9 @@ export class MySqlCountsService extends GenericSingleLoaderService<MySqlCounts> 
   protected constructor(
     http: HttpClient,
     restApiUrl: RestApiUrlService,
-    router: Router,
-    translateService: TranslateService
+    router: Router
   ) {
-    super(http, restApiUrl, router, translateService);
+    super(http, restApiUrl, router);
   }
 
   /**

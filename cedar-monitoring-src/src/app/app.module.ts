@@ -5,9 +5,7 @@ import {AppRoutingModule} from './app-routing.module';
 import {AppComponent} from './app.component';
 import {SharedModule} from "./modules/shared";
 import {provideHttpClient, withInterceptorsFromDi, withXhr} from "@angular/common/http";
-import {provideTranslateService} from "@ngx-translate/core";
 import {AppConfigService} from "./services/app-config.service";
-import {provideTranslateHttpLoader} from "@ngx-translate/http-loader";
 import {initializeKeycloak} from "./init/keycloak-init.factory";
 import {KeycloakAngularModule, KeycloakService} from "keycloak-angular";
 
@@ -30,7 +28,6 @@ const appInitializerFn = (appConfig: AppConfigService) => {
   ],
   providers: [
     provideHttpClient(withXhr(), withInterceptorsFromDi()),
-    provideTranslateService({loader: provideTranslateHttpLoader()}),
     AppConfigService,
     {
       provide: APP_INITIALIZER,

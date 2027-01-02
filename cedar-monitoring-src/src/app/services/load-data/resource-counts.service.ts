@@ -3,7 +3,6 @@ import {Observable} from 'rxjs';
 import {HttpClient} from '@angular/common/http';
 import {RestApiUrlService} from '../rest-api-url.service';
 import {Router} from '@angular/router';
-import {TranslateService} from '@ngx-translate/core';
 import {GenericSingleLoaderService} from "./generic-single-loader";
 import {ResourceCounts} from "../../shared/model/resource-counts.model";
 import {ResourceCountsOpensearchIndex} from "../../shared/model/resource-counts-opensearch-index.model";
@@ -16,10 +15,9 @@ export class ResourceCountsService extends GenericSingleLoaderService<ResourceCo
   protected constructor(
     http: HttpClient,
     restApiUrl: RestApiUrlService,
-    router: Router,
-    translateService: TranslateService
+    router: Router
   ) {
-    super(http, restApiUrl, router, translateService);
+    super(http, restApiUrl, router);
   }
 
   getResourceCounts(): Observable<ResourceCounts | null> | null {

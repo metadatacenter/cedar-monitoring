@@ -1,5 +1,4 @@
 import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
-import {TranslateService} from '@ngx-translate/core';
 import {ActivatedRoute, Router} from '@angular/router';
 import {DataStoreService} from '../../../../services/data-store.service';
 import {DataHandlerService} from '../../../../services/data-handler.service';
@@ -25,7 +24,6 @@ export class NoAccessComponent extends CedarPageComponent implements OnInit {
   public lastChecked: Date | null = null;
 
   constructor(
-    translateService: TranslateService,
     router: Router,
     route: ActivatedRoute,
     dataStore: DataStoreService,
@@ -34,7 +32,7 @@ export class NoAccessComponent extends CedarPageComponent implements OnInit {
     uiService: UiService,
     private monitorAccess: MonitorAccessService
   ) {
-    super(translateService, router, route, dataStore, dataHandler, keycloak, uiService);
+    super(router, route, dataStore, dataHandler, keycloak, uiService);
   }
 
   override ngOnInit() {

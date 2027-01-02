@@ -2,7 +2,6 @@ import {of, Subscription} from 'rxjs';
 import {ReportRefresh} from '../../../shared/util/report-refresh';
 import {loadFailure} from '../../../shared/util/load-failure';
 import {ChangeDetectionStrategy, Component, OnDestroy, OnInit} from '@angular/core';
-import {TranslateService} from '@ngx-translate/core';
 import {ActivatedRoute, Router} from '@angular/router';
 import {DataStoreService} from '../../../../services/data-store.service';
 import {DataHandlerService} from '../../../../services/data-handler.service';
@@ -35,7 +34,6 @@ export class SearchIndexComponent extends CedarPageComponent implements OnInit, 
   private awaitingRebuildResponse = false;
 
   constructor(
-    translateService: TranslateService,
     router: Router,
     route: ActivatedRoute,
     dataStore: DataStoreService,
@@ -44,7 +42,7 @@ export class SearchIndexComponent extends CedarPageComponent implements OnInit, 
     uiService: UiService,
     private searchIndexService: SearchIndexService
   ) {
-    super(translateService, router, route, dataStore, dataHandler, keycloak, uiService);
+    super(router, route, dataStore, dataHandler, keycloak, uiService);
   }
 
   public error: string | null = null;
